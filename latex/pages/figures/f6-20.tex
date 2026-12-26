@@ -1,0 +1,15 @@
+\par
+{\centering\begin{tikzpicture}[x=.82cm,y=.74cm,draw=CNBlue,font=\fontsize{7.5bp}{8.5bp}\selectfont]
+\foreach \y/\bits in {2/{0,0,0,0,0,0,1,0},.15/{1,0,0,0,0,0,1,0}}{
+\foreach \v[count=\i from 0] in \bits {
+\pgfmathsetmacro{\xx}{\i*.40}
+\ifnum\i=0\draw[fill=CNBlue] (\xx,\y) rectangle ++(.40,.48);\node[text=white] at (\xx+.20,\y+.24){\v};
+\else\draw (\xx,\y) rectangle ++(.40,.48);\node at (\xx+.20,\y+.24){\v};\fi}}
+\node[left] at (0,2.24){单字节的 L 字段};\node[left] at (0,.39){多字节的 L 字段};
+\foreach \off/\bits in {3.45/{0,0,0,0,0,0,0,1},6.95/{0,0,0,0,0,1,1,0}}{
+\foreach \v[count=\i from 0] in \bits{\pgfmathsetmacro{\xx}{\off+\i*.40}\draw[fill=CNBlue!11] (\xx,.15) rectangle ++(.40,.48);\node at (\xx+.20,.39){\v};}}
+\foreach \x/\z/\y/\label in {.4/3.2/2.60/{指出 V 字段长度 $=2$ 字节},.4/3.2/.76/{指出后续字节数 $=2$},3.45/10.15/.76/{指出 V 字段长度 $=262$ 字节}}{
+\draw (\x,\y)--(\x+.09,\y+.10)--({(\x+\z)/2-.09},\y+.10)--({(\x+\z)/2},\y+.19)--({(\x+\z)/2+.09},\y+.10)--(\z-.09,\y+.10)--(\z,\y);
+\node[above] at ({(\x+\z)/2},\y+.20){\label};}
+\draw[<->] (3.45,-.32)--(10.15,-.32) node[midway,fill=white,inner sep=1pt]{后续字节数 $=2$};
+\end{tikzpicture}\par}

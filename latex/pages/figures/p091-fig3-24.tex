@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=.77cm,y=.76cm,font=\small,>=Stealth]
+\foreach \x/\i in {0/1,8.7/2}{\draw[CNBlue,fill=CNLight!35](\x-.7,-.8)rectangle(\x+2.7,1.2);\node[above,align=center]at(\x+1,1.2){以太网\\交换机\#\i};
+\foreach \y/\p in {.68/1,-.22/2}{\node[draw=CNBlue,fill=white,inner sep=2pt](p\i\p)at(\x-.39,\y){\p};}
+\foreach \y/\p in {.68/3,-.22/4}{\node[draw=CNBlue,fill=white,inner sep=2pt](p\i\p)at(\x+2.39,\y){\p};}}
+\foreach \x/\y/\t in {-1.95/.92/A,-1.95/-.4/C,12.55/.92/B,12.55/-.4/D}{
+\begin{scope}[shift={(\x,\y)}]\draw[CNBlue,fill=white,thick](-.27,-.18)rectangle(.27,.34);\draw[CNBlue,fill=CNNode](-.38,-.37)rectangle(.38,-.22);\node at({\x<0?-.58:.58},.04){\t};\end{scope}}
+\draw[CNBlue](-1.58,.92)--(p11.west)(-1.58,-.4)--(p12.west)(p23.east)--(12.18,.92)(p24.east)--(12.18,-.4);
+\draw[CNBlue](p13.east)--(p21.west)(p14.east)--(p22.west);
+\draw[CNBlue,->](-1.5,1.05)--node[above]{\textcircled{\scriptsize 1}}(p11.north west);
+\draw[CNBlue,->](4.4,.94)--node[above]{\textcircled{\scriptsize 2}}(5.7,.94);
+\draw[CNBlue,->](p21.east)--node[right]{\textcircled{\scriptsize 3}}(p22.east);
+\draw[CNBlue,->](6,-.02)--node[above]{\textcircled{\scriptsize 4}}(4.4,-.02);
+\draw[CNBlue,->](p14.west)--node[left]{\textcircled{\scriptsize 5}}(p13.west);
+\draw[CNBlue,->](p11.east)--(1.55,.68);\draw[CNBlue,->](p11.east)--(1.4,.2);
+\draw[CNBlue,->](p21.east)--(10.2,.68);\draw[CNBlue,->](p21.east)--(10.1,.2);
+\end{tikzpicture}

@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{8bp}{9.6bp}\selectfont,line width=.45pt]
+\foreach \x/\v in {0/4,49/6}{\draw[CNBlue,fill=CNLight!65] (\x,0) rectangle(\x+41,16);
+\node[font=\bfseries\fontsize{8.1bp}{9.6bp}\selectfont] at(\x+20.5,7.5){IPv\v};
+\node at(\x+20.5,-2.5){版本\v\ 中的网络层};}
+\foreach \x/\y/\txt in {5.9/13.1/ICMP,16.6/13.1/IGMP,35.7/2.4/ARP,59.7/13.1/ICMPv6}
+\node[draw=CNBlue,fill=white,inner xsep=1.25mm,inner ysep=.25mm] at(\x,\y){\txt};
+\end{tikzpicture}

@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=9.4mm,y=7.8mm,font=\scriptsize,>=Stealth,st/.style={draw=CNBlue,fill=white,inner sep=2pt,font=\scriptsize},evt/.style={align=center,inner sep=1pt,font=\scriptsize},client/.style={CNBlue,line width=1.3pt,->},srv/.style={CNBlue,line width=1.35pt,densely dotted,->},alt/.style={CNDark,thin,->}]
+\filldraw[draw=CNBlue,fill=CNLight!65](0,-.65)rectangle(7.42,3.70);\node[anchor=south]at(4.9,3.70){主动关闭};
+\filldraw[draw=CNBlue,fill=CNLight!65](9.32,2.26)rectangle(12.30,5.98);\node[anchor=south]at(10.81,5.98){被动关闭};
+\node[st](start)at(4.97,13.6){CLOSED};\node[left=1pt of start]{起点};
+\node[st](listen)at(4.97,10.67){LISTEN};\node[st](rcv)at(1.05,8.22){SYN-RCVD};\node[st](syn)at(8.75,8.22){SYN-SENT};
+\node[st](est)at(4.75,5.55){ESTABLISHED};\node[evt,above=0pt of est]{数据传送\\阶段};
+\node[st](cw)at(10.82,5.55){CLOSE-WAIT};\node[st](last)at(10.82,2.72){LAST-ACK};\node[st](final)at(10.82,-.13){CLOSED};\node[right=1pt of final]{终点};
+\node[st](f1)at(1,2.85){FIN-WAIT-1};\node[st](f2)at(1,-.13){FIN-WAIT-2};\node[st](closing)at(5.80,2.85){CLOSING};\node[above=2pt of closing]{同时关闭};\node[st](wait)at(5.80,-.13){TIME-WAIT};
+\draw[srv](start.south west)--(listen.north west)node[midway,left,evt]{被动打开\\创建TCB};
+\draw[alt](listen.north east)--(start.south east)node[midway,right,evt]{关闭\\删除TCB};
+\draw[client](start.east)--(9.17,12.25)--(9.17,8.5)node[pos=.37,right,evt]{主动打开\\创建TCB\\发送SYN};
+\draw[alt](syn.north)--(8.75,11.15)--(start.east);\node[evt]at(7.75,11.05){关闭\\删除TCB};
+\draw[srv](listen.west)--(rcv.north west)node[pos=.49,above left,evt]{收到SYN\\发送SYN, ACK};
+\draw[alt](rcv.north east)--(listen.south west)node[midway,below right,evt]{收到RST};
+\draw[alt](listen.east)--(syn.north west)node[midway,above right,evt]{发送SYN};
+\draw[alt](syn.west)--(rcv.east)node[midway,above,evt]{收到SYN\\发送SYN, ACK};
+\draw[srv](rcv.south east)--(est.north west)node[pos=.39,above right,evt]{收到对SYN的ACK};
+\draw[client](syn.south west)--(est.north east)node[pos=.40,below right,evt]{收到SYN, ACK\\发送ACK};
+\draw[srv](est.east)--(cw.west)node[midway,above,evt]{收到FIN\\发送ACK};
+\draw[client](est.south west)--(f1.north east)node[midway,above left,evt]{关闭\\发送FIN};
+\draw[alt](rcv.south west)--(f1.north west)node[midway,right,evt]{关闭\\发送FIN};
+\draw[srv](cw.south)--(last.north)node[midway,left,evt]{关闭\\发送FIN};
+\draw[srv](last.south)--(final.north)node[midway,left,evt]{收到对FIN的ACK};
+\draw[alt](f1.east)--(closing.west)node[midway,above,evt]{收到FIN\\发送ACK};
+\draw[alt](f1.south east)--(wait.north west)node[pos=.40,above right,evt]{收到FIN和对FIN的ACK\\发送ACK};
+\draw[alt](closing.south)--(wait.north)node[midway,right,evt]{收到对FIN\\的ACK};
+\draw[client](f1.south west)--(f2.north west)node[midway,right,evt]{收到对FIN的ACK};
+\draw[client](f2.east)--(wait.west)node[midway,above,evt]{收到FIN\\发送ACK};
+\draw[client](wait.east)--(final.west)node[midway,above,evt]{等待2MSL时间后\\删除TCB};
+\end{tikzpicture}

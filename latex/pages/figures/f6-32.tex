@@ -1,0 +1,21 @@
+\par{\centering\begin{tikzpicture}[x=.82cm,y=.82cm,draw=CNBlue,font=\fontsize{7.3bp}{8bp}\selectfont,every node/.style={inner sep=.7pt}]
+\def\shownode#1{\pgfmathsetmacro{\an}{90-11.25*#1}\draw[fill=CNLight] (n#1) circle(2.9pt);\node at (\an:2.13cm){N#1};}
+\def\keytag#1#2#3#4{\node[draw=CNBlue,fill=white,inner sep=1.4pt] (k#1) at (#3,#4){K#1};\draw[->,shorten >=3pt] (k#1)--(n#2);}
+\foreach \off/\which in {0/0,7.95/1}{\begin{scope}[shift={(\off,0)}]
+\draw (0,0) circle(1.86cm);\foreach \v in {0,...,31}{\pgfmathsetmacro{\an}{90-11.25*\v}
+\coordinate (n\v) at (\an:1.86cm);\fill[CNBlue] (n\v) circle(1.4pt);\node at (\an:1.65cm){\v};}
+\foreach \v in {4,7,10,20,30}{\shownode{\v}}
+\ifnum\which=0\shownode{26}\else\shownode{13}\fi
+\keytag{31}{4}{1.28}{2.50}\keytag{2}{4}{2.06}{2.45}\keytag{8}{10}{2.95}{-.56}
+\ifnum\which=0
+\keytag{29}{30}{-1.90}{2.11}\keytag{23}{26}{-2.85}{.31}\keytag{12}{20}{-1.99}{-2.36}
+\node at (0,-2.98){(a) KID 和 NID 映射在环上};
+\else
+\keytag{29}{30}{-1.95}{2.12}\keytag{23}{30}{-2.38}{1.56}\keytag{12}{13}{2.41}{-1.91}
+\node at (0,-2.98){(b) N13 加入，N26 退出};
+\fi
+\end{scope}}
+\draw (2.88,1.54) rectangle (5.02,2.56);
+\node[right] at (2.95,2.25){图例：};\draw[fill=CNLight] (3.94,2.25) circle(2.9pt);\node[right] at (4.13,2.25){NID};
+\draw (3.81,1.73) rectangle (4.07,1.99);\node[right] at (4.13,1.86){KID};
+\end{tikzpicture}\par}

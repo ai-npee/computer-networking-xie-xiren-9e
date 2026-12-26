@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+\tikzset{st/.style={draw=CNBlue,thick,minimum width=2.6cm,minimum height=.6cm,align=center},ex/.style={fill=CNLight,minimum width=3.4cm,minimum height=.66cm,align=center}}
+\foreach \y/\n/\t in {4.8/s0/链路静止,3.2/s1/链路建立,1.6/s2/鉴别,0/s3/网络层协议,-1.6/s4/链路打开}
+\node[st](\n)at(0,\y){\t};
+\node[st](end)at(-5.3,1.6){链路终止};
+\foreach \a/\b/\t in {s0/s1/物理层连接建立,s1/s2/LCP 配置协商,s2/s3/鉴别成功或无须鉴别,s3/s4/NCP 配置协商}
+\draw[CNBlue,->](\a.south)--node[right]{\t}(\b.north);
+\draw[CNBlue,->](s2.west)--node[above]{鉴别失败}(end.east);
+\draw[CNBlue,->](end.north)--node[left,align=center]{LCP 链路\\终止}++(0,3.4)--(s0.west);
+\draw[CNBlue,->](s1.west)--++(-2.2,0)--node[left,align=center]{LCP 配置\\协商失败}++(0,1.3)--(s0.west|-0,4.5);
+\draw[CNBlue,->](s4.west)-|node[near end,left,align=center]{链路故障或\\关闭请求}(end.south);
+\foreach \y/\n/\t in {4.8/e0/设备之间无链路,3.2/e1/物理链路,1.6/e2/LCP 链路,0/e3/已鉴别的 LCP 链路,-1.6/e4/{已鉴别的 LCP 链路\\和 NCP 链路}}
+\node[ex](\n)at(4.8,\y){\t};
+\foreach \a/\b in {e0/e1,e1/e2,e2/e3,e3/e4}\draw[CNBlue,->](\a.south)--(\b.north);
+\end{tikzpicture}

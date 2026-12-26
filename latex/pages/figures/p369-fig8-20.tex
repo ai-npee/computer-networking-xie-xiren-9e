@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=.95cm,y=.78cm,font=\fontsize{7.3bp}{8.2bp}\selectfont,>=Stealth,gn/.style={draw=CNBlue,fill=white,minimum width=10mm,minimum height=7mm,align=center}]
+\foreach \a/\b/\tag in {0/.69/UE,1.12/3.90/E-UTRAN,4.46/8.36/{EPC（全IP）}}{\path[fill=CNLight,rounded corners=5pt](\a,.35)rectangle(\b,2.95);\node at({(\a+\b)/2},3.14){\tag};}
+\foreach \x/\y/\id in {1.64/.68/a,2.25/2.03/b,3.26/1.10/c}{\draw[draw=CNBlue,fill=CNNode](\x-.12,\y-.29)--(\x,\y+.37)--(\x+.12,\y-.29)--cycle;\draw[CNBlue](\x-.08,\y-.09)--(\x+.08,\y-.09);\draw[CNBlue](\x-.18,\y+.36)arc(220:140:.11);\draw[CNBlue](\x+.18,\y+.36)arc(-40:40:.11);\coordinate(\id)at(\x,\y);}\node[left]at(1.60,.89){eNB};\node[left]at(2.20,2.24){eNB};\node[right]at(3.30,1.28){eNB};
+\foreach \y in {1.00,2.57}{\draw[draw=CNBlue,fill=white](.26,\y-.12)rectangle(.42,\y+.13);\draw[CNBlue](.27,\y-.04)--(.40,\y-.04);}
+\draw[CNBlue,dashed](.44,2.58)--(2.19,2.60) (.44,.99)--(1.62,1.10);\draw[CNBlue](.44,2.53)--(2.15,2.56) (.44,.94)--(1.60,1.05);
+\node[align=center,fill=CNLight,inner sep=.5pt]at(.66,1.79){空口\\(空中接口)};
+\draw[CNBlue,dotted,<->](a)--(b);\draw[CNBlue,dotted,<->](b)--(c);\draw[CNBlue,dotted,<->](c)--(a);
+\draw[white,thick](4.45,1.63)--(8.37,1.63);
+\node[gn](m)at(5.18,2.28){MME};\node[gn](h)at(6.78,2.28){HSS};\node[gn](s)at(5.18,.96){S-GW};\node[gn](p)at(6.78,.96){P-GW};
+\node at(7.89,2.28){控制面};\node at(7.89,.96){用户面};
+\draw[CNBlue,dashed](m)--(h) (m)--(s); \foreach \q/\o in {a/.06,b/.28,c/.48}{\draw[CNBlue,dashed](\q)--++(\o,0)|-(m.west);\draw[CNBlue](\q)--++(\o,0)|-(s.west);}
+\draw[CNBlue](s)--(p)--(9.68,.96);\node[above]at(8.89,.96){IP分组};\node[draw=CNBlue,cloud,cloud puffs=11,cloud puff arc=105,aspect=2]at(10.15,.96){互联网};
+\draw[CNBlue](8.82,2.02)rectangle(11.0,3.21);\foreach \y/\t in {2.97/信令,2.62/数据,2.28/X2接口}{\node[anchor=west]at(8.91,\y){\t};}\draw[CNBlue,dashed](9.86,2.97)--(10.82,2.97);\draw[CNBlue](9.86,2.62)--(10.82,2.62);\draw[CNBlue,dotted,<->](9.86,2.28)--(10.82,2.28);
+\foreach \a/\b/\t in {-.14/.86/{用户\\设备},.88/4.12/{演进的\\无线接入网},4.16/8.36/{演进的\\分组核心网}}{\draw[CNBlue,<->](\a,-.16)--(\b,-.16);\node[align=center,fill=white,inner sep=1pt]at({(\a+\b)/2},-.16){\t};}
+\end{tikzpicture}

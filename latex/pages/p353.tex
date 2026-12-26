@@ -1,0 +1,20 @@
+\CNPage{353}
+\noindent Alliance)于2021年5月11日正式更名为\CNBlueText{连接标准联盟 CSA (Connectivity Standards Alliance)} [W-CSA]。ZigBee现在是CSA管理的技术之一。
+
+{\centering\input{pages/figures/p364-fig8-15.tex}\CNFigCaption{8-15}{ZigBee的协议栈}\par}
+IEEE 802.15.4的物理层定义了\CNTabRef{8-3}所示的三个频段（都是免费开放的）。
+
+{\centering\CNTabCaption{8-3}{IEEE 802.15.4物理层使用的三个频段}
+{\small\renewcommand{\arraystretch}{.98}\begin{tabular}{|c|c|c|}\hline
+\rowcolor{CNLight}\makebox[31mm]{频段}&\makebox[24mm]{数据率}&\makebox[19mm]{信道数}\\\hline
+2.4 GHz（全球）&250 kbit/s&16\\\hline
+915 MHz（美国）&40 kbit/s&10\\\hline
+868 MHz（欧洲）&20 kbit/s&1\\\hline
+\end{tabular}}\par}
+在MAC层，主要沿用802.11无线局域网标准的CSMA/CA协议。这就是说，在传输之前，会先检查信道是否空闲，若信道空闲，则开始进行数据传输；若没有收到确认，则执行退避算法重传。
+
+在网络层，ZigBee可采用星形拓扑、网状拓扑或两者的组合（如\CNFigRef{8-16}所示）。ZigBee的节点按功能的强弱可划分为两大类，即\CNBlueText{全功能设备 FFD (Full-Function Device)}和\CNBlueText{精简功能设备 RFD (Reduced-Function Device)}。RFD节点是ZigBee网络中数量最多的\CNBlueText{端设备}（如\CNFigRef{8-16}中的9个蓝色小圆点），它的电路简单，存储容量较小，因而成本较低。FFD节点具备\CNBlueText{控制器(controller)}的功能，能够提供数据交换功能，是ZigBee网络中的路由器。RFD节点只能与处在该星形网中心的FFD节点交换数据。在一个ZigBee网络中，有一个FFD充当该网络的\CNBlueText{协调器(coordinator)}。协调器负责维护整个ZigBee网络的节点信息，同时还可以与其他ZigBee网络的协调器交换数据。通过各网络协调器的相互通信，可以得到覆盖更大范围、超过65000个节点的ZigBee网络。
+
+{\centering\input{pages/figures/p364-fig8-16.tex}\CNFigCaption{8-16}{ZigBee的组网方式}\par}
+\CNMinor{3}{高速WPAN}
+高速WPAN (High-Rate WPAN, HR-WPAN)的标准是IEEE 802.15.3，它是专为在便携式多媒体装置之间传送数据而制定的。这个标准支持$11\sim55$ Mbit/s的数据率。这在个人使用的数码设备日益增多的情况下特别方便。例如，使用高速WPAN，不用连接线就能把计算机和在同一间屋子

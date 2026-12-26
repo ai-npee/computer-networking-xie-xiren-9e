@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=8mm,y=5mm,font=\small,>=Stealth]
+\foreach \x/\h in{0/1,10/2}{
+\draw[CNBlue](\x,3.6)rectangle(\x+4,5.0);\draw[CNBlue](\x,1.5)rectangle(\x+4,2.8);
+\node[above]at(\x+2,5){$\mathrm H_{\h}$};
+\ifnum\h=1
+\node[left]at(\x,4.3){应用层};\node[left]at(\x,3.25){端口};\node[left]at(\x,2.15){传输层};
+\foreach \i/\p/\n in{.7/a/1,2/b/2,3.3/c/3}{\draw[fill=CNLight,draw=CNBlue](\x+\i-.22,3.04)rectangle(\x+\i+.22,3.55);\foreach \y in{3.2,3.33,3.46}\draw[CNBlue](\x+\i-.20,\y)--(\x+\i+.20,\y);\node[left]at(\x+\i-.2,3.28){\p};\node[above]at(\x+\i,4.2){$\mathrm P_\n$};\draw[CNBlue,->](\x+\i,4.25)--(\x+\i,3.55);\draw[CNBlue,thick,->](\x+\i,2.85)--(\x+2,1.55);}
+\node[right]at(\x+4,4.7){应用进程};\node[right]at(\x+4.7,2.1){复用};\draw[CNBlue,<-](\x+3.75,2.1)--++(.95,0);
+\else
+\node[right]at(\x+4,4.3){应用层};\node[right]at(\x+4,3.25){端口};\node[right]at(\x+4,2.15){传输层};
+\foreach \i/\p/\n in{1.1/x/4,2.9/y/5}{\draw[fill=CNLight,draw=CNBlue](\x+\i-.22,3.04)rectangle(\x+\i+.22,3.55);\foreach \y in{3.2,3.33,3.46}\draw[CNBlue](\x+\i-.20,\y)--(\x+\i+.20,\y);\node[left]at(\x+\i-.2,3.28){\p};\node[above]at(\x+\i,4.2){$\mathrm P_\n$};\draw[CNBlue,->](\x+\i,3.55)--(\x+\i,4.25);\draw[CNBlue,thick,->](\x+2,1.55)--(\x+\i,2.85);}
+\node[left]at(\x,4.7){应用进程};\node[left]at(\x-.75,2.1){分用};\draw[CNBlue,->](\x-.7,2.1)--(\x+.25,2.1);
+\fi
+}
+\draw[CNBlue,densely dotted,thick](2,1.5)--(2,.0)--(12,0)--(12,1.5);
+\node[above]at(3.9,.12){不可靠的信道};
+\foreach \x/\t in{6/a\to x,7.4/a\to y,8.8/b\to x,10.2/c\to y}{\draw[CNBlue,->](\x-.25,.15)--(\x+.35,.15);\node[above]at(\x,.2){$\mathrm{\t}$};}
+\node[below]at(7,0){请注意：传输层之间的这条虚线不是一条连接};
+\end{tikzpicture}

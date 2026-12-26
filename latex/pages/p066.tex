@@ -1,0 +1,24 @@
+\CNPage{66}
+\noindent 成为局域网中的主流传输媒体。当数据率更高时，往往需要使用光纤作为传输媒体。
+
+必须指出，局域网工作的层次跨越了数据链路层和物理层。由于局域网技术中有关数据链路层的内容比较丰富，因此我们就把局域网的内容放在“数据链路层”这一章中讨论。但这并不表示局域网仅仅和数据链路层有关。
+
+共享信道要着重考虑的一个问题就是如何使众多用户能够合理而方便地共享通信媒体资源。这在技术上有以下两种方法。
+
+（1）\CNBlueText{静态划分信道}，如在第 2 章的 2.4 节中已介绍过的几种常用信道复用技术。但这种划分信道的方法代价较高，不适合局域网使用。
+
+（2）\CNBlueText{动态媒体接入控制}，又称为\CNBlueText{多点接入(multiple access)}，它又分为以下两类：
+\begin{itemize}[leftmargin=2.4em,itemsep=0pt,topsep=0pt,label=\textcolor{CNBlue}{$\bullet$}]
+\item \CNBlueText{随机接入}\quad 随机接入的特点是所有的用户可随机地发送信息。但如果恰巧有两个或更多的用户在同一时刻发送信息，那么在共享媒体上就要产生\CNBlueText{碰撞}（即发生了\CNBlueText{冲突}），使得这些用户的发送都失败。因此，必须有解决碰撞的网络协议。
+\item \CNBlueText{受控接入}\quad 受控接入的特点是用户不能随机地发送信息而必须服从一定的控制。这类的典型代表就是集中控制的多点线路\CNBlueText{探询(polling)}，或称为\CNBlueText{轮询}。
+\end{itemize}
+下面开始介绍最早流行的 10 Mbit/s 速率的以太网，它使用的就是上述的随机接入。
+\CNMinor{1}{以太网的两个主要标准}
+以太网是美国施乐(Xerox)公司的 Palo Alto 研究中心（简称为 PARC）于 1975 年研制成功的。那时，以太网是一种基带总线局域网，数据率为 2.94 Mbit/s。以太网用无源电缆作为总线来传输数据帧，并以曾经在历史上表示传播电磁波的\CNBlueText{以太(Ether)}来命名。1976 年 7 月，Metcalfe 和 Boggs 发表了他们的以太网里程碑论文[METC76]。1980 年 9 月，DEC 公司、英特尔(Intel)公司和施乐公司联合提出了 10 Mbit/s 以太网规约的第一个版本 DIX V1（DIX 是这三个公司名称的缩写）。1982 年又修改为第二版规约（实际上也就是最后的版本），即 DIX Ethernet V2，成为世界上第一个技术上成熟的局域网产品的规约。
+
+IEEE 802 委员会\footnotemark[1]的 802.3 工作组于 1983 年在 DIX Ethernet V2 的基础上制定了第一个局域网标准 IEEE 802.3[W-IEEE802.3]，数据率为 10 Mbit/s。IEEE 802.3 标准与以太网的标准 DIX Ethernet V2 差别非常小。
+
+由于当时出现的几种局域网都各有优缺点，很难判断哪一种是最好的，IEEE 802 委员会只好制定了多种局域网标准。局域网的数据链路层被拆成\CNBlueText{逻辑链路控制 LLC (Logical Link Control)}和\CNBlueText{媒体接入控制 MAC (Medium Access Control)}两个子层。与接入媒体有关的属于 MAC 子层，而与媒体无关的 LLC 子层则用来为不同的 MAC 子层提供到网络层的统一接口（见\CNFigRef{3-14}）。
+\par\noindent{\centering\resizebox{.78\linewidth}{!}{\input{pages/figures/p077-fig3-14}}\par}
+\CNFigCaption{3-14}{LLC 子层看不见下面局域网的物理层}
+\footnotetext[1]{\normalfont\fontsize{8bp}{10.5bp}\selectfont 注：IEEE 802 局域网/城域网标准委员会 IEEE 802 LMSC (LAN/MAN Standards Committee) [W-IEEE802]是专门制定局域网和城域网标准的机构，其下属的工作组与本书有关的有以下几个：802.1——高层局域网协议工作组，802.3——以太网工作组，802.11——无线局域网工作组，802.15——无线特种网 WSN (Wireless Specialty Network)工作组。}

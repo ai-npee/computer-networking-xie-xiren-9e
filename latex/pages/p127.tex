@@ -1,0 +1,21 @@
+\CNPage{127}
+可以看出，SRv6技术使数据报的路径选择和修改都由源主机控制，无须每个中间节点参与路径规划。网络运营者可以根据业务需求，自定义数据报的路径和处理方式。这样就可以在数据报流经不同节点时，灵活地组合和执行各种网络功能，比如防火墙、负载均衡、服务质量调整等。关于SRv6的RFC建议标准可参考[RFC 8402, 8754, 8986]。
+
+\CNSubsection{4.5.4}{ICMPv6}
+和IPv4一样，IPv6也不保证数据报的可靠交付，因为互联网中的路由器可能会丢弃数据报。因此IPv6也需要使用ICMP来反馈一些差错信息。新的版本称为ICMPv6 [RFC 4443, STD89]，它比ICMPv4（这里和后面的ICMPv4就是\CNSectionRef{4.3}中的ICMP）要复杂得多。地址解析协议ARP和互联网组管理协议IGMP的功能都已被合并到ICMPv6中（如\CNFigRef{4-34}所示）。
+
+{\centering\input{pages/figures/p138-fig4-34.tex}\par}
+\CNFigCaption{4-34}{新旧版本中的网络层的比较}
+
+ICMPv6是IPv6不可分割的网络层协议，利用报文来报告差错，获取信息，探测邻站或管理多播通信。ICMPv6还增加了几个定义报文功能及含义的其他协议。\CNFigRef{4-35}给出了ICMPv6报文的4种类型。这4种报文都具有相同的格式（报文的前32位都一样，都是8位类型、8位代码和16位校验和），并且所有报文类型都由ICMPv6协议处理。需要注意的是，虽然ICMPv6和ICMPv4的前三个字段（类型、代码、校验和）在格式上看似相同，但它们在应用、功能和具体实现上有很大的不同。
+
+{\centering\input{pages/figures/p138-fig4-35.tex}\par}
+\CNFigCaption{4-35}{ICMPv6报文的分类}
+
+IPv6之所以这样设计，是希望减少独立协议的数量，使网络栈更加模块化和易于实现。而网络设备和操作系统只需要实现一个控制协议而不是多个独立协议。这样，ICMPv6就成为IPv6网络控制中心。
+
+但从功能上考虑，\CNFigRef{4-35}中右边的两种报文分别属于另外两类协议，我们将在以后的\CNSectionRef{4.5.5}和\CNSectionRef{4.8}陆续讨论。\CNFigRef{4-35}中左边的两种报文在功能方面对应于ICMPv4，下面对其中比较常用的报文与对应的ICMPv4报文进行一下对比。
+\begin{itemize}[leftmargin=3em,label={\color{CNBlue}\small$\bullet$},nosep]
+\item ICMPv6的\CNBlueText{终点不可达报文}，代码字段比ICMPv4的更丰富，有更多的细分类型，包含了一些IPv6特有的错误类型，如管理机构禁止访问目的主机等，由路由器将此报文发送给源主机。当因网络拥塞丢弃数据报时，则不发送此报文。
+\item ICMPv6的\CNBlueText{分组太长报文(packet too big)}。在介绍ICMPv4时，我们讲过，若数据报长度超过了路由器链路的MTU，且设置了$\mathrm{DF}=1$，则路由器就丢弃该数据报，并向源主机
+\end{itemize}

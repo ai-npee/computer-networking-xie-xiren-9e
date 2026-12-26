@@ -1,0 +1,25 @@
+\CNPage{119}
+\providecommand{\CNnetfourbadge}[1]{\tikz[baseline=(m.base)]\node[circle,fill=CNBlue,text=white,inner sep=.12ex,font=\bfseries\scriptsize](m){#1};}
+\noindent 地址，其他的服务器可以释放它们所提供的IP地址。
+
+(4) 提供IP地址的DHCP服务器发送\CNBlueText{确认报文\CNnetfourbadge{4}DHCPACK}，以确认分配，并完成IP地址的租约。这一步表示IP地址已正式配置在DHCP客户——主机A上。从这时起，主机A就可以使用这个IP地址了。这种状态叫作\CNBlueText{绑定状态(bound state)}，因为主机A的IP地址和MAC地址已经完成绑定，并且可以开始使用得到的临时IP地址了。
+
+主机A在分配到IP地址后，要根据服务器提供的租用期$T$设置两个计时器$T_1$和$T_2$，$T_1=0.5T$，$T_2=0.875T$。当$T_1$时间到时，DHCP客户就发送请求报文DHCPREQUEST，要求更新租用期。DHCP服务器若同意，则发回确认报文DHCPACK。DHCP客户将得到新的租用期，并重新设置计时器。反之，若服务器不同意，则发回\CNBlueText{否认报文DHCPNACK}。这时DHCP客户必须停止使用原来的IP地址。若想继续接入互联网，就必须重新申请IP地址。
+
+若DHCP服务器不响应DHCP客户的更新租用期请求，则DHCP客户会持续尝试联系原DHCP服务器，直到计时器$T_2$到期（即租用期剩余12.5\%时），DHCP客户就进入重新绑定状态，开始广播请求报文DHCPREQUEST，向任意可用的DHCP服务器请求延长租用期。
+
+若有其他服务器响应并同意续租，则返回DHCPACK，DHCP客户就接受新的租约，并继续使用该IP地址。若仍无服务器响应，则DHCP可继续使用原IP地址，直到租用期完全到期。这时就必须放弃该IP地址并重新申请IP地址。
+
+DHCP客户可以随时提前终止服务器所提供的租用期，这时只需向DHCP服务器发送\CNBlueText{释放报文DHCPRELEASE}，这可以让DHCP服务器知道该IP地址可以被重新分配。当DHCP客户正常关机时，通常也会向DHCP服务器发送释放报文。
+
+DHCP服务器会使用租用期来管理IP地址。即使DHCP客户没有明确释放IP地址，一旦租用期到了，已分配的IP地址也会被收回到IP地址池中，重新变为可用状态。
+
+最后要指出，ISP通常不会在每一个网络上都设置一个DHCP服务器，因为这样会使DHCP服务器的数量太多。但ISP可以在每一个没有DHCP服务器的网络中设置一个DHCP\CNBlueText{中继代理(relay agent)}（通常是一台路由器），它配置了DHCP服务器的IP地址信息。当DHCP中继代理收到主机A的\CNBlueText{广播}DHCP发现报文后，就以\CNBlueText{单播}方式向DHCP服务器转发此DHCP发现报文。收到DHCP服务器回答的DHCP提供报文后，DHCP中继代理再把DHCP提供报文发回给主机A。这样就保证了DHCP客户发送的DHCP发现报文一定会被至少一个DHCP服务器收到。
+
+DHCP很适合用于经常移动位置的计算机。当计算机使用Windows操作系统时，点击“控制面板”的“网络”图标就可以找到某个连接中的“网络”下面的菜单，找到TCP/IP协议后点击其“属性”按钮，若选择“自动获得IP地址”和“自动获得DNS服务器地址”选项，就表示使用DHCP协议。
+
+由于DHCP要使用UDP报文，因此属于应用层的协议。但从功能上看，DHCP确实是网络层的重要管理协议，如果不给主机配置IP地址，那么主机就不可能连接到互联网。因此，DHCP协议无论放在应用层还是网络层讲授，都是合理的。
+
+\CNSection{4.5}{IPv6}
+
+IP协议是互联网的核心协议。现在使用的IP协议（即IPv4）是在20世纪70年代末期设计的。互联网经过几十年的飞速发展，在2011年2月3日，IANA开始停止向地区互联网注册机构RIR分配IPv4地址，正式宣布IPv4地址已经全部耗尽。不久，各地区互联网地址分配机

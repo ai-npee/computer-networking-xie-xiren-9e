@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1.06cm,y=.74cm,font=\fontsize{7.4bp}{8.4bp}\selectfont,>=Stealth,b/.style={draw=CNBlue,fill=white,minimum width=1.42cm,minimum height=5.4mm,inner sep=1pt,align=center},sw/.style={ellipse,draw=CNBlue,fill=CNLight,inner sep=0pt,minimum width=7mm,minimum height=3.1mm},trace/.style={draw=CNBlue,dashed,->},num/.style={text=CNBlue,inner sep=.2pt,fill=white}]
+\foreach \a/\b in {0/1.35,1.85/4.5,5.05/6.54,7.05/8.3}{\filldraw[draw=CNBlue,fill=CNLight!65](0,\a)rectangle(8.4,\b);}
+\node[left]at(0,7.7){应用平面};\node[left,align=center]at(0,5.78){到应用平\\面的接口};\node[left,align=center]at(0,3.17){全网状态\\管理层};\node[left]at(0,.7){通信层};
+\foreach \x/\v/\n in {1.12/路由计算/route,3.15/流量工程/te,5.16/$\cdots$/other,7.15/负载均衡/lb}{\node[b](\n)at(\x,7.69){\v};}
+\foreach \x/\v/\n in {1.15/{网络\\视图}/view,3.13/$\cdots$/ov,5.16/{REST风格\\的API}/rest,7.15/{意图\\API}/intent}{\node[b](\n)at(\x,5.79){\v};}
+\foreach \x/\v/\n in {2.14/{统计\\信息}/stat,4.2/$\cdots$/ost,7.14/{主机\\信息}/host}{\node[b](\n)at(\x,3.77){\v};}
+\foreach \x/\v/\n in {1.43/{交换机\\信息}/swinfo,3.78/{链路状态\\信息}/link,6.05/{流表\\管理}/flow}{\node[b](\n)at(\x,2.47){\v};}
+\foreach \x/\v/\n in {1.12/OpenFlow/of,3.15/OVSDB/ovsd,5.16/$\cdots$/oc,7.15/SNMP/snmp}{\node[b](\n)at(\x,.67){\v};}
+\node[sw,label=below:$\mathrm S_1$](s1)at(1.12,-1.65){};\node[sw,label=below left:$\mathrm S_2$](s2)at(3.5,-1.06){};\node[sw,label=below left:$\mathrm S_3$](s3)at(3.5,-2.48){};\node[sw,label=below:$\mathrm S_4$](s4)at(5.78,-1.65){};
+\node[draw=CNBlue,label=left:$\mathrm H_1$,fill=CNLight,minimum size=3.4mm,inner sep=0pt](h)at(-.55,-1.65){};\node[draw=CNBlue,label=right:$\mathrm W_1$,fill=CNLight,minimum height=5mm,minimum width=3mm,inner sep=0pt](w)at(7.1,-1.65){};
+\draw[CNBlue](h)--(s1)--(s3)--(s4)--(s2)--(s3);\draw[CNBlue](s4)--(w);
+\ifnum\CNreroute=0\draw[CNBlue](s1)--(s2);\fi
+\draw[trace](s1.north)--(of.south)node[pos=.65,left,num]{{\fontspec{Segoe UI Symbol}①}};
+\draw[trace](view.north)--(route.south);\node[num]at(1.38,6.80){\ifnum\CNreroute=0{\fontspec{Segoe UI Symbol}③}\else{\fontspec{Segoe UI Symbol}④}\fi};
+\draw[trace]([xshift=5pt]route.south)--++(0,-.47)-|(flow.north)node[pos=.52,right,num]{\ifnum\CNreroute=0{\fontspec{Segoe UI Symbol}④}\else{\fontspec{Segoe UI Symbol}⑤}\fi};
+\draw[trace](flow.south)--++(0,-.55)-|([xshift=4pt]of.north)node[pos=.15,below,num]{\ifnum\CNreroute=0{\fontspec{Segoe UI Symbol}⑤}\else{\fontspec{Segoe UI Symbol}⑥}\fi};
+\ifnum\CNreroute=0\draw[trace]([xshift=-5pt]of.north)--++(0,.50)-|(.24,6.80)-|([xshift=-5pt]route.south);\node[num]at(.31,1.61){{\fontspec{Segoe UI Symbol}②}};\else
+\draw[trace]([xshift=-4pt]of.north)--++(0,.51)-|(link.south);\node[num]at(1.65,1.60){{\fontspec{Segoe UI Symbol}②}};\draw[trace](link.north)--(3.78,3.02)--(3.16,3.02)--(3.16,4.78)--(.29,4.78)--(.29,6.80)-|([xshift=-6pt]route.south);\node[num]at(.33,6.81){{\fontspec{Segoe UI Symbol}③}};\fi
+\coordinate(k)at(1.50,-.41);\draw[CNBlue,dashed]([xshift=4pt]of.south)--(k)node[right,num]{\ifnum\CNreroute=0{\fontspec{Segoe UI Symbol}⑥}\else{\fontspec{Segoe UI Symbol}⑦}\fi};
+\draw[trace](k)--(s1.north east);\draw[trace](k)--(s4.north);\ifnum\CNreroute=0\draw[trace](k)--(s2.north);\else\draw[trace](k)--(s3.north);\fi
+\end{tikzpicture}

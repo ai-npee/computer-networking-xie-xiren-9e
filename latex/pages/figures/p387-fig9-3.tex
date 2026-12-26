@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=.86cm,y=.77cm,font=\fontsize{8.3bp}{9.5bp}\selectfont,>=Stealth,sty/.style={draw=CNBlue,rounded corners=4pt},layer/.style={sty,fill=CNLight!75},panel/.style={sty,fill=white}]
+\draw[layer](0,4.82)rectangle(8.6,6.18);
+\draw[layer](0,2.30)rectangle(8.6,3.95);
+\draw[layer](0,.02)rectangle(8.6,1.28);
+\node[anchor=west]at(.16,5.48){应用层};\node[anchor=west]at(.16,3.12){控制层};\node[anchor=west]at(.16,.63){基础设施层};
+\draw[layer](2.02,2.42)rectangle(8.48,3.81);\node[align=center]at(2.68,3.10){SDN\\控制器};
+\foreach \i in{2,1,0}{\draw[panel]({3.30+.25*\i},{5.05+.14*\i}) rectangle ({7.72+.25*\i},{5.69+.14*\i});\draw[panel]({3.66+.20*\i},{2.62+.13*\i}) rectangle ({7.77+.20*\i},{3.31+.13*\i});}
+\node at(5.51,5.37){网络应用};\node at(5.72,2.97){网络服务};
+\foreach \x/\y in{4.5/.92,7.09/.92,3.46/.31,6.55/.31}{\node[panel,minimum width=1.83cm,minimum height=.38cm]at(\x,\y){网络设备};}
+\foreach\x in{4.57,6.63}{\draw[CNBlue,dashed,<->](\x,5.03)--(\x,3.83);}
+\foreach\x in{4.67,7.01}{\draw[CNBlue,dashed,<->](\x,2.60)--(\x,1.18);}
+\node at(5.62,4.38){北向接口};\node[align=center]at(5.75,1.78){南向接口\\如OpenFlow};
+\end{tikzpicture}

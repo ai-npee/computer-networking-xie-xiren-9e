@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=9mm,y=5.1mm,font=\small,>=Stealth]
+\foreach \x/\t/\v in{0/无差错情况/a,8/超时重传/b}{
+\draw[CNBlue,->](\x,6)--(\x,-.2)node[below]{$t$};\draw[CNBlue,->](\x+2.5,6)--(\x+2.5,-.2)node[below]{$t$};\node[above]at(\x,6){A};\node[above]at(\x+2.5,6){B};\node[below]at(\x+1.25,-.62){(\v)\t};}
+\foreach \i/\y in{1/5.6,2/3.7,3/1.8}{\draw[CNBlue,thick,->](0,\y)--(2.5,\y-.88);\draw[CNDark,->](2.5,\y-.98)--(0,\y-1.78);\node[left]at(0,\y){发送$\mathrm M_\i$};\node[right]at(2.5,\y-.98){确认$\mathrm M_\i$};}
+\draw[CNBlue,thick,->](8,5.6)--(9.62,5.03);\node[font=\Large,text=CNBlue]at(9.7,4.98){$\times$};\draw[CNBlue,dashed,->](9.8,4.93)--(10.5,4.68);\draw[CNBlue,dashed,->](10.5,4.55)--(8,3.75);
+\node[left]at(8,5.6){发送$\mathrm M_1$};\node[right,fill=CNLight,align=center]at(10.6,4.75){丢弃有差错\\的报文};
+\draw[CNBlue,<->](7.7,5.6)--(7.7,3.55);\node[draw=CNBlue,fill=CNLight,anchor=east]at(7.55,3.55){超时重传$\mathrm M_1$};
+\draw[CNBlue,thick,->](8,3.55)--(10.5,2.68);\draw[CNBlue,->](10.5,2.55)--(8,1.8);\node[right]at(10.5,2.55){确认$\mathrm M_1$};
+\draw[CNBlue,thick,->](8,1.66)--(10.5,.8);\node[left]at(8,1.66){发送$\mathrm M_2$};
+\end{tikzpicture}

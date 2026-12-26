@@ -1,0 +1,24 @@
+\CNPage{339}
+另一种建立关联的方法是\CNBlueText{主动扫描}（如\CNLink{cn.fig.8-2}{图 8-2(b)}所示），其步骤如下：
+
+\tikz[baseline=(n.base)]\node[circle,fill=CNBlue,text=white,inner sep=.6pt,font=\fontsize{6bp}{6bp}\selectfont] (n){1}; 移动站 A 主动发出广播的\CNBlueText{探测请求帧(probe request frame)}，让所有能够收到此帧的接入点都知道有移动站要求建立关联（见\CNLink{cn.fig.8-2}{图 8-2(b)}中的多个虚线箭头）。
+
+\tikz[baseline=(n.base)]\node[circle,fill=CNBlue,text=white,inner sep=.6pt,font=\fontsize{6bp}{6bp}\selectfont] (n){2}; 现在两个接入点都回答\CNBlueText{探测响应帧(probe response frame)}。
+
+\tikz[baseline=(n.base)]\node[circle,fill=CNBlue,text=white,inner sep=.6pt,font=\fontsize{6bp}{6bp}\selectfont] (n){3}; 移动站 A 向 AP$_2$ 发出\CNBlueText{关联请求帧}。
+
+\tikz[baseline=(n.base)]\node[circle,fill=CNBlue,text=white,inner sep=.6pt,font=\fontsize{6bp}{6bp}\selectfont] (n){4}; 接入点 AP$_2$ 向移动站 A 发送\CNBlueText{关联响应帧}，与移动站 A 建立关联。
+
+为了使一个基本服务集 BSS 能够为更多的移动站提供服务，往往在一个 BSS 内安装多个接入点 AP。有时一个移动站也可以收到本服务集以外的 AP 信号。移动站只能在多个 AP 中选择一个建立关联。通常可以选择信号最强的一个 AP。但有时该 AP 提供的信道可能都已被其他移动站占用了，在这种情况下，移动站只能与信号强度稍差些的 AP 建立关联。
+
+此后，这个移动站就和选定的 AP 互相使用 802.11 关联协议进行对话。移动站还要向该 AP 鉴别自身。现在的接入点 AP 在出厂时就已经嵌入了 DHCP 模块。因此在关联建立后，移动站通过关联的 AP 向该子网发送 DHCP 发现报文就可以获取 IP 地址。这时，互联网中的其他部分就把这个移动站当作该 AP 子网中的一台主机。
+
+若移动站使用\CNBlueText{重建关联(reassociation)}服务，就可把这种关联转移到另一个接入点。当使用\CNBlueText{分离(dissociation)}服务时，就可终止这种关联。
+
+一个移动站可以同时进行主动扫描和被动扫描，这样可以更加迅速地和 AP 建立关联。802.11 标准没有规定移动站应选择哪一种扫描方式。但被动扫描由于其节省移动站的电源功率消耗、高兼容性和隐蔽性，成为绝大部分场景下的默认方案；主动扫描则主要在发现网络加速或特定场景下作为补充，例如，当设备处于信号较弱的环境中时可以快速发现 AP。
+
+现在许多地方，如办公室、机场、快餐店、旅馆、购物中心等都能够向公众提供有偿或无偿接入 Wi-Fi 的服务。这样的地点就叫作\CNBlueText{热点(hot spot)}。由许多热点和接入点 AP 连接起来的区域叫作\CNBlueText{热区(hot zone)}。热点也就是公众无线入网点。
+
+由于无线局域网已非常普及，因此现在无论是智能手机、智能电视机，还是计算机，其主板上都已经有了内置的\CNBlueText{无线局域网适配器}，能够实现 802.11 的物理层和 MAC 层的功能。只要在无线局域网信号覆盖的地方，用户就能够通过接入点 AP 连接到互联网。
+
+无线局域网用户在和附近的接入点 AP 建立关联时，一般还要键入用户口令。只有键入正确，才能和该网络中的 AP 建立关联。在无线局域网发展初期，这种接入加密方案称为 WEP（Wired Equivalent Privacy，意思是“有线等效保密”），它是 1999 年发布的 IEEE 802.11b 标准中的一部分。然而 WEP 被发现有安全漏洞，因此在 2003 年改用保密性更好的加密方案 WPA（Wi-Fi Protected Access，即 Wi-Fi 保护接入）。现已从 2004 年的 WPA2 发展到 2018 年的 WPA3。WPA3 使用\CNBlueText{对等实体同时验证 SAE (Simultaneous Authentication of Equals)}作为握手协议。客户端和接入点 AP 通过 DH 密钥交换，生成为后续无线通信使用的共享密钥。WPA3 还引入了 Wi-Fi \CNBlueText{设备配置协议 DPP (Device Provisioning Protocol)}，允许用户通过扫描二维码把设备连接到无线网络，而无须手动输入密码。WPA3 支持前向保密。这表明即使攻击者获取了无线网络的密码，也无法解密之前捕获的无线通信数据。企业版的 WPA3 还可选用长度为 192 位的密钥，以提供更高级别的安全保护。若需要更加深入了解 WPA 的细节，可参考[KURO26]的第 8 章。

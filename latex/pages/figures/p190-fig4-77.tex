@@ -1,0 +1,5 @@
+\begin{tikzpicture}[x=3mm,y=4.2mm,font=\small,draw=CNBlue]
+\draw[CNBlue](0,0)rectangle(32,5);\foreach \y in{1,2,3,4}\draw[CNBlue](0,\y)--(32,\y);
+\draw[CNBlue](4,4)--(4,5)(8,4)--(8,5)(16,2)--(16,5)(19,3)--(19,4)(8,2)--(8,3);
+\foreach \x/\y/\t in{2/4.5/4,6/4.5/5,12/4.5/0,24/4.5/28,8/3.5/1,17.5/3.5/0,25.5/3.5/0,4/2.5/4,12/2.5/17,24/2.5/{首部校验和（待计算后写入）},16/1.5/10.12.14.5,16/.5/12.6.7.9}{\node[font=\scriptsize]at(\x,\y){\t};}
+\end{tikzpicture}

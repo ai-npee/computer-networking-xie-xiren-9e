@@ -1,0 +1,16 @@
+\CNPage{359}
+\CNBlueText{分组数据网络网关 P-GW (Packet Data Network GateWay)}简称为\CNBlueText{分组网关}，是核心网通向互联网的网关路由器或边界路由器，是核心网与3GPP或非3GPP的外部数据网的接口。在现实网络中，P-GW是一个能够同时支持多种技术或者多种功能的\CNBlueText{融合设备}。P-GW也是核心网对外的\CNBlueText{锚点(anchor point)}。P-GW之所以被称为“锚点”，是因为它是核心网中负责连接外部网络的关键组件，其作用就如同锚使船只保持稳定一样，即使在移动网络中，会话通过P-GW也可以保持稳定。通过它，可实现用户IP会话的固定和连续性、流量转发、策略控制及计费功能，确保LTE网络与外部网络的高效连接。P-GW负责给所有用户设备UE分配IP地址和确保服务质量QoS。用户设备UE的数据报在基站eNB封装到GTP隧道中（后面还要讨论这个问题），通过全IP核心网EPC，从eNB先到达S-GW，再到达P-GW。这种隧道方式还有保证\CNBlueText{服务质量 QoS}的作用。例如，LTE网络可保证在UE到P-GW之间的话音分组时延不超过100 ms，且话音分组的丢失率小于1\%。这就保证了在全IP网络传输时，话音通信的质量仍较好。在LTE网络中不再保留电路交换的原因是：现在\CNBlueText{移动通信流量中的主流已是数据通信}（如用手机浏览网页、阅读微信，利用微信进行音频或视频通话等）。为少量的手机电话通信业务而保留电路交换的构件，将使网络变得更加复杂，会大大增加网络的建设成本和运行费用。采用全IP网络是LTE网络结构中的一个重大变革。
+
+\CNBlueText{服务网关 S-GW (Serving GateWay)}是无线接入网与核心网之间的网关路由器，由SGSN演进而来。在现实网络中，S-GW负责用户面的数据分组的转发和路由，起到路由器的作用。S-GW还负责eNB到S-GW以及S-GW到P-GW的隧道管理。S-GW是用户面中移动性的锚点。用户设备UE在通信过程中，可能会在LTE系统不同的eNB之间切换，如果这些eNB都同某一个S-GW连接，那么UE所关联的S-GW不变，数据流都从同一个S-GW流出，再转发到P-GW。
+
+S-GW和P-GW可以在同一个物理节点或不同物理节点实现。
+
+\CNBlueText{归属用户服务器 HSS (Home Subscriber Server)}是一个中心数据库，里面有网络运营商所保存的用户基本数据。
+
+\CNBlueText{移动性管理实体 MME (Mobility Management Entity)}是一个信令实体，负责基站与核心网之间以及用户与核心网之间的所有信令交换。大的核心网需要有多个MME来处理大量的信令交换。当一个用户初次接入LTE网络时，基站eNB就要与MME通信，以便MME和用户能够交换鉴别信息。MME必须从HSS获得用户的有关信息。
+
+在\CNFigRef{8-20}中还省略了一些构件，如\CNBlueText{策略与计费规则功能 PCRF (Policy and Charging Rules Function)}单元等，这里就不进行介绍了。
+
+最初LTE把电话通信业务转交给原先的3G UMTS或2G GSM的电路交换网络来处理，以确保电话通信的质量。这叫作\CNBlueText{电路交换回落 CSFB (Circuit Switched FallBack)}，意思是再退回到3G/2G的电路交换网络来处理电话通信业务。但这种处理方法是过渡性质的。2012年，基于IP的VoLTE (Voice over LTE)问世了。VoLTE也叫作高清电话业务，能够提供高质量的电话通信和视频通话，但VoLTE的运行要依靠与P-GW相连的\CNBlueText{IP多媒体子系统 IMS (IP Multimedia Subsystem)}。IMS不属于LTE，而属于IP服务的范围，是LTE之外的另一个分组交换的网络系统。
+\CNMinor{2}{LTE网络与互联网的连接}
+下面讨论LTE网络怎样连接到互联网，这需要用到LTE协议栈的概念。

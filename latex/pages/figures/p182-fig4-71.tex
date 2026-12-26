@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=.91cm,y=.68cm,draw=CNBlue,font=\fontsize{8bp}{9.4bp}\selectfont,>=stealth]
+\draw (3.40,2.55)rectangle(8.26,3.20);\node at(5.83,2.875){IP分组};\node[anchor=west]at(10.2,2.875){第3层\quad IP分组};
+\draw[fill=CNLight](1.67,1.45)rectangle(3.40,2.10);\draw(3.40,1.45)rectangle(8.26,2.10);\node at(2.535,1.775){MPLS首部};\node at(5.83,1.775){IP分组};\node[anchor=west]at(10.2,1.775){第2.5层\quad MPLS分组};
+\draw[<->](1.67,1.14)--(8.26,1.14)node[midway,fill=white]{MPLS分组};
+\draw (0,.16)rectangle(1.67,.81);\draw[fill=CNLight](1.67,.16)rectangle(3.40,.81);\draw(3.40,.16)rectangle(8.26,.81);\draw(8.26,.16)rectangle(10.10,.81);
+\node at(.835,.485){MAC帧首部};\node at(2.535,.485){MPLS首部};\node at(5.83,.485){IP分组};\node at(9.18,.485){MAC帧尾部};
+\node[anchor=west]at(10.2,.485){第2层\quad MAC帧};
+\draw[dash dot](10.1,2.35)--(13.17,2.35)(10.1,1.03)--(13.17,1.03);
+\draw (0,.10)--(0,-.42)(10.10,.10)--(10.10,-.42);
+\draw[<->](0,-.26)--(10.1,-.26)node[midway,fill=white]{MAC帧};
+\end{tikzpicture}

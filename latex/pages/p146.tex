@@ -1,0 +1,14 @@
+\CNPage{146}\fontsize{10.5bp}{14bp}\selectfont
+{\centering\input{pages/figures/p157-fig4-45.tex}\par}
+\CNFigCaption{4-45}{AS之间的eBGP连接(a)和AS内部的iBGP连接(b)}
+
+协议BGP规定，在一个AS内部所有的iBGP必须是\CNBlueText{全连通}的。即使两台路由器之间没有物理连接，但它们之间仍然有iBGP连接（如\CNFigRef{4-46}所示）。请注意，在\CNFigRef{4-45}(b)中，在$\mathrm R_3$与$\mathrm R_4$之间、$\mathrm R_4$与$\mathrm R_5$之间以及$\mathrm R_3$与$\mathrm R_5$之间，都是有iBGP连接的，只是没有画出来。
+
+{\centering\input{pages/figures/p157-fig4-46.tex}\par}
+\CNFigCaption{4-46}{在AS内路由器之间的物理连接与iBGP连接}
+
+\CNFigRef{4-45}(a)中的边界路由器$\mathrm R_2$可能有多条eBGP连接，收到的到达前缀X的BGP路由也可能有多条（图中只画出了一条）。但$\mathrm R_2$根据本AS管理员所规定的策略，可以拒绝某些路由（收到这些路由后即删除掉），而在iBGP连接上仅转发符合规定策略的BGP路由。
+
+我们还需要指出，虽然eBGP和iBGP的最后一个字母P都表示“协议(Protocol)”，但eBGP和iBGP并不是\CNBlueText{两个不同的协议}而是代表\CNBlueText{两种不同的连接的简称}。eBGP是在\CNBlueText{不同}AS的两个对等端之间的\CNBlueText{BGP连接}，而iBGP是\CNBlueText{同一}AS的两个对等端之间的\CNBlueText{BGP连接}。在讨论BGP协议时，参与BGP会话并交换网络路由信息的两台路由器，就互为对等端(peer)。在eBGP和iBGP连接上传送的BGP报文，都遵循同样的协议BGP，使用同样的报文格式和具有同样的属性类型。唯一的不同点就是在发送BGP路由时的规则有重要的不同。这就是，从eBGP对等端收到的BGP路由，要通过iBGP告诉本AS内的对等端。反过来也是可以的，即从iBGP对等端收到的BGP路由，可通过eBGP告诉在\CNBlueText{不同}AS中的对等端。但是，从iBGP对等端收到的BGP路由，不能转告给同一个AS内不同iBGP的对等端（否则就可能产生兜圈子的BGP路由）。例如，在\CNFigRef{4-45}(b)中，$\mathrm R_3$收到的BGP路由，不能再转发给本AS中的$\mathrm R_4$或$\mathrm R_5$。但若$\mathrm R_3$与另外一个AS中的路由器有一个eBGP连接（图中未画出），则应把收到的BGP路由转发给在另一个AS中的对等端路由器。
+
+\CNFigRef{4-47}形象地说明了eBGP和iBGP的作用。\CNFigRef{4-47}中画出了四个自治系统AS，每一个AS都必须运行本AS选择的内部网关协议IGP，例如OSPF或RIP。而协议BGP是在iBGP连接和eBGP连接之上运行的。

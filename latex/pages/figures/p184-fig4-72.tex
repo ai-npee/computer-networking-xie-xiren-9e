@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1cm,y=.90cm,draw=CNBlue,font=\fontsize{8.2bp}{10bp}\selectfont,>=stealth,r/.style={draw=CNBlue,fill=CNNode,minimum width=.57cm,minimum height=.53cm,text=white,inner sep=.4pt}]
+\foreach \x/\y/\n in{0/0/1,5.15/0/2,10/0/3,10.35/-1.72/4}{\node[r](r\n)at(\x,\y){$\mathsf{X}$};\node[above left,inner sep=.5pt]at(\x-.12,\y+.1){R$_\n$};}
+\draw[CNNode,line width=1.2pt](-1.72,0)--(r1)--(r2)--(r3)--(11.68,0);
+\draw[CNNode,line width=1.2pt](r2)--(r4)--(11.7,-1.72);
+\node[cloud,cloud puff arc=105,cloud puffs=8,draw=CNBlue,fill=CNLight,aspect=2.6,minimum width=1.60cm,minimum height=.48cm,inner sep=.8pt]at(12.65,0){128.70/16};\node[cloud,cloud puff arc=105,cloud puffs=8,draw=CNBlue,fill=CNLight,aspect=2.6,minimum width=1.60cm,minimum height=.48cm,inner sep=.8pt]at(12.65,-1.72){165.60/16};
+\foreach \x/\y/\n in{.52/.15/0,.25/-.40/1,5.62/.18/0,5.56/-.44/1,10.48/.18/0,10.82/-1.60/0}{\node[inner sep=.1pt]at(\x,\y){\n};}
+\newcommand\lfib[6]{\node[draw=CNBlue,inner sep=1.5pt,fill=white,align=center](tab)at(#1,#2){标签转发表LFIB\\[-1pt]\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}\begin{tabular}{|c|c|c|}\hline 入标签&出接口&出标签\\\hline #3&#4&#5\\\hline #6\\\hline\end{tabular}};}
+\lfib{0}{2.05}{--}{0}{81}{--&0&40}
+\lfib{5.15}{2.05}{81}{0}{80}{40&1&70}
+\lfib{10}{2.05}{80}{0}{--}{$\cdots$&$\cdots$&--}
+\node[draw,fill=white,inner sep=1.3pt,align=center]at(10.35,-3.04){标签转发表LFIB\\[-1pt]\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}\begin{tabular}{|c|c|c|}\hline 入标签&出接口&出标签\\\hline70&0&--\\\hline\end{tabular}};
+\foreach \x in{0,5.15,10}{\fill[CNLight,opacity=.55](\x-1.03,1.16)--(\x+1.03,1.16)--(\x,.27)--cycle;}
+\fill[CNLight,opacity=.55](9.48,-2.47)--(11.22,-2.47)--(10.35,-1.99)--cycle;
+\node[draw=CNBlue,align=center,fill=white,inner sep=2pt] (a)at(2.74,.66){128.70/16的标签是81\\165.60/16的标签是40};\node[above]at(a.north){使用LDP};\draw[->](a.west)--(.51,.66);
+\node[draw=CNBlue,fill=white,inner sep=2pt](b)at(7.58,.66){128.70/16的标签是80};\node[above]at(b.north){使用LDP};\draw[->](b.west)--(5.55,.66);
+\node[draw=CNBlue,fill=white,rotate=-14,inner sep=1.3pt]at(7.60,-1.15){165.60/16的标签是70};\draw[->](6.0,-.68)--(5.50,-.51);
+\foreach \x/\lab in {-1.20/,1.80/81,7.98/80,11.12/}{\draw[fill=CNLight](\x-.43,-.55)rectangle(\x+.43,-.28);\ifx\lab\empty\else\draw[fill=white](\x+.19,-.55)rectangle(\x+.43,-.28);\node[inner sep=.1pt]at(\x+.31,-.415){\lab};\fi\draw[->](\x+.43,-.415)--(\x+.77,-.415);}
+\node[align=center,below]at(-1.20,-.62){发往128.70/16\\的分组};\node[font=\fontsize{6.8bp}{8bp}\selectfont,inner sep=.4pt]at(11.0,-.78){发往128.70/16的分组};
+\foreach \x/\y/\tx/\ty/\msg in {.95/-1.34/1.80/-.53/{R$_1$压入标签},4.20/-1.19/5.15/-.15/{R$_2$标签交换},12.65/1.65/11.12/-.22/{R$_3$弹出标签}}{\node[draw,rounded corners=2pt,fill=white,inner sep=1.2pt](m)at(\x,\y){\msg};\draw(m)--(\tx,\ty);}
+\node[draw,rounded corners=2pt]at(-1.85,.30){上游};\node[draw,rounded corners=2pt]at(12.65,.79){下游};
+\node[draw,fill=white]at(1.32,-2.38){MPLS域包含了R$_1$，R$_2$，R$_3$和R$_4$};
+\draw[<->](-.60,-3.75)--(11.6,-3.75)node[midway,fill=white]{MPLS域};
+\end{tikzpicture}

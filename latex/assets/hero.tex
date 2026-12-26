@@ -1,0 +1,34 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usetikzlibrary{calc}
+\begin{document}
+\definecolor{HeroBlue}{HTML}{8CB9ED}\definecolor{MeshBlue}{HTML}{397CBF}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\path[use as bounding box](0,0) rectangle (185,88);
+\begin{scope}\clip(0,0)rectangle(185,88);
+\shade[left color=HeroBlue!45!white,right color=cyan!19] (0,0)rectangle(185,88);
+\shade[inner color=white,outer color=HeroBlue!44!white] (37,53) circle(72);
+\shade[inner color=cyan!8,outer color=HeroBlue!70!white] (159,57) circle(82);
+\begin{scope}[shift={(0,0)}]
+\foreach \i in {0,...,50}{\draw[MeshBlue,opacity=.52,line width=.15pt] (\i*2.6-24,0) .. controls (1+\i*1.7,19) and (84-\i*.63,39) .. (141-\i*1.35,88);}
+\foreach \j in {0,...,44}{\draw[MeshBlue,opacity=.44,line width=.14pt] (-6,\j*2.4-15) .. controls (37,\j*1.65+21) and (73,\j*1.33-6) .. (174,\j*1.21+18);}
+\end{scope}
+\begin{scope}[shift={(137,57)}]
+\shade[ball color=blue!37!cyan] (0,0) circle(27);
+\begin{scope}\clip (0,0) circle(27);
+\foreach \r in {5,11,18,24}{\draw[white,opacity=.45,line width=.3pt] (0,0) ellipse[x radius=\r mm,y radius=27mm];}
+\foreach \y in {-20,-12,0,12,20}{\draw[white,opacity=.45,line width=.3pt] (0,\y) ellipse[x radius={sqrt(729-\y*\y)*1mm},y radius={(4.4-abs(\y)/8)*1mm}];}
+\fill[blue!36!cyan!95!white,opacity=.9] (-18,18)--(-14,24)--(-8,25)--(-5,20)--(0,22)--(7,21)--(12,14)--(19,15)--(27,7)--(20,4)--(16,8)--(14,-1)--(9,0)--(6,-10)--(2,-5)--(-4,2)--(-4,10)--(-9,11)--(-14,10)--(-15,14)--cycle;
+\fill[blue!44!cyan!87,opacity=.8] (-8,1)--(-1,-2)--(2,-10)--(-4,-20)--(-8,-17)--(-11,-9)--(-10,-2)--cycle;
+\fill[blue!38!cyan!87] (15,-16)--(21,-14)--(25,-19)--(18,-24)--cycle;
+\fill[white,opacity=.83] (-14,18) ellipse[x radius=2mm,y radius=3.5mm];
+\shade[inner color=white,outer color=cyan!35,opacity=.28] (6,13) circle(15);
+\end{scope}
+\end{scope}
+\draw[white,opacity=.8,line width=1pt] (-7,34) .. controls(27,52) and (107,-4) .. (198,58);
+\draw[white,opacity=.75,line width=.8pt] (10,79) .. controls(65,28) and (168,52) .. (195,86);
+\draw[white,opacity=.8,line width=1.3pt] (84,108) .. controls(64,35) and (104,5) .. (145,-7);
+\draw[white,opacity=.5,line width=.6pt] (160,-5)..controls(170,23)and(131,64)..(118,96);
+\foreach \k/\l in {92/34,107/17,155/64,133/76}{\shade[inner color=white,outer color=blue!22,opacity=.18] (\k,\l) circle(7);}
+\end{scope}
+\end{tikzpicture}
+\end{document}

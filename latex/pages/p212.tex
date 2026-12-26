@@ -1,0 +1,19 @@
+\CNPage{212}
+\providecommand{\CNARQstep}[1]{\tikz[baseline=(d.base)]\node[circle,fill=CNBlue,text=white,inner sep=.4pt,font=\normalfont\bfseries\fontsize{6.4bp}{6.4bp}\selectfont,minimum size=8bp](d){#1};}
+\noindent 就可能来不及接收，这就会造成数据的丢失。所谓\CNBlueText{流量控制(flow control)}就是在TCP连接上，\CNBlueText{接收方控制发送方的发送速率，让自己来得及接收}。
+
+利用滑动窗口机制可以很方便地在TCP连接上实现对发送方的流量控制。
+
+下面通过\CNFigRef{5-19}的例子说明如何利用滑动窗口机制进行流量控制。
+
+{\centering\resizebox{.88\linewidth}{!}{\input{pages/figures/p223-fig5-19}}\par}
+\CNFigCaption{5-19}{利用滑动窗口机制进行流量控制举例}
+我们假定A与B已建立了TCP连接，没有使用选择性确认SACK，并且通过一些报文段交换，A已经知道B的接收窗口$\mathrm{rwnd}=400$（这里rwnd表示receiver window）。因此，\CNBlueText{发送方的发送窗口不能超过接收窗口}\CNNote{注：按照rwnd的原文，中文译名应当是\CNBlueText{接收方窗口}。然而在不产生误解的情况下，也可简称为\CNBlueText{接收窗口}。}\CNBlueText{的数值}。TCP的窗口单位是字节，不是报文段。我们再假定A发送的每个TCP报文段携带数据100字节。\CNFigRef{5-19}中箭头上面的大写ACK表示首部中的确认位$\mathrm{ACK}=1$，小写ack表示确认字段的值。\CNFigRef{5-19}中不显示与流量控制无关的首部字段。
+
+我们应注意到，接收方的主机B进行了3次流量控制。第1次把窗口减小到$\mathrm{rwnd}=300$，第2次减到$\mathrm{rwnd}=100$，最后第3次减到$\mathrm{rwnd}=0$，即不允许发送方再发送数据了。这种使发送方暂停发送的状态将持续到主机B重新发出一个新的窗口值为止。我们还应注意到，只有在$\mathrm{ACK}=1$时确认号字段ack的数值才有意义。
+
+现在我们考虑一种情况。在\CNFigRef{5-19}中，B向A发送了零窗口的报文段后不久，B又向A发送了$\mathrm{rwnd}=400$的报文段。然而这个报文段在网络中丢失了。A一直等待B发送的非零窗口的通知，而B也一直等待A发送的数据。如果没有其他措施，这种互相等待的死锁局面将一直延续下去。
+
+为此，TCP为每一个连接设有\CNBlueText{持续计时器(persistence timer)}。只要TCP连接的一方收到对方的零窗口通知，就启动持续计时器。若持续计时器设置的时间到，就发送一个零窗口\CNBlueText{探测报文段}（仅携带1字节的数据）\CNNote{注：TCP规定，即使设置为零窗口，也必须接收以下几种报文段：零窗口探测报文段、确认报文段和携带紧急数据的报文段。}，而对方就在确认这个探测报文段时给出一个新的窗口值。如果新的窗口值仍然是零，那么收到零窗口报文段的一方就重新设置持续计时器。只要收到了非零窗口的报文段，那就表明死锁的僵局打破了。
+\CNSubsection{5.8.2}{TCP的传输效率}
+前面已经讲过，应用进程把数据传送到TCP的发送缓冲区后，剩下的发送任务就由TCP来控制了。可以用不同的机制来控制TCP报文段的发送时机。例如，第一种机制是TCP维持

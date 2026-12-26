@@ -1,0 +1,11 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[draw=CNBlue,x=1cm,y=1cm,ob/.style={draw=CNBlue,align=center,fill=white,inner sep=1.5pt,font=\small},num/.style={circle,fill=CNBlue,text=white,inner sep=.5pt,font=\scriptsize}]
+\coordinate (B) at (0,1.55);\coordinate (M) at (4.6,0);
+\draw (-.13,.77)--(0,1.44)--(.13,.77)--cycle;\draw (-.08,1.05)--(.09,.89) (-.10,.87)--(.065,1.13); \foreach \r in {.12,.23,.33}{\draw (0,1.55) ++ (145:\r) arc[start angle=145,end angle=215,x radius=\r cm,y radius=.07cm];\draw (0,1.55) ++ (-35:\r) arc[start angle=-35,end angle=35,x radius=\r cm,y radius=.07cm];}
+\node[below,font=\small] at (0,.76){基站};
+\draw (4.53,-.54) rectangle (4.76,-.10); \draw (4.56,-.35) rectangle (4.73,-.15); \foreach \x in {4.58,4.64,4.70}{\foreach \y in {-.40,-.46}{\fill[CNBlue] (\x,\y) circle (.017);}}\node[left,font=\small] at (4.55,-.39){手机};
+\node[ob] (o1) at (1.65,-.52){障碍物};\node[ob] (o2) at (2.0,2.45){障碍物};\node[ob] (o3) at (4.30,1.35){障碍物};\node[ob] (o4) at (2.06,.94){障碍物};
+\draw[->] (B)--(o1.north)node[pos=.52,num,left]{1};\draw[->](o1.north)--(M)node[pos=.55,num,above]{2};
+\draw[->](B)--(o2.south)node[pos=.52,num,above]{3};\draw[->](o2.south)--(o3.west)node[pos=.56,num,above]{4};
+\draw[->](o3.west)--(o4.east)node[pos=.48,num,above]{5};\draw[->](o4.east)--(M) node[pos=.64,num,above]{6};
+\draw[->](B)--(o4.west);\draw[dashed,->](o4.south east)--(M);\draw[thick] (2.42,.64)--(2.55,.80) (2.43,.80)--(2.55,.64);
+\end{tikzpicture}}

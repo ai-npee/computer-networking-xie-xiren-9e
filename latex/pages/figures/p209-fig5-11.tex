@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=6.5mm,y=5mm,font=\small,>=Stealth]
+\foreach \y/\n in {0/A,2.7/B}{\draw[->,CNBlue](-.4,\y)--(12.5,\y)node[right]{$t$};\node[left]at(-.4,\y){\n};}
+\foreach \i in {0,...,13}{\pgfmathsetmacro{\a}{.58*\i}\filldraw[fill=CNLight,draw=CNBlue,line width=.3pt](\a,0)--(\a+.58,0)--(\a+3.18,2.7)--(\a+2.6,2.7)--cycle;}
+\foreach \i in {0,...,12}{\pgfmathsetmacro{\a}{3.18+.58*\i}\draw[->,thick,CNBlue](\a,2.7)--(\a+2.48,0);}
+\node[rotate=35]at(1.,1.65){分组 $\to$};\node[rotate=-35,fill=white,inner sep=.5pt]at(3.92,1.55){ACK $\to$};
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+\par{\centering
+\resizebox{.90\linewidth}{!}{\begin{tikzpicture}[x=.88cm,y=.70cm,font=\fontsize{6.5}{7}\selectfont,send/.style={CNBlue,->,>=latex,line width=.4pt},num/.style={circle,fill=CNBlue,text=white,inner sep=.7pt,font=\fontsize{4.7}{5}\selectfont}]
+\foreach \a/\lab in {0/a,6.5/b}{\begin{scope}[shift={(\a,0)}]
+\foreach \x/\i in {1.65/1,4.05/2}{
+\draw[CNBlue,dashed] (\x,1.98) ellipse(1.50cm and 1.20cm);
+\node at (\x,3.28){BSS$_\i$};
+\filldraw[draw=CNBlue,fill=CNBlue!30] (\x-.19,2.04)--++(.30,.09)--++(.14,-.13)--++(-.29,-.10)--cycle;
+\draw[CNBlue] (\x-.10,2.08)--++(0,.22) (\x+.07,2.14)--++(0,.19);}
+\node[left] at (1.42,2.02){AP$_1$};\node[right] at (4.26,2.03){AP$_2$};
+\draw[draw=CNBlue,fill=CNBlue!18] (2.76,.77)rectangle(2.95,1.03);
+\draw[CNBlue,fill=CNBlue!35] (2.76,.77)--(2.71,.70)--(3.01,.70)--(2.95,.77)--cycle;
+\draw[CNBlue] (2.69,1.06) arc[start angle=148,end angle=32,x radius=.18,y radius=.08];
+\node[below] at (2.86,.7){A};\node at (2.85,-.04){(\lab)};
+\end{scope}}
+\draw[send] (1.91,2.06)--node[num,pos=.25,above]{1}(2.70,1.10);
+\draw[send] (3.95,2.09)--node[num,pos=.18,above left]{1}(2.85,1.10);
+\draw[send] (2.98,1.1)--node[num,pos=.15,below]{2}(4.06,2.02);
+\draw[send] (4.17,1.98)--node[num,pos=.33,below right]{3}(3.06,.99);
+\begin{scope}[shift={(6.5,0)}]
+\foreach \x/\y in {1.0/.99,1.45/1.66,1.82/2.72,2.87/2.96,4.46/2.50,4.99/1.22}{
+\draw[send,dashed] (2.86,1.05)--node[num,pos=.62]{1}(\x,\y);}
+\draw[send] (1.89,1.99)--node[num,pos=.2,above]{2}(2.73,1.07);
+\draw[send] (3.95,2.05)--node[num,pos=.25,above]{2}(2.9,1.11);
+\draw[send] (2.98,1.05)--node[num,pos=.16,below]{3}(4.04,2.00);
+\draw[send] (4.17,1.94)--node[num,pos=.25,below right]{4}(3.06,.90);
+\end{scope}
+\end{tikzpicture}}\par}

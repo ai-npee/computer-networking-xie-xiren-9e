@@ -1,0 +1,16 @@
+\resizebox{.68\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{8bp}{10bp}\selectfont,>=Stealth]
+\draw[CNBlue,dashed] (0,0) ellipse(2.9 and 2.05);
+\node[cloud,cloud puffs=10,cloud puff arc=100,fill=CNLight,draw=none,minimum width=3.3cm,minimum height=2.25cm,inner sep=0pt](core)at(0,-.1){\phantom{x}};
+\node[fill=white,inner sep=2pt]at(0,-.46){互联网的核心部分};
+\node[draw=CNBlue,fill=white,inner sep=2pt]at(0,1.76){互联网的边缘部分};
+\newcommand\pcdraw[2]{\begin{scope}[shift={(#1,#2)}]\filldraw[fill=CNLight,draw=CNBlue](-.20,-.09)rectangle(.20,.23);\fill[white](-.155,-.05)rectangle(.155,.185);\filldraw[fill=CNNode,draw=CNBlue](-.26,-.20)--(.26,-.20)--(.17,-.09)--(-.17,-.09)--cycle;\end{scope}}
+\foreach\x/\y in {-2.08/.69,-1.13/1.31,1.13/1.31,-1.75/-1.05,-.67/-1.56,1.01/-1.55}{\draw[CNBlue,semithick](core)--(\x,\y);\pcdraw{\x}{\y}}
+\node[above]at(-2.08,.92){A};\node[below]at(-2.08,.48){客户};
+\filldraw[draw=CNBlue,fill=CNNode](2.05,-.41)rectangle(2.56,.46);
+\foreach\y in {-.30,-.12,.06,.24,.38}{\draw[white] (2.12,\y)--(2.47,\y);\fill[white](2.16,\y)circle(.015);}
+\node[above]at(2.30,.51){B};\node[below]at(2.30,-.44){服务器};
+\draw[>=Stealth,CNBlue,->,densely dotted,line width=1.1pt](-1.83,.69)--(2.05,.29)node[pos=.49,above,sloped]{\tikz[baseline=-.35ex]{\node[circle,fill=CNBlue,text=white,font=\tiny,inner sep=.45pt]{1};} 请求服务};
+\draw[>=Stealth,CNBlue,->,densely dotted,line width=1.1pt](2.05,.14)--(-1.83,.53)node[pos=.49,below,sloped]{\tikz[baseline=-.35ex]{\node[circle,fill=CNBlue,text=white,font=\tiny,inner sep=.45pt]{2};} 得到服务};
+\node[anchor=east]at(-2.75,1.62){运行客户程序};\draw(-2.75,1.55)--(-2.21,.88);
+\node[anchor=west]at(2.83,.88){运行服务器程序};\draw(2.83,.79)--(2.48,.22);
+\end{tikzpicture}}

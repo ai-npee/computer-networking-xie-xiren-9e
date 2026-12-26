@@ -1,0 +1,30 @@
+\CNPage{50}
+\noindent 信号则称为第1级\CNBlueText{光载波(Optical Carrier)}，即OC-1。现已定义了从51.840 Mbit/s（即OC-1）一直到39813.120 Mbit/s（即OC-768/STS-768）的标准。
+
+ITU-T以美国标准SONET为基础，制定出国际标准\CNBlueText{同步数字系列SDH (Synchronous Digital Hierarchy)}。一般可认为SDH与SONET是同义词，但其主要不同点是：SDH的基本速率为155.520 Mbit/s，称为\CNBlueText{第1级同步传递模块(Synchronous Transfer Module)}，即STM-1，相当于SONET体系中的OC-3速率。\CNTabRef{2-2}为SONET和SDH的对应关系。为方便起见，在谈到SONET/SDH的常用速率时，往往不使用速率的精确数值而是使用表中第二列给出的近似值作为简称。我国采用的是SDH标准。
+
+\CNTabCaption{2-2}{SONET的OC级/STS级与SDH的STM级的对应关系}
+{\centering\fontsize{8.1bp}{10.3bp}\selectfont\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{2.2bp}%
+\begin{tabularx}{\linewidth}{|*{5}{>{\centering\arraybackslash}X|}}\hline
+\rowcolor{CNLight}\shortstack{线路速率\\(Mbit/s)}&\shortstack{线路速率\\的近似值}&\shortstack{SONET\\符号}&\shortstack{SDH\\符号}&\shortstack{相当的话路数\\(每个话路64 kbit/s)}\\\hline
+51.840&--&OC-1/STS-1&--&810\\\hline
+155.520&155 Mbit/s&OC-3/STS-3&STM-1&2430\\\hline
+622.080&622 Mbit/s&OC-12/STS-12&STM-4&9720\\\hline
+1244.160&--&OC-24/STS-24&STM-8&19440\\\hline
+2488.320&2.5 Gbit/s&OC-48/STS-48&STM-16&38880\\\hline
+4976.640&--&OC-96/STS-96&STM-32&77760\\\hline
+9953.280&10 Gbit/s&OC-192/STS-192&STM-64&155520\\\hline
+39813.120&40 Gbit/s&OC-768/STS-768&STM-256&622080\\\hline
+\end{tabularx}\par}
+
+\begingroup\emergencystretch=1em\relax 现在已有OC-1920/STM-640（对应于100 Gbit/s）和OC-3840/STM-1234（对应于200 Gbit/s）的记法，但未见到更多有关应用的报道。\par\endgroup
+
+SDH/SONET定义了标准光信号，规定了波长为1310 nm和1550 nm的激光源。在物理层定义了帧结构。SDH的帧结构是以STM-1为基础的，更高的等级是用$N$个STM-1复用组成STM-$N$，如4个STM-1构成STM-4，16个STM-1构成STM-16。
+
+\CNSection{2.6}{宽带接入技术}
+在第1章中已讲过，用户要连接到互联网，必须先连接到某个ISP，以便获得上网所需的IP地址。现在使用宽带接入互联网已很普遍。但宽带的定义是随着时间和网络技术发展而不断提高的。美国联邦通信委员会FCC (Federal Communications Commission)在2024年3月发布的电信法中规定：上行速率达到20 Mbit/s而下行速率达到100 Mbit/s的互联网接入服务即可称为宽带。
+
+从宽带接入的媒体来看，宽带接入可以划分为两大类。一类是有线宽带接入，而另一类是无线宽带接入。下面只限于讨论有线宽带接入。
+
+\CNSubsection{2.6.1}{光纤接入}
+光纤接入方式可称为FTTx，表示Fiber To The $\cdots$。这里字母x可代表不同的光纤接入地点。光电进行转换的地方可以在用户家中，即光纤到户FTTH（H表示Home），但也可以向外延伸到离用户有一定距离的地方。例如，光纤到路边FTTC（C表示Curb）、光纤到小区FTTZ（Z表示Zone）、光纤到大楼FTTB（B表示Building）、光纤到楼层FTTF（F表示Floor）、光纤到

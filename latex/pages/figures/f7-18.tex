@@ -1,0 +1,20 @@
+\par{\centering\begin{tikzpicture}[font=\fontsize{6.7}{7.5}\selectfont,x=.90cm,y=.54cm,b/.style={draw=CNBlue,fill=white,inner sep=1pt},r/.style={ellipse,draw=CNBlue,fill=CNLight,inner sep=1pt},a/.style={draw=CNBlue,->,>=latex}]
+\foreach \off/\ex in {0/1,-3.65/2}{\begin{scope}[shift={(0,\off)}]
+\draw[CNBlue,dashed,rounded corners=2pt,fill=CNLight!20] (0,.71)rectangle(2.72,2.95);
+\node at (1.36,3.2){公司总部};\node[b](h)at(.57,1.96){H$_1$};\node[r](r)at(2.22,1.96){R$_1$};\draw[a](h)--(r);
+\node[b]at(1.32,2.63){从 H$_1$ 到 H$_2$};\node at(1.79,.99){运行 IPsec};
+\node[draw=CNBlue,rounded corners=6pt,minimum height=9mm,minimum width=40mm,fill=white] (net) at(6.1,2.26){互联网};
+
+\node[fill=white,inner sep=.6pt] at(6.05,2.93){IP 安全数据报};
+\ifnum\ex=1
+\node[b](h3)at(.52,1.18){H$_3$};\draw[a](h3)--(r);
+\draw[CNBlue,dashed,rounded corners=2pt,fill=CNLight!20] (9.30,.71)rectangle(12.04,2.95);
+\node at(10.67,3.20){分公司};\node[r](r2)at(9.82,1.96){R$_2$};\node[b](h2) at(11.45,1.96){H$_2$};\draw[a](r2)--(h2);\draw[CNBlue,line width=1.5pt] (r.east)--(r2.west);
+\node[b]at(10.67,2.63){从 H$_1$ 到 H$_2$};\node at(10.12,.99){运行 IPsec};
+\node[fill=white,inner sep=.4pt] at(6.0,1.02){SA: R$_1\to$R$_2$};\node[b]at(7.76,3.23){从 R$_1$ 到 R$_2$};
+\node at(6.0,.30){(a) 公司总部与分公司的安全通信};
+\else
+\node[b](h2) at(10.18,1.96){H$_2$};\draw[CNBlue,line width=1.5pt] (r.east)--(h2.west);\node at(10.25,1.06){业务员};\node[b]at(10.64,2.77){运行 IPsec};
+\node[fill=white,inner sep=.4pt] at(6.0,1.02){SA: R$_1\to$H$_2$};\node[b]at(7.90,3.21){从 R$_1$ 到 H$_2$};
+\node at(6.0,.30){(b) 公司总部与业务员的安全通信};\fi\end{scope}}
+\end{tikzpicture}\par}

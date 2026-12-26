@@ -1,0 +1,12 @@
+\CNPage{356}
+\noindent 令系统。
+
+GSM早期以提供话音通信为主，在中后期为了满足移动数据通信需求，引入通用分组无线服务GPRS (General Packet Radio Service)（俗称2.5G）和增强型数据速率GSM演进EDGE (Enhanced Data rate for GSM Evolution)（俗称2.75G））系统，使GSM 2G可提供的最高速率增大到171.2 kbit/s (GPRS)和384 kbit/s (EDGE)。
+
+引入GPRS后的核心网由两个不同性质的域组成，即电路交换域和分组交换域（见\CNFigRef{8-18}）。电路交换域负责话音通信，而分组交换域负责数据通信。手机可以发送简单的短信，并且可以接入互联网使用电子邮件传送文字信息。
+
+{\centering\input{pages/figures/p367-fig8-18.tex}\CNFigCaption{8-18}{GSM 2G核心网的演变：由电路交换域和分组交换域组成}\par}
+\CNMinor{3}{3G蜂窝移动通信系统}
+1996年，国际电联无线电通信部门ITU-R把第三代(3G)蜂窝移动通信的正式标准名称定为IMT-2000，希望全球能够制定出一个统一的标准（但实际上未能统一）。1998年12月，全球在通信领域最有影响的5个组织成立了\CNBlueText{第三代移动通信合作伙伴计划 3GPP (3rd Generation Partnership Project)}\footnote[1]{注：ITU是联合国下属的各国政府之间的组织，按理说，ITU制定的标准应具有相当的权威性。但毕竟ITU并非专业技术性很强的组织，而且标准制定经历的时间往往很长，因此许多标准的具体制定还要依靠一些非政府机构的组织来完成。例如，有关互联网的标准主要由IETF来制定。3GPP的名称并不表示其研究对象仅限于3G蜂窝移动通信系统。目前全世界最主要的数百家移动通信网络运营商、芯片制造商、学术界、研究机构和政府机构，都积极参与了3GPP各种标准的制定。实际上，现在的3GPP远远不是局限于3G标准的制定，而是进行从3G一直到5G系统标准的制定。}，以便制定从2G GSM平滑过渡到3G的端到端标准。3GPP制定的3G标准名称是\CNBlueText{通用移动通信系统 UMTS (Universal Mobile Telecommunications System)}，发布在3GPP R99中。R99 (Release 99)表示这是3GPP规范的1999年版本。但在2000年以后，版本的格式改变了，字母R后面的数字表示3GPP规范的版本顺序号。3GPP R99版本对UMTS的要求是：下行和上行的数据率都要超过384 kbit/s。在移动通信系统中，“上行”是指从移动站到基站，而“下行”是指从基站到移动站。
+
+3G UMTS引入了无线接入网（如\CNFigRef{8-19}所示），其全名是\CNBlueText{通用移动通信系统陆地无线接入网 UTRAN (UMTS Terrestrial Radio Access Network)}，它由多个无线网络系统组成。每个无线网络系统有一个\CNBlueText{无线网络控制器}和许多基站，但在UMTS中，\CNBlueText{基站}的正式名称是\CNBlueText{节点B (Node-B)}，简写为\CNBlueText{NB}。UTRAN中无线网络控制器的作用和GSM网络中的基站控制器相似，它一方面通过核心网的电路交换域连接到公用电话网，另一方面通过核心网的分组交换域连接到互联网。3G UMTS把移动站称为\CNBlueText{用户设备 UE (User Equipment)}。在用户设备UE和基站NB之间是无线链路，这点和2G的情况是相似的。

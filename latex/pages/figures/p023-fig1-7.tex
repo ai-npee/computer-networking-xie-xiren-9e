@@ -1,0 +1,13 @@
+\resizebox{.90\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{7bp}{8.5bp}\selectfont,>=Stealth]
+\newcommand\cnphone[2]{\begin{scope}[shift={(#1,#2)}]\filldraw[fill=CNNode,draw=CNBlue,line width=.25pt](-.15,-.10)--(.15,-.10)--(.12,.065)--(-.12,.065)--cycle;\filldraw[fill=CNBlue,draw=CNBlue](-.20,.13)..controls(-.12,.26)and(.12,.26)..(.20,.13)--(.17,.07)--(.093,.105)--(-.093,.105)--(-.17,.07)--cycle;\fill[white](0,.01)circle(.035);\end{scope}}
+\draw[CNBlue](0,.7)--(1.7,.7);\cnphone{0}{.7}\cnphone{1.7}{.7}
+\node at(.85,-.03){(a) 两部电话机直接相连};
+\foreach\x/\y/\k in {3.25/.95/1,4.55/1.64/2,5.90/.95/3,5.08/.17/4,3.93/.17/5}{\coordinate(p\k)at(\x,\y);}
+\foreach\a in{1,...,5}{\foreach\b in{1,...,5}{\ifnum\a<\b\draw[CNBlue](p\a)--(p\b);\fi}}
+\foreach\x/\y in {3.25/.95,4.55/1.64,5.90/.95,5.08/.17,3.93/.17}{\cnphone{\x}{\y}}
+\node at(4.6,-.03){(b) 5部电话机两两直接相连};
+\node[draw=CNBlue,fill=white,minimum width=1.1cm,minimum height=.63cm](sw)at(8.95,.87){交换机};
+\foreach\x/\y in {7.45/.52,7.46/1.13,8.15/1.60,8.93/1.70,10.25/1.09,10.10/.45,9.55/.05,8.85/-.04,8.12/.08}{\draw[CNBlue](sw)--(\x,\y);\cnphone{\x}{\y}}
+\node[CNBlue]at(9.68,1.51){$\cdots$};
+\node at(8.90,-.38){(c) 用交换机连接许多部电话机};
+\end{tikzpicture}}

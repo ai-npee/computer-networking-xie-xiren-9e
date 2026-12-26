@@ -1,0 +1,17 @@
+\resizebox{.70\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{8.2bp}{9.6bp}\selectfont,>=Stealth]
+\foreach \x/\h in{0/A,7.7/B}{
+\node[above]at(\x+.88,3.35){主机 \h};
+\foreach \y/\txt in{1.15/网络接口层,1.7/互联网络层,2.25/传输层,2.8/应用层}{
+\draw[CNBlue,fill=white](\x,\y)rectangle(\x+1.76,\y+.55);
+\node at(\x+.88,\y+.275){\txt};}}
+\node[above]at(4.73,2.25){路由器};
+\foreach \y/\txt in{1.15/网络接口层,1.7/互联网络层}{
+\draw[CNBlue,fill=white](3.85,\y)rectangle(5.61,\y+.55);
+\node at(4.73,\y+.275){\txt};}
+\node[cloud,cloud puffs=12,cloud puff arc=115,draw=CNBlue,fill=white,minimum width=2.15cm,minimum height=1.0cm](n1)at(2.59,.40){网络1};
+\node[cloud,cloud puffs=12,cloud puff arc=115,draw=CNBlue,fill=white,minimum width=2.15cm,minimum height=1.0cm](n2)at(6.88,.40){网络2};
+\draw[CNBlue,->](n1.north west)--(.92,1.15);
+\draw[CNBlue,->](n1.north east)--(4.31,1.15);
+\draw[CNBlue,->](n2.north west)--(5.15,1.15);
+\draw[CNBlue,->](n2.north east)--(8.57,1.15);
+\end{tikzpicture}}

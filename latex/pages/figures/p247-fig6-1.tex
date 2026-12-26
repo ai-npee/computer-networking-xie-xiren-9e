@@ -1,0 +1,13 @@
+\begin{center}\begin{tikzpicture}[x=8mm,y=8mm,font=\fontsize{8bp}{9bp}\selectfont,inner sep=1pt]
+\foreach \y/\s in {3/顶级域名,2/二级域名,1/三级域名,0/四级域名}{\node[anchor=east] at(-.65,\y){\s};}
+\node(root) at (5,3.90){根};
+\foreach \x/\n/\s in {.5/a/aero,2.6/c/com,3.7/n/net,4.7/o/org,5.7/e/edu,6.7/g/gov,8.3/z/cn,9.7/k/uk}{\node(\n) at(\x,3){\s};\draw(root.south)--(\n.north);}
+\foreach \x in {1.55,7.55,10.4}{\node at (\x,3){$\cdots$};}
+\foreach \x/\n/\s/\u in {1/C/cctv/c,2.8/I/ibm/c,4/H/huawei/c,7/b/bj/z,8.65/E/edu/z,9.9/M/com/z}{\node(\n) at(\x,2){\s};\draw(\u.south)--(\n.north);}
+\foreach \x in {2,7.9}{\node at(\x,2){$\cdots$};}
+\foreach \x/\n/\s/\u in {0/cm/mail/C,2/cw/www/C,7.65/t/tsinghua/E,10.4/p/pku/E}{\node(\n) at(\x,1){\s};\draw(\u.south)--(\n.north);}
+\foreach \x in {1,9.1}{\node at(\x,1){$\cdots$};}
+\foreach \x/\s/\u in {6.7/mail/t,8.45/www/t,9.6/mail/p,11.25/www/p}{\node(tmp) at(\x,0){\s};\draw(\u.south)--(tmp.north);}
+\foreach \x in {7.55,10.45}{\node at(\x,0){$\cdots$};}
+\foreach \n in {a,n,o,e,g,k,I,H,b,M}{\foreach \dx in {-.22,0,.22}{\draw(\n.south)--++(\dx,-.16);}}
+\end{tikzpicture}\CNFigCaption{6-1}{互联网的域名空间举例}\end{center}

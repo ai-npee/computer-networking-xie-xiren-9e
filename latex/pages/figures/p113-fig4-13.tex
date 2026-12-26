@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=.85cm,y=.58cm,>=Stealth,font=\fontsize{8bp}{9.5bp}\selectfont,align=center]
+\draw[CNBlue](2,2.4)rectangle(6.6,3.0);\draw[CNBlue](3,2.4)--(3,3);
+\node at(2.5,2.7){首部};\node at(4.8,2.7){应用层数据};
+\draw[CNBlue,<->](2,2.12)--(6.6,2.12)node[midway,fill=white,inner sep=.3pt]{TCP报文};
+\draw[CNBlue](1.05,1.15)rectangle(6.6,1.75);\draw[CNBlue](2,1.15)--(2,1.75);\node at(1.525,1.45){首部};
+\draw[CNBlue,<->](1.05,.87)--(6.6,.87)node[midway,fill=white,inner sep=.3pt]{IP数据报};
+\draw[CNBlue,fill=CNLight](0,-.15)rectangle(1.05,.47);\draw[CNBlue](1.05,-.15)rectangle(7.6,.47);\draw[CNBlue](6.6,-.15)--(6.6,.47);
+\node at(.525,.16){首部};\node at(7.1,.16){尾部};
+\draw[CNBlue,<->](0,-.39)--(7.6,-.39)node[midway,fill=white,inner sep=.3pt]{MAC帧};
+\draw[CNBlue,rounded corners=2pt](-.45,2.03)rectangle(1.0,2.59);\node at(.275,2.31){IP地址};
+\draw[CNBlue,->](.5,2.03)--(1.5,1.75);\draw[CNBlue,->](.85,2.03)--(1.77,1.75);
+\draw[CNBlue,rounded corners=2pt](-1.95,.98)rectangle(-.12,1.54);\node at(-1.035,1.26){MAC地址};
+\draw[CNBlue,->](-.65,.98)--(.35,.47);\draw[CNBlue,->](-.32,.98)--(.65,.47);
+\draw[CNBlue,->](0,.16)--(-.88,.16);\node[left]at(-.88,.16){发送};
+\draw[dashed,CNBlue](7.05,.8)--(11,.8);
+\node at(8.98,1.42){网络层及以上\\使用IP地址};\draw[CNBlue,->](9.0,2.0)--(9.0,2.75);
+\node at(8.98,.12){数据链路层\\使用MAC地址};
+\end{tikzpicture}

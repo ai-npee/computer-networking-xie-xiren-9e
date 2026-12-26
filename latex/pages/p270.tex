@@ -1,0 +1,35 @@
+\CNPage{270}
+SIP服务器有以下四种：
+
+(1) \CNBlueText{代理服务器(proxy server)}\quad 从位置服务器获取目的用户的位置，负责转发SIP请求和响应。
+
+(2) \CNBlueText{注册服务器(registrar server)}\quad 又称为\CNBlueText{登记服务器}。用户的设备在网络上首次连接或联系信息发生变化时，应将其联系地址（如IP地址、端口号）发送到注册服务器。注册服务器记录这些信息，并将其存储在位置服务器中，以便在后续会话中可以找到用户。
+
+(3) \CNBlueText{位置服务器(location server)}\quad 位置服务器从注册服务器获取最近的用户联系地址信息，以便迅速响应呼叫请求，确保准确找到被叫方的当前地址。
+
+(4) \CNBlueText{重定向服务器(redirect server)}\quad 查询位置服务器获取被叫方的当前位置，将被叫方地址返回给主叫方。主叫方需要发起新的呼叫请求到所获得的地址。
+
+一个完整的SIP通信系统需要上述四种服务器的功能。这些功能可以由不同的物理服务器实现，也可以集中由一台物理服务器提供。因此，实现SIP所需的物理服务器数量并不固定，可能只需要一台，也可能需要分布式的多台服务器。
+
+SIP采用\CNBlueText{统一资源标识符 URI (Uniform Resource Identifier)}作为用户的唯一身份标识，用于发起SIP呼叫和寻址，以及提供用户位置信息。SIP URI是SIP网络能够正常运作的基础，其格式为：
+\par\noindent{\centering sip:\colorbox{black!15}{用 户 名@主 机 域 名}\par}
+下面给出几种典型的SIP URI：
+\par\textcolor{CNBlue}{\textbullet}\enspace sip:zhangsan@163.com，这是电子邮件地址加上前缀sip:，已不是电子邮件地址。
+\par\textcolor{CNBlue}{\textbullet}\enspace sip:zhangsan@201.12.34.56，这是把@后面的域名改写成IP地址。
+\par\textcolor{CNBlue}{\textbullet}\enspace sip:+8625-87654321@163.com，这是把@前的用户名写成电话号码。
+\par SIP URI很灵活，但不是用户名，不是电子邮件地址或电话号码，更不是用户的物理位置。用户的实际联系地址可能经常改变，但SIP URI是用户在SIP网络中的永久标识符。需要与用户建立通信时，SIP首先通过URI进行查找，然后定位到用户的实际联系地址。
+
+和HTTP/1.1相似，SIP协议以报文(message)形式传输，但其内容是用ASCII码编写的，因此SIP是基于文本的协议。SIP采用类似于HTTP/1.1的表示方法，采用请求/响应模式，其报文也由起始行（\CNBlueText{请求行}或\CNBlueText{响应行}）、首部字段和报文主体组成。SIP共定义了12种\CNBlueText{方法(method)}，\CNTabRef{6-4}列举了其中最重要的6种核心方法，它们在SIP会话建立、维护和终止等方面起着关键的作用。
+
+\CNTabCaption{6-4}{SIP 协议最重要的6种核心方法}
+{\centering\fontsize{8.7bp}{11bp}\selectfont\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{.85\linewidth}{|p{23mm}|X|}\hline
+\rowcolor{CNLight}\centering 方法&\centering\arraybackslash 描述\\\hline
+INVITE&邀请用户参加一个会话或电话会议，相当于呼叫请求\\\hline
+ACK&确认接收到INVITE请求的响应，这标志着会话的建立过程已经完成\\\hline
+BYE&请求结束一个已经建立的会话，由任一参与者发送该请求，相当于挂机\\\hline
+OPTIONS&用于查询对方支持哪些SIP方法及其能力\\\hline
+CANCEL&取消一个未完成的请求，这通常是由发送INVITE方发出的\\\hline
+REGISTER&向注册服务器注册、更新或删除用户的IP地址和联系方式\\\hline
+\end{tabularx}\par}\vspace{3bp}
+SIP的响应报文中的状态码和HTTP的状态码相似，但SIP的状态码共分为6类，即：

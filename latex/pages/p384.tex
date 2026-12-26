@@ -1,0 +1,35 @@
+\CNPage{384}
+\noindent 的简单网络有2台服务器$\mathrm{W}_1$和$\mathrm{W}_2$、网段10.1.0.0/16及其中的两台主机$\mathrm{H}_1$、$\mathrm{H}_2$，这些设备的IP地址标注在设备旁边。此外还有4台OpenFlow交换机($\mathrm{S}_1\sim\mathrm{S}_4$)，每台交换机的端口编号如\CNFigRef{9-11}所示。1台OpenFlow控制器负责为这些OpenFlow交换机下发流表项。
+
+{\centering\input{pages/figures/p395-fig9-11.tex}\CNFigCaption{9-11}{OpenFlow “匹配 $+$ 动作”网络}\par}
+
+\CNBlueText{简单转发的例子}
+
+我们设定的转发规则是：$\mathrm{H}_1$到$\mathrm{W}_1$的分组沿路径$\mathrm{S}_1\to\mathrm{S}_2\to\mathrm{S}_4$转发，而从10.1.0.0/16到10.2.0.0/16的其他分组沿路径$\mathrm{S}_1\to\mathrm{S}_3\to\mathrm{S}_4$转发。根据这个转发规则，可以设置OpenFlow交换机$\mathrm{S}_1$的流表（这里和后面都展示了OpenFlow流表项的部分字段）如下：
+
+{\centering\small\renewcommand{\arraystretch}{1.15}\begin{tabular}{|l|c|c|}\hline
+\rowcolor{CNLight}\multicolumn{1}{|c|}{匹配字段}&优先级&指令\\\hline
+IP源地址 $=$ 10.1.0.1；IP目的地址 $=$ 10.2.0.1&100&转发(3)\\
+IP源地址 $=$ 10.1.0.0/16；IP目的地址 $=$ 10.2.0.0/16&10&转发(2)\\
+$\cdots$&$\cdots$&$\cdots$\\\hline
+\end{tabular}\par}
+
+根据给出的流表项信息，当$\mathrm{H}_1$发送给服务器$\mathrm{W}_1$的分组到达$\mathrm{S}_1$时，该分组同时满足两个流表项的匹配条件，但$\mathrm{S}_1$会选择具有更高优先级的流表项（这里即优先级为100的流表项）处理分组，因此将通过端口3转发分组至$\mathrm{S}_2$（这里指令“转发(3)”表示从端口3转发出去）。当从10.1.0.0/16到10.2.0.0/16的其他分组到达$\mathrm{S}_1$时，$\mathrm{S}_1$将根据对应流表项的指令从端口2转发分组至$\mathrm{S}_3$。
+
+交换机$\mathrm{S}_2$的流表是：
+
+{\centering\small\renewcommand{\arraystretch}{1.15}\begin{tabular}{|l|c|c|}\hline
+\rowcolor{CNLight}\multicolumn{1}{|c|}{匹配字段}&优先级&指令\\\hline
+入端口 $=1$；IP源地址 $=$ 10.1.0.1；IP目的地址 $=$ 10.2.0.1&100&转发(3)\\
+$\cdots$&$\cdots$&$\cdots$\\\hline\end{tabular}\par}
+
+和$\mathrm{S}_1$的流表相比，这里流表项匹配字段多了“入端口 $=1$”。表明“匹配”仅限于从编号1的端口进入交换机$\mathrm{S}_2$的分组。
+
+交换机$\mathrm{S}_3$的流表是：
+
+{\centering\small\renewcommand{\arraystretch}{1.15}\begin{tabular}{|l|c|c|}\hline
+\rowcolor{CNLight}\multicolumn{1}{|c|}{匹配字段}&优先级&指令\\\hline
+IP源地址 $=$ 10.1.0.0/16；IP目的地址 $=$ 10.2.0.0/16&10&转发(3)\\
+$\cdots$&$\cdots$&$\cdots$\\\hline\end{tabular}\par}
+
+交换机$\mathrm{S}_4$的流表是：

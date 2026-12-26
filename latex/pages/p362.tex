@@ -1,0 +1,20 @@
+\CNPage{362}
+\noindent LTE网络中，所有的eNB, S-GW和P-GW的地理位置都是固定不变的，因而可以让EPC只负责核心网内部的路由。由于采用了GTP隧道方式，EPC将UE发送到互联网的IP分组封装为新的IP分组，在隧道中传送到P-GW，以后再由P-GW转发给互联网中的其他路由器。同理，从互联网发送给UE的IP分组，一律先转发到P-GW，由P-GW负责确定从哪个隧道转发到S-GW和eNB，最后再从eNB转发到目的UE。实际上，GTP隧道早在2G的GSM引入GPRS时就已经使用了。为了节省篇幅，只在讨论LTE时才进行介绍。
+
+不难看出，从一个UE发送到百度服务器的往返IP分组共通过4个隧道：两个上行隧道、两个下行隧道，一共要在GTP首部中使用4个不同的GTP隧道端点标识符TEID。
+
+(2) 百度服务器向用户设备UE发送数据。
+
+百度服务器并不知道UE的空口状态，而只知道UE的IP地址。百度服务器以UE的IP地址为目的地址，构成IP分组发送出去。互联网中的路由器根据IP分组的目的地址，能够找到UE所驻留的P-GW（因为UE的IP地址是P-GW分配的，因此互联网中的路由器可以根据UE的IP地址找到P-GW）。
+
+P-GW通过UE的IP地址就能通过对应的GTP隧道，把IP分组封装为GTP分组，在隧道中转发给S-GW。再往后就有两种情况：
+
+\CNBlueText{$\bullet$}\quad S-GW和eNB之间的GTP隧道存在。
+
+这时，S-GW把GTP分组通过隧道发送给eNB。eNB把GTP分组解封，在空口链路上采用PDCP/RLC/MAC/PHY层封装，把数据发送给UE。
+
+\CNBlueText{$\bullet$}\quad SGW和eNB之间的GTP隧道不存在。
+
+现在UE处于空口空闲状态。这种情况要复杂些，因为LTE中的所有基站eNB都不知道UE在什么地方。因此，S-GW只好先把收到的IP分组暂时缓存，并触发移动性管理实体MME寻呼UE（有时称为唤醒UE）。那么，MME怎样才能寻呼到UE呢？
+
+MME可以在整个LTE网络中广播寻呼UE，但这样付出的代价太大。网络运营商在建造LTE网络时，就把整个覆盖范围划分为很多个\CNBlueText{跟踪区 TA (Tracking Area)}，网络运营商赋予每个TA一个\CNBlueText{跟踪区标识 TAI (Tracking Area Identity)}，作为TA在全球的唯一标识（这里包括国家代码、网络运营商代码以及TA代码）。跟踪区TA是LTE系统中位置更新和寻呼的基本单位。一个跟踪区TA可以覆盖多个小区。处于待机状态的UE必须收听邻近eNB的广播，以便知道自己位于哪个TA中。UE必须周期性地向核心网的MME报告自己的跟踪区标识TAI，以便MME能够寻呼到自己。为了避免UE在TA间频繁切换时造成核心网信令负荷过重，MME把一组（$1\sim16$个）TA写入一个\CNBlueText{跟踪区列表 TAL (Tracking Area List)}，发送给UE。当UE在这个TAL范围内跨TA漫游时，不必向MME发送TA更新报文。如果这时MME需要寻呼UE，只需在一个TAL的小范围内进行寻呼。\CNFigRef{8-22}说明了UE的跟踪区列表TAL更新的过程。我们看到，不同的TA可以包含不同数量的小区。例如，$\mathrm{TA}_1$只包含一个小区，但$\mathrm{TA}_4$则包含5个小区。假定最初UE在位置\CNBlueText{\textcircled{\scriptsize 1}}，属于跟踪区$\mathrm{TA}_1$。UE把这个位置信息报告给MME，然后MME向UE发送一个跟踪区列表$\mathrm{TAL}_1$。\CNFigRef{8-22}指出$\mathrm{TAL}_1$包含$\mathrm{TA}_1$，$\mathrm{TA}_2$和$\mathrm{TA}_3$共三个跟踪区。当UE漫游到位置\CNBlueText{\textcircled{\scriptsize 2}}和\CNBlueText{\textcircled{\scriptsize 3}}时，其位置仍在跟踪区列表$\mathrm{TAL}_1$中，因此UE不向MME发送TA更新报文。但当UE漫游到位置\CNBlueText{\textcircled{\scriptsize 4}}时，发现新到达的$\mathrm{TA}_4$不在自己的跟踪区列表$\mathrm{TAL}_1$中，因此就向MME发送TA更新报文。MME接着就把更新的$\mathrm{TAL}_2$发送给UE。这时只要UE在$\mathrm{TAL}_2$内（即在$\mathrm{TA}_3$和$\mathrm{TA}_4$的范围中）漫游，就可以不向MME发送TA更新报文，这样就减少了对核心网的信令压力。请注意，一个跟踪区TA可以属于多个跟踪区列表TAL，例如，$\mathrm{TA}_3$既在$\mathrm{TAL}_1$中，也

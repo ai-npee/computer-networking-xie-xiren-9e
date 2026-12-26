@@ -1,0 +1,5 @@
+\begin{tikzpicture}[x=8mm,y=7mm,font=\small,>=Stealth]
+\draw[CNBlue,->](0,0)--(0,5)node[left]{cwnd};\draw[CNBlue,->](0,0)--(10,0)node[above left,align=right]{从上次发生拥塞\\算起的时间$t$};\node[below left]at(0,0){0};
+\draw[CNBlue,dashed](0,2.45)--(9.65,2.45)node[pos=0,left]{$\mathrm W_{\max}$};
+\draw[CNBlue,thick,domain=0:8.9,samples=90]plot(\x,{2.45+2.45*((\x-4.6)/4.6)^3});
+\end{tikzpicture}

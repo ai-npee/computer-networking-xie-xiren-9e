@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=.94cm,y=.74cm,font=\fontsize{8bp}{9bp}\selectfont,draw=CNBlue,>=stealth]
+\fill[CNLight] (1.8,-.2) ellipse(.56 and .51); \fill[CNLight] (3.0,1.33)--(4.75,1.33)--(5.7,-.05)--(3.05,-.73)--cycle;
+\fill[CNNode!28!white] (-.3,-.67)to[out=-30,in=180](3.2,-1.48)to[out=0,in=-145](7.68,-.42)to[out=90,in=0](7.45,.57)--(6.34,.46)--(6.13,-.26)--(3.3,-.91)--(.52,-.67)--cycle;
+\draw[dashed](3.11,1.12)ellipse(1.32 and .64);\draw[dashed](.20,-.18)ellipse(1.38 and 1.12);\draw[dashed](5.94,-.26)ellipse(2.55 and 1.12);
+\node at(2.86,1.63){N$_1$};\node at(.13,.61){N$_3$};\node at(6.42,.64){N$_2$};
+\node[draw=CNBlue,fill=CNNode,text=white,ellipse,minimum width=.62cm,minimum height=.26cm,inner sep=1pt](r)at(2.3,.22){$\leftrightarrow$};\node[left]at(2.30,.54){R};
+\foreach \x/\y/\s in {2.3/1.05/s1,.90/.22/s3,5.20/.22/s2}{\node[draw,fill=CNNode,minimum width=.52cm,minimum height=.15cm,inner sep=.3pt](\s)at(\x,\y){};\draw(r)--(\s);}
+\newcommand\pcmulti[5]{\begin{scope}[shift={(#1,#2)}]\draw[fill=CNLight](-.22,-.1)rectangle(.22,.29);\draw[fill=white](-.18,-.05)rectangle(.18,.25);\draw[fill=CNNode](-.29,-.20)rectangle(.29,-.10);
+\ifnum#4=1\fill[CNSectionBlue](-.10,.02)rectangle(.10,.20);\else\ifnum#4=2\fill[CNSectionBlue](-.12,0)--(.12,0)--(0,.22)--cycle;\fi\fi
+\node[anchor=east,inner sep=.55pt]at(-.22,.11){#3};\draw[thick](#5)--(0,-.1);\end{scope}}
+\pcmulti{3.28}{1.05}{A}{1}{s1}\pcmulti{-.60}{0}{G}{0}{s3}\pcmulti{.66}{-.81}{F}{2}{s3}
+\pcmulti{3.75}{-.56}{B}{1}{s2}\pcmulti{5.03}{-.58}{C}{1}{s2}\pcmulti{6.65}{-.92}{D}{2}{s2}\pcmulti{7.18}{-.09}{E}{2}{s2}
+\node[align=center]at(5.60,1.63){多播组M$_1$\\(A,B,C)};\node[align=center]at(8.09,1.41){多播组M$_2$\\(D,E,F)};
+\draw[->](5.10,1.32)--(4.15,.64);\draw[->](8.02,1.04)--(7.44,.18);
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+\resizebox{.64\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{8.5bp}{10bp}\selectfont,>=Stealth,
+p/.style={draw=CNBlue,fill=white,minimum width=.86cm,minimum height=.40cm,inner sep=1.5pt},q/.style={p,minimum width=1.58cm}]
+\foreach\y/\lab in{3.15/应用层,2.20/传输层,1.25/互联网络层,.30/网络接口层}{\node[anchor=west]at(0,\y){\lab};}
+\foreach\y in{2.67,1.72,.78}{\draw[CNBlue,densely dotted](-.1,\y)--(8.5,\y);}
+\node[p] (a) at(3.08,3.15){HTTP};\node[p] (b) at(4.53,3.15){SMTP};\node[p] (c) at(5.62,3.15){DNS};\node[p] (d) at(7.10,3.15){RTP};
+\node at(3.80,3.15){$\cdots$};\node at(6.36,3.15){$\cdots$};
+\node[p] (tcp) at(3.87,2.20){TCP};\node[p] (udp) at(6.15,2.20){UDP};
+\node[p] (ip) at(4.96,1.25){IP};
+\node[q] (n1) at(2.86,.25){网络1};\node[q](n2)at(4.86,.25){网络2};\node[q](n3)at(7.26,.25){网络3};
+\node at(6.02,.25){$\cdots$};
+\foreach\a/\b in{a/tcp,b/tcp,c/udp,d/udp,tcp/ip,udp/ip,ip/n1,ip/n2,ip/n3}{\draw[CNBlue,<->](\a)--(\b);}
+\end{tikzpicture}}

@@ -1,0 +1,24 @@
+\resizebox{.72\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{8bp}{10bp}\selectfont]
+\tikzset{router/.style={draw=CNBlue,fill=CNNode,ellipse,minimum width=.53cm,minimum height=.29cm,inner sep=.3pt},hub/.style={draw=CNBlue,fill=CNNode!65,trapezium,trapezium left angle=55,trapezium right angle=65,minimum width=.5cm,minimum height=.25cm,inner sep=.3pt},cloudn/.style={draw=CNBlue,fill=CNLight,cloud,cloud puffs=11,cloud puff arc=100,minimum width=1.25cm,minimum height=.82cm,inner sep=1pt},smallnet/.style={draw=CNBlue,fill=white,cloud,cloud puffs=6,cloud puff arc=115,minimum width=.82cm,minimum height=.5cm,inner sep=1pt}}
+\newcommand\drawPC[2]{\begin{scope}[shift={(#1,#2)},x=1cm,y=1cm]\filldraw[fill=CNLight,draw=CNBlue](-.18,-.08) rectangle(.18,.18);\fill[white](-.137,-.039)rectangle(.137,.137);\filldraw[fill=CNNode,draw=CNBlue](-.25,-.19)--(.25,-.19)--(.16,-.08)--(-.16,-.08)--cycle;\end{scope}}
+\draw[CNBlue,line width=.8pt](-.20,-1.76)rectangle(1.55,1.20);
+\draw[CNBlue,line width=.35pt](-.13,-1.69)rectangle(1.48,1.13);
+\node at(.68,.97){图例};
+\drawPC{.15}{.53}\node[anchor=west] at(.49,.53){计算机};
+\node[hub]at(.15,.01){\phantom{x}};\node[anchor=west]at(.49,.01){集线器};
+\node[router]at(.15,-.50){\phantom{x}};\node[anchor=west]at(.49,-.50){路由器};
+\node[cloudn,minimum width=.55cm,minimum height=.38cm]at(.15,-.99){\phantom{x}};\node[anchor=west]at(.49,-.99){网络};
+\node[cloudn,draw=none,minimum width=3.35cm,minimum height=2.4cm] at(3.43,-.16){\phantom{x}};
+\node at(3.43,1.33){计算机网络（网络）};
+\node[hub](h)at(3.53,.71){\phantom{x}};
+\drawPC{2.22}{-.17}\drawPC{3.25}{-.81}\drawPC{4.91}{-.62}
+\draw[CNBlue] (h)--(2.22,.01) (h)--(3.25,-.63) (h)--(4.91,-.44);
+\node[anchor=west]at(3.78,.74){节点};\node[anchor=west]at(3.94,.12){链路};
+\node at(3.5,-1.99){(a)};
+\node at(7.70,1.33){互连网（网络的网络）};
+\foreach\x/\y in {6.12/.03,6.9/.63,8.3/.6,8.98/-.15,6.65/-1.12,7.52/-.53,8.24/-1.0}{\node[cloudn,minimum width=1.45cm,minimum height=1.01cm]at(\x,\y){\phantom{x}};}
+\foreach\x/\y/\k in {6.12/.03/n1,6.9/.63/n2,8.3/.6/n3,8.98/-.15/n4,6.65/-1.12/n5,7.52/-.53/n6,8.24/-1.0/n7}{\node[smallnet](\k)at(\x,\y){网络};}
+\foreach\x/\y/\k in {7.62/.91/r1,7.02/.09/r2,8.13/-.08/r3,8.85/.42/r4,8.75/-.71/r5,7.57/-1.27/r6}{\node[router](\k)at(\x,\y){\color{white}\scriptsize$\leftrightarrow$};}
+\foreach\a/\b in {n2/r1,n3/r1,n3/r4,n4/r4,n4/r5,n7/r5,n7/r6,n5/r6,n6/r6,n6/r3,n1/r2,n5/r2,n2/r2,r1/r2,r2/r3,r3/r4,r3/r5}{\draw[CNBlue](\a)--(\b);}
+\node at(7.85,-1.99){(b)};
+\end{tikzpicture}}

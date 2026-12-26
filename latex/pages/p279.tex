@@ -1,0 +1,28 @@
+\CNPage{279}
+\noindent T-L-V 三个字段组成的序列（见\CNLink{cn.fig.6-19}{图 6-19}）。T 字段(Tag)\CNBlueText{定义数据的类型}，L 字段(Length)\CNBlueText{定义 V 字段的长度}，而 V 字段(Value)\CNBlueText{定义数据的值}。
+\input{pages/figures/f6-19.tex}
+\CNFigCaption{6-19}{用 TLV 方法进行编码}
+(1) T 字段又叫作\CNBlueText{标记字段}，占 1 字节。T 字段比较复杂，因为它要定义的数据类型较多。T 字段又再分为以下三个子字段。
+\begin{itemize}[leftmargin=3em,labelsep=.5em,label=\textcolor{CNBlue}{\textbullet},itemsep=0pt,parsep=0pt,topsep=0pt]
+\item \CNBlueText{类别}（2 位）共四种：通用类(00)，即 ASN.1 定义的类型；应用类(01)，即 SMI 定义的类型；上下文类(10)，即上下文所定义的类型；专用类(11)，保留为特定厂商定义的类型。
+\item \CNBlueText{格式}（1 位）共两种，指出数据类型的种类：简单数据类型(0)、结构化数据类型(1)。
+\item \CNBlueText{编号}（5 位）用来标志不同的数据类型。编号的范围一般为 0～30。当编号大于 30 时，T 字段就要扩展为多字节（这种情况很少用到，可参考 ITU-T X.209，这里从略）。
+\end{itemize}
+\CNLink{cn.tab.6-6}{表 6-6} 是一些数据类型的 T 字段编码。
+\CNTabCaption{6-6}{几种数据类型的 T 字段编码}
+{\centering\fontsize{8.65bp}{11bp}\selectfont\setlength{\tabcolsep}{4bp}\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+\rowcolor{CNLight}\multicolumn{1}{|c|}{数据类型}&类别&格式&编号&T 字段（二进制）&T 字段（十六进制）\\\hline
+INTEGER&00&0&00010&00000010&02\\\hline
+OCTET STRING&00&0&00100&00000100&04\\\hline
+OBJECT IDENTIFIER&00&0&00110&00000110&06\\\hline
+NULL&00&0&00101&00000101&05\\\hline
+SEQUENCE，SEQUENCE OF&00&1&10000&00110000&30\\\hline
+Counter&01&0&00001&01000001&41\\\hline
+Gauge&01&0&00010&01000010&42\\\hline
+TimeTicks&01&0&00011&01000011&43\\\hline
+Opaque&01&0&00100&01000100&44\\\hline
+\end{tabular}\par}\smallskip
+(2) L 字段又叫作\CNBlueText{长度字段}（单字节或多字节）。当 L 字段为单字节时，其最高位为 0，后面的 7 位定义 V 字段的长度。当 L 字段为多字节时，其最高位为 1，而后面的 7 位定义后续字节的字节数（用二进制整数表示）。这时，所有的后续字节并置起来的二进制整数定义 V 字段的长度。\CNLink{cn.fig.6-20}{图 6-20} 给出了 L 字段的格式举例。
+\input{pages/figures/f6-20.tex}
+\CNFigCaption{6-20}{L 字段的格式举例}

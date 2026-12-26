@@ -1,0 +1,18 @@
+\par{\centering
+\begin{tikzpicture}[x=.88cm,y=.77cm,draw=CNBlue,font=\fontsize{7.3bp}{8bp}\selectfont,every node/.style={inner sep=1pt,align=center}]
+\foreach \a/\b/\s in {1.55/2.55/{IP\\首部},2.55/3.55/{UDP\\首部},3.55/4.55/版本,4.55/5.55/首部,5.55/6.55/{安全\\参数},6.55/13.00/{SNMP 报文的数据部分}}{
+\draw (\a,1.60) rectangle (\b,2.40);\node at ({(\a+\b)/2},2.0){\s};}
+\foreach \a/\h/\txt in {1.55/3.86/{IP 数据报},2.55/3.34/{UDP 数据报},3.55/2.82/{SNMP 报文}}{
+\draw (\a,2.48)--(\a,\h+.15);\draw[<->] (\a,\h)--(13.00,\h) node[midway,fill=white]{\txt};}
+\draw (13.00,2.44)--(13.00,4.00);
+\node at (2.02,2.65){20 字节};\node at (3.05,2.65){8 字节};
+\draw (6.55,1.60)--(0,1.00) (13,1.60)--(13.48,1.00);
+\foreach \a/\b/\txt in {0/2.3/{上下文引擎 ID},2.3/3.84/上下文名,3.84/5.45/{PDU 类型},5.45/6.91/{请求 ID},6.91/8.52/差错状态,8.52/10.02/差错索引,10.02/10.72/名,10.72/11.42/值,11.42/12.12/名,12.12/12.82/值,12.82/13.48/{\ldots}}{
+\ifdim\a pt>3pt\draw[fill=CNLight] (\a,.32) rectangle (\b,1);\else\draw (\a,.32) rectangle (\b,1);\fi
+\node at ({(\a+\b)/2},.66){\txt};}
+\draw (0,.23)--(.11,.09)--(1.81,.09)--(1.92,-.04)--(2.03,.09)--(3.73,.09)--(3.84,.23);
+\node at (1.92,-.28){有关加密信息的字段};
+\foreach \a/\b/\h/\s in {5.45/10.02/-.10/首部,10.02/13.48/-.10/变量绑定,3.84/13.48/-.55/{SNMP PDU}}{
+\draw[<->] (\a,\h)--(\b,\h) node[midway,fill=white]{\s};\draw (\a,.28)--(\a,\h-.15);}
+\draw (13.48,.28)--(13.48,-.68);
+\end{tikzpicture}\par}

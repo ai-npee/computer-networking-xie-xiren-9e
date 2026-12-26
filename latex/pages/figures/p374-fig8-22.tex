@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=.82cm,y=.82cm,>=Stealth,font=\fontsize{7.2bp}{8bp}\selectfont]
+\foreach \k/\x/\y/\t in {1/0/1.0/white,2/0/.0/white,3/.87/1.5/CNLight,4/.87/.5/CNLight,5/.87/-.5/white,6/1.74/1.0/CNLight,7/1.74/0/CNLight,8/2.61/1.5/white,9/2.61/.5/white,10/2.61/-.5/white,11/3.48/1/white,12/3.48/0/white}{\begin{scope}[shift={(\x,\y)}]\path[draw=CNBlue,fill=\t](-.58,0)--(-.29,.50)--(.29,.50)--(.58,0)--(.29,-.50)--(-.29,-.50)--cycle;\draw[CNBlue](-.073,0)--(0,.30)--(.073,0)--cycle (-.04,.10)--(.04,.10);\end{scope}}
+\foreach \x/\y/\v in {-.12/1.19/1,1.62/1.14/3,3.36/1.16/4}{\node[anchor=east,inner sep=.25pt,font=\fontsize{6.6bp}{7.5bp}\selectfont] at(\x,\y){$\mathrm{TA}_{\v}$};}\node at(.13,-.32){$\mathrm{TA}_{2}$};
+\node at(-.23,.79){UE};\draw[CNBlue](0,.68)rectangle(.10,.87);
+\foreach \x/\y/\v in {.20/.71/1,.38/.00/2,1.76/.67/3,2.36/1.22/4}{\node[circle,fill=CNBlue,text=white,inner sep=1pt,font=\tiny](v\v)at(\x,\y){\v};}
+\foreach \a/\b in {1/2,2/3,3/4}{\draw[->,CNBlue](v\a)--(v\b);}
+\draw[->,dashed,CNBlue](v4)--(4.13,1.92);\draw[<-,dashed,CNBlue](v4)--(4.13,1.70);
+\node[anchor=west]at(4.13,1.94){UE向MME发送TA更新报文};\node[anchor=west]at(4.13,1.68){MME向UE发送更新的$\mathrm{TAL}_2$};
+\node at(5.92,1.17){UE的跟踪区列表TAL};
+\foreach \x/\n/\k in {4.68/1/3,6.87/2/2}{\draw[CNBlue](\x-.47,-.45)rectangle(\x+.47,.88);\draw[draw=CNBlue,fill=CNLight](\x-.47,.51)rectangle(\x+.47,.88);\node at(\x,.695){$\mathrm{TAL}_{\n}$};
+\foreach \i in {1,...,\k}{\ifnum\n=1\def\nn{\i}\else\pgfmathtruncatemacro{\nn}{\i+2}\fi\node at(\x,.67-.31*\i){$\mathrm{TA}_{\nn}$};}}
+\draw[->,CNBlue,thick](5.31,.47)--(6.24,.47);\node[above]at(5.79,.48){更新};
+\node[below,align=center]at(4.68,-.45){在位置\textcircled{\scriptsize 1}时\\在位置\textcircled{\scriptsize 2}时\\在位置\textcircled{\scriptsize 3}时};\node[below]at(6.87,-.45){在位置\textcircled{\scriptsize 4}时};
+\end{tikzpicture}

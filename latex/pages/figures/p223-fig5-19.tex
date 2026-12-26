@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=8mm,y=5.0mm,font=\small,>=Stealth]
+\draw[CNBlue,dashed](0,9.0)--(0,-.34) (8.4,9.0)--(8.4,-.34);
+\node[above]at(0,9){A};\node[above]at(8.4,9){B};\node[above]at(4.2,9){A已知道B的接收窗口为400字节};
+\foreach \y/\s/\e/\t in{8/101/200/{A发送了序号101至200，还能再发送300字节新数据},5/301/400/{A发送了序号301至400，还能再发送100字节新数据},4/401/500/{A发送了序号401至500，不能再发送新数据了},3/201/300/{A超时重传旧的数据，但不能发送新的数据},1/501/600/{A发送了序号501至600，不能再发送了}}{\draw[CNBlue,->](0,\y+.10)--(8.4,\y);\node[above,font=\scriptsize]at(4.0,\y+.10){$\mathrm{seq}=\s$, DATA（$\s\sim\e$）};\node[right,anchor=west]at(8.7,\y){\t};}
+\draw[CNBlue,->](0,7.1)--(7.2,7);\node[above,font=\scriptsize]at(3.86,7.1){$\mathrm{seq}=201$, DATA（$201\sim300$）};\node[draw=CNBlue,fill=CNLight,font=\scriptsize]at(7.72,7.06){丢失};\node[right]at(8.7,7){A发送了序号201至300，但丢失了！};
+\foreach \y/\a/\w/\n/\t in{6/201/300/1/{B进行第1次流量控制},2/501/100/2/{B进行第2次流量控制},0/601/0/3/{B进行第3次流量控制}}{\draw[CNBlue,very thick,->](8.4,\y)--(0,\y+.10);\node[above,font=\scriptsize]at(4.18,\y+.10){$\mathrm{ACK}=1,\,\mathrm{ack}=\a,\,\mathrm{rwnd}=\w$\;\CNARQstep{\n}};\node[right]at(8.7,\y){\t\CNARQstep{\n}\ifnum\n=3 ，不允许A再发送\fi};}
+\end{tikzpicture}

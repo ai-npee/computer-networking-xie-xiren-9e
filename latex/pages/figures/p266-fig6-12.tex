@@ -1,0 +1,13 @@
+\begin{center}\begin{tikzpicture}[x=8.0mm,y=6.5mm,>=stealth,font=\fontsize{7.4bp}{8bp}\selectfont,S/.style={draw=CNBlue,ellipse,inner sep=1pt,align=center,fill=white},conn/.style={CNBlue,->,semithick}]
+\foreach \x/\s in {0/{发件人\\用户代理},3/{发送方\\邮件服务器},9/{接收方\\邮件服务器},12/{收件人\\用户代理}}{\draw[CNBlue](\x-.68,2.15)rectangle(\x+.68,4.48);\node[above,align=center]at(\x,4.5){\s};}
+\foreach \x/\y/\s/\n in {0/3.89/{SMTP\\客户}/a,3/3.89/{SMTP\\服务器}/b,3/2.74/{SMTP\\客户}/c,9/3.89/{POP3\\服务器}/d,9/2.74/{SMTP\\服务器}/e,12/3.89/{POP3\\客户}/f}{\node[S](\n) at(\x,\y){\s};}
+\draw[conn](a)--node[above,align=center]{发送邮件\\SMTP}node[below,align=center]{TCP\\连接}(b);
+\draw[conn](d)--node[above,align=center]{读取邮件\\POP3}node[below,align=center]{TCP\\连接}(f);
+\node[S,minimum height=11mm,minimum width=22mm,align=center](net)at(6,2.89){发送邮件 SMTP\\TCP 连接};\node[above]at(net.north){互联网};\draw[conn](c)--(net);\draw[conn](net)--(e);
+\foreach \x/\s in {0/发送方,12/接收方}{\node[draw=CNBlue,fill=CNLight,align=center](h\x) at(\x,.52){用户\\代理};\node[below=1pt]at(h\x.south){\s};}
+\foreach \x/\s in {3/发送方,9/接收方}{\node[S,minimum width=11mm,minimum height=9mm,align=center](y\x)at(\x,.5){用户邮箱\\邮件缓冲区};\node[below,align=center] at(y\x.south){\s\\邮件服务器};}
+\node[S] (internet) at(6,.46){互联网};\draw[CNBlue](y3)--(internet);\draw[CNBlue](internet)--(y9);
+\draw[conn](h0)--node[above,align=center]{(发送邮件)\\SMTP \CNARQstep{2}}(y3);\draw[conn](y3.north east) to[bend left=12]node[above]{\CNARQstep{4} (发送邮件) SMTP}(y9.north west);
+\draw[conn](y9)--node[above,align=center]{(读取邮件)\\POP3 \CNARQstep{6}}(h12);
+\node[below right=0pt and 1.5pt] at(h0.south east){\CNARQstep{1}};\node[anchor=west]at(3.68,-.06){\CNARQstep{3}};\node[anchor=east]at(8.39,-.06){\CNARQstep{5}};
+\end{tikzpicture}\CNFigCaption{6-12}{电子邮件的最主要的组成构件}\end{center}

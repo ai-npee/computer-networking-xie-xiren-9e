@@ -1,0 +1,15 @@
+\CNPage{40}
+{\centering\input{pages/figures/p051-fig2-3.tex}\CNFigCaption{2-3}{最基本的三种调制方法}\par}
+\begin{itemize}[leftmargin=2.35em,label=\textcolor{CNBlue}{$\bullet$},itemsep=0pt,parsep=0pt,topsep=0pt]
+\item \CNBlueText{调幅 (AM)}\quad 即载波的振幅随基带数字信号而变化。例如，0或1分别对应于无载波或有载波输出。
+\item \CNBlueText{调频 (FM)}\quad 即载波的频率随基带数字信号而变化。例如，0或1分别对应于频率$f_1$或$f_2$。
+\item \CNBlueText{调相 (PM)}\quad 即载波的初始相位随基带数字信号而变化。例如，0或1分别对应于相位$0^\circ$或$180^\circ$。
+\end{itemize}
+为了在有限带宽下提升信息传输速率，必须采用技术上更为复杂的调制方法。例如，\CNBlueText{正交振幅调制 QAM (Quadrature Amplitude Modulation)}使用两个正交的载波信号（即相位相差$90^\circ$的正弦波），同时调制其振幅和相位。QAM结合两路信号的不同振幅和相位，形成多个组合，每种组合对应一个独特的“信号点”，所有信号点排布成为星座图。星座图中的点数就是该QAM的“阶数”。例如，64-QAM表示星座图有64个点，相当于每个符号携带6比特，256-QAM相当于每个符号携带8比特，而1024-QAM相当于每个符号携带10比特。调制阶数越高，频谱效率就越高，但对信噪比要求也越高。
+
+有了上述的一些基本概念之后，我们再讨论信道的极限容量。
+
+\CNSubsection{2.2.3}{信道的极限容量}
+我们知道，数字通信的优点就是：虽然信号在物理信道上传输时会不可避免地产生失真，但只要在接收端能够从失真的波形中识别出原来的信号，那么这种失真对通信质量就可视为无影响。例如，\CNFigRef{2-4}(a)表示信号通过实际的信道传输后虽已有失真，但接收端仍能够识别并恢复出原来的码元。但\CNFigRef{2-4}(b)就不同了，这时信号的失真已很严重，在接收端已无法识别码元是1还是0。码元传输的速率越高，信号传输的距离越远，噪声、干扰越大，或媒体的传输质量越差，在接收端的波形的失真就越严重。
+
+{\centering\input{pages/figures/p051-fig2-4.tex}\CNFigCaption{2-4}{数字信号通过实际的信道}\par}

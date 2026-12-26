@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,font=\fontsize{7bp}{8.1bp}\selectfont,line width=.4pt]
+\foreach \a/\b/\lab in {0/42/IPv6网络,42/100/IPv4网络,100/140/IPv6网络}
+\draw[<->,CNBlue] (\a,43)--(\b,43) node[midway,fill=white,text=black]{\lab};
+\foreach \x in {20,121}{\node[cloud,cloud puffs=17,cloud ignores aspect,aspect=2,draw=CNBlue,fill=CNLight!18,minimum width=36mm,minimum height=17mm] at(\x,29){};}
+\draw[fill=CNLight!25,draw=none] (72,28) ellipse(24 and 10);
+\draw[CNBlue] (10,27)--(131,27); \draw[CNNode,line width=1.2mm] (43,27)--(100,27);
+\foreach \x/\a in {42/B,61/C,81/D,100/E}{\node[ellipse,draw=CNBlue,fill=CNNode,minimum width=6.3mm,inner sep=.2mm,text=white] at(\x,27){$\times$};
+\node[above] at(\x,29.5){\a};}
+\foreach \x in {42,100}{\node[align=center] at(\x,36.3){双协议栈\\IPv4/IPv6};}
+\foreach \x/\a in {11/A,132/F}{\draw[CNBlue,fill=CNLight] (\x-1.9,26.2) rectangle ++(3.8,3.5);
+\draw[CNBlue,thick] (\x-2.7,25.5)--++(5.4,0); \node[left] at(\x-2,27){\a};}
+\foreach \x in {22,121}{\node at(\x,31.5){IPv6数据报};\draw[CNBlue,->] (\x-2,29)--(\x+2.3,29);}
+\foreach \x in {52,71,90}{\node at(\x,24.5){隧道};
+\draw[fill=white,draw=CNBlue] (\x-3,28.2)--(\x+2.5,28.2)--(\x+3.4,29.3)--(\x+2.5,30.4)--(\x-3,30.4)--cycle; \draw[->,CNBlue] (\x-2,29.3)--(\x+1.9,29.3);}
+\node at(71,37.3){IPv4数据报};\foreach \x in {52,71,90}\draw[->,CNBlue] (71,36.4)--(\x,30.7);
+\foreach \x in {22,117}{\node[draw=CNBlue,fill=white,align=left,minimum width=17mm,inner sep=.6mm] at(\x,18.1){流标号：X\\源地址：A\\目的地址：F};\node[draw=CNBlue,minimum width=17mm,minimum height=7mm,fill=CNLight!50] at(\x,8.8){有效载荷};\node at(\x,2.7){IPv6数据报};}
+\foreach \x in {51,88}{\node[draw=CNBlue,align=left,minimum width=17mm,minimum height=19mm,inner ysep=.7mm,fill=white] at(\x,14.7){源地址：B\\目的地址：E\\[7mm]{}};
+\node[draw=CNBlue,fill=CNLight!50,minimum width=14mm,align=center] at(\x,10.5){IPv6\\数据报};\node at(\x,2.7){IPv4数据报};}
+\draw[-Stealth,very thick,CNBlue] (31,11)--(44,11); \draw[-Stealth,very thick,CNBlue] (96,11)--(108,11);
+\node at(70,15){$\cdots$};
+\end{tikzpicture}

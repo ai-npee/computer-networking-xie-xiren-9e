@@ -1,0 +1,27 @@
+\CNPage{46}
+\begingroup\emergencystretch=1em\relax
+(1) 传输损耗小，中继距离长，对远距离传输特别经济。
+
+(2) 抗雷电和电磁干扰性能好。这在有大电流脉冲干扰的环境下尤为重要。
+
+(3) 无串音干扰，保密性好，也不易被窃听或截取数据。
+
+(4) 体积小，重量轻。这在现有电缆管道已拥塞不堪的情况下特别有利。例如，1 km长的1000对双绞线电缆约重8000 kg，而同样长度但容量大得多的一对两芯光缆仅重100 kg。但要把两根光纤精确地连接起来，需要使用专用设备。
+
+最后要提一下，在导引型传输媒体中，还有一种是\CNBlueText{架空明线}（铜线或铁线）。这是在20世纪初就已大量使用的方法——在电线杆上架设的互相绝缘的明线。架空明线安装简单，但通信质量差，受气候环境等影响较大。
+
+\CNSubsection{2.3.2}{非导引型传输媒体}
+当通信线路要通过一些高山或岛屿时就很难施工。即使是在城市中，挖开马路敷设电缆也不是一件很容易的事。在许多情况下，敷设电缆既昂贵又费时。但利用无线传输媒体就可较快地实现多种通信。
+
+无线传输可使用的频段很广。从本章前面给出的\CNFigRef{2-5}可看出，人们现在已经利用了很多个波段进行通信。紫外线和更高的波段目前还不能用于通信。\CNFigRef{2-5}的最下面一行给出了ITU对波段取的正式名称。例如，LF波段的波长为1 km～10 km（对应于30 kHz～300 kHz）。LF, MF和HF的中文名字分别是低频、中频(300 kHz～3 MHz)和高频(3 MHz～30 MHz)。更高的频段中的V, U, S, E和T分别对应于Very, Ultra, Super, Extremely和Tremendously，相应的频段的中文名字分别是\CNBlueText{甚高频}(30 MHz～300 MHz)、\CNBlueText{特高频}(300 MHz～3 GHz)、\CNBlueText{超高频}(3 GHz～30 GHz)、\CNBlueText{极高频}(30 GHz～300 GHz)和\CNBlueText{至高频}(300 GHz～3000 GHz)。在低频LF的下面其实还有几个更低的频段，如甚低频VLF、特低频ULF、超低频SLF和极低频ELF等，因不用于一般的通信，故未画在\CNFigRef{2-5}中。
+
+无线电微波通信在当前的数据通信中占有特殊重要的地位。微波的频率范围为300 MHz～300 GHz（波长1 mm～1 m），但主要使用2 GHz～40 GHz的频率范围。微波在空间主要是直线传播，由于地球表面是个曲面，因此其传播距离受到限制，一般只有50 km左右。但若采用100 m高的天线塔，则传播距离也可增大到100 km。微波会穿透电离层而进入宇宙空间，因此它不像短波那样可以经电离层反射传播到地面上很远的地方。
+
+我们每天都在使用的手机就工作在微波频段。无线蜂窝通信系统中的基站向手机发送的\par
+\noindent\begin{minipage}[t]{.57\linewidth}\setlength{\parindent}{2em}\vspace{0pt}%
+信号有时会被障碍物阻挡（如\CNFigRef{2-12}的虚线所示），无法直接到达手机。但基站发出的信号可以经过多个障碍物的数次反射到达手机，如\CNFigRef{2-12}中所示的\tikz[baseline=(n.base)]\node[circle,fill=CNBlue,text=white,inner sep=.55pt,font=\scriptsize] (n){1};$\to$\tikz[baseline=(n.base)]\node[circle,fill=CNBlue,text=white,inner sep=.55pt,font=\scriptsize] (n){2};和\tikz[baseline=(n.base)]\node[circle,fill=CNBlue,text=white,inner sep=.55pt,font=\scriptsize] (n){3};$\to$\tikz[baseline=(n.base)]\node[circle,fill=CNBlue,text=white,inner sep=.55pt,font=\scriptsize] (n){4};$\to$\tikz[baseline=(n.base)]\node[circle,fill=CNBlue,text=white,inner sep=.55pt,font=\scriptsize] (n){5};$\to$\tikz[baseline=(n.base)]\node[circle,fill=CNBlue,text=white,inner sep=.55pt,font=\scriptsize] (n){6};两条路径。多条路径的信号叠加后一般都会产生很大的失真，这就是所谓的\CNBlueText{多径效应}，必须设法解决（见第8章的\CNSectionRef{8.3.1}）。
+
+短波通信（即高频通信）主要靠电离层的反射。但电离层的不稳定所产生的衰落现象，以及电离层反射所产生的多径效应，使得短波信道的通信质量较差。
+\end{minipage}\hfill\begin{minipage}[t]{.41\linewidth}\vspace{0pt}\centering
+\input{pages/figures/p057-multipath.tex}\CNFigCaption{2-12}{多径效应的影响}
+\end{minipage}\par\endgroup

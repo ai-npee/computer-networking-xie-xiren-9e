@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=.9cm,y=.8cm,draw=CNBlue,font=\fontsize{7bp}{8bp}\selectfont]
+\draw[fill=CNLight] (.35,.5) arc(90:270:.14 and .5) -- (1.22,-.5) arc(-90:90:.14 and .5)--cycle;
+\draw[fill=CNLight] (1.22,0) ellipse (.14 and .5);\draw[fill=white] (1.25,.22)--(1.62,.22) arc(90:-90:.07 and .22)--(1.25,-.22) arc(-90:-270:.07 and .22);
+\draw (1.62,0) ellipse (.07 and .22);
+\draw (.68,.50)--(.72,1.31) node[above]{低折射率（包层）};\draw (1.38,.15)--(2.09,.81) node[above]{高折射率（纤芯）};
+\foreach \a/\b in {.21/.5,-.21/-.5}{\draw[fill=CNLight] (1.95,\a) rectangle (9,\b);}
+\draw[dash dot] (1.8,0)--(9.18,0);\draw[->] (1.95,.07)--(2.7,.21)--(4.60,-.21)--(6.50,.21)--(8.40,-.21)--(9,-.06);
+\node at (6,.78){光线在纤芯中传输的方式是不断地全反射};
+\end{tikzpicture}

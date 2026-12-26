@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\filldraw[draw=CNBlue,fill=CNLight](0,0)circle(1.12);\filldraw[draw=CNBlue,dashed,fill=CNLight!30,fill opacity=.6](1.81,0)circle(1.12);
+\node at(0,-.08){皮可网1};\node at(1.86,-.08){皮可网2};
+\foreach \x/\y/\v in {0/.75/M,-.61/.48/S,-.79/-.24/S,-.24/-.77/S,.38/-.58/S,.38/.35/P,.91/.11/S,1.94/.50/S,2.55/.08/M,1.59/-.57/P,2.19/-.66/S}{\node[circle,draw=CNBlue,fill=white,inner sep=1.8pt]at(\x,\y){\v};}
+\draw[CNBlue](-.65,1.20)..controls(-.56,1.43)and(-.34,1.35)..(-.15,1.36)--(.55,1.36)..controls(.71,1.36)and(.73,1.38)..(.82,1.49)..controls(.9,1.37)and(.95,1.36)..(1.15,1.36)--(1.94,1.36)..controls(2.07,1.36)and(2.13,1.33)..(2.21,1.20);
+\node[above]at(.82,1.46){扩散网};
+\end{tikzpicture}

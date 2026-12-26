@@ -1,0 +1,13 @@
+\par{\centering\begin{tikzpicture}[x=1.04cm,y=.65cm,font=\fontsize{7}{8}\selectfont,e/.style={->,draw=CNBlue,>=latex},b/.style={draw=CNBlue,fill=white,inner sep=3pt},every node/.append style={align=center}]
+\fill[CNLight,rounded corners=4pt] (2.87,.76) rectangle(7.89,3.02);
+\foreach \x/\op/\key/\lab in {1/$D$/A 的私钥 $\mathrm{SK}_{\mathrm A}$/签名,3.37/$E$/B 的公钥 $\mathrm{PK}_{\mathrm B}$/加密,7.39/$D$/B 的私钥 $\mathrm{SK}_{\mathrm B}$/解密,9.78/$E$/A 的公钥 $\mathrm{PK}_{\mathrm A}$/核实签名}{
+\node[b] (op\x) at (\x,1.74){\op 运算};\node at (\x,3.45){\key};\draw[e] (\x,3.16)--node[right]{\lab}(\x,2.12);}
+\node[b,rounded corners=6pt] (net) at (5.38,1.77){互联网\\密文\\$E_{\mathrm{PK}_{\mathrm B}}(D_{\mathrm{SK}_{\mathrm A}}(X))$};
+\draw[e] (-.45,1.74)--node[above]{明文 $X$}(.58,1.74);
+\draw[e] (1.43,1.74)--node[above]{密文\\$D_{\mathrm{SK}_{\mathrm A}}(X)$}(2.96,1.74);
+\draw[e] (3.81,1.74)--(net);\draw[e] (net)--(6.97,1.74);
+\draw[e] (7.82,1.74)--node[above]{密文\\$D_{\mathrm{SK}_{\mathrm A}}(X)$}(9.36,1.74);
+\draw[e] (10.23,1.74)--node[above]{明文 $X$}(11.20,1.74);\node at (-.42,2.41){A};\node at (11.20,2.41){B};
+\draw[CNBlue,<->,>=latex] (2.90,.74)--node[fill=white,inner sep=1pt]{加密与解密}(7.89,.74);
+\draw[CNBlue,<->,>=latex] (1,.34)--node[fill=white,inner sep=1pt]{签名与核实签名}(9.78,.34);
+\end{tikzpicture}\par}

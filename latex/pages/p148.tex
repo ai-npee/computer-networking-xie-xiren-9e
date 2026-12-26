@@ -1,0 +1,25 @@
+\CNPage{148}
+{\centering\small\begin{tabular}{|c|c|c|}\hline 前缀匹配&下一跳&注释\\\hline X&$\mathrm R_2$&转发表中有下一跳$\mathrm R_2$表示前缀X可达\\\hline\end{tabular}\par}
+
+这样，路由器$\mathrm R_4$只要收到要到达前缀X的分组，都按照$\mathrm R_4\to\mathrm R_3\to\mathrm R_2\to\mathrm R_1\to\mathrm X$的路径，最后到达前缀X。
+
+总之，$\mathrm{AS}_2$中的每一台路由器，在收到一条新的BGP路由通知后，都必须经过上述步骤，才能在自己的转发表中增加到达终点的“下一跳”的相应项目。
+
+在实际的转发表中，“前缀匹配”项目都用CIDR记法表示。由于路由器有两个以上的接口，因此“下一跳”项目用进入该路由器的某个接口的IP地址来表示。现在讲解协议BGP的原理，我们可以用更简洁的路由器的符号来表示下一跳。
+
+\CNMinor{3}{三种不同的自治系统AS}
+
+在互联网中自治系统AS的数量非常之多，其连接图也是相当复杂的。但归纳起来，可以把自治系统AS划分为\CNFigRef{4-49}中所示的三大类，即\CNBlueText{末梢AS (stub AS)、穿越AS (transit AS)}和\CNBlueText{对等AS (peering AS)}。
+
+{\centering\input{pages/figures/p159-fig4-49.tex}\par}
+\CNFigCaption{4-49}{几种不同类型的AS}
+
+末梢AS通常是比较小的AS（如\CNFigRef{4-49}中的$\mathrm{AS}_4$, $\mathrm{AS}_5$和$\mathrm{AS}_6$），其特点是把分组发送到其直接连接的AS（例如，从末梢$\mathrm{AS}_4$发送到$\mathrm{AS}_2$），或者从其直接连接的AS接收分组（例如，末梢$\mathrm{AS}_4$从$\mathrm{AS}_2$接收分组），但不会把来自其他AS的分组转发到另一个AS（例如，末梢$\mathrm{AS}_4$不能把来自$\mathrm{AS}_2$的分组转发到$\mathrm{AS}_3$）。末梢AS必须向所连接的AS付费才能发送或接收分组。\CNFigRef{4-49}中链路旁边的人民币符号￥表示需要对转发分组付费。
+
+末梢AS也可以同时连接到两个或两个以上的AS（如\CNFigRef{4-49}中的$\mathrm{AS}_5$同时连接到$\mathrm{AS}_2$和$\mathrm{AS}_3$）。这种末梢AS就称为\CNBlueText{多归属AS (multihomed AS)}。多归属AS可以增加连接的可靠性，因为若有一条连接出现故障，那么还有另一条连接可用。末梢AS不是穿越AS，它不允许分组穿越自己的自治系统，所以末梢$\mathrm{AS}_5$不能把$(\mathrm{AS}_5\to\mathrm{AS}_2\to\mathrm{AS}_4)$这样的BGP路由信息通知给$\mathrm{AS}_3$。若$\mathrm{AS}_3$有分组要转发给$\mathrm{AS}_4$，可通过对等$\mathrm{AS}_2$转发，但不能通过末梢$\mathrm{AS}_5$转发。
+
+如\CNFigRef{4-49}所示的穿越$\mathrm{AS}_1$往往是拥有很好的高速通信干线的主干AS，其任务就是为其他AS有偿转发分组。通常都会有很多AS连接到穿越AS上。
+
+\CNBlueText{对等AS}（如\CNFigRef{4-49}中的$\mathrm{AS}_2$和$\mathrm{AS}_3$）是经过事先协商的两个AS，彼此之间发送或接收分组都不收费，这样大家转发分组都比较方便。
+
+这里我们要强调一下，BGP路由必须避免\CNBlueText{兜圈子}的出现。现观看\CNFigRef{4-49}所示的几个自治系统AS。$\mathrm{AS}_3$向$\mathrm{AS}_1$通知可到达$\mathrm{AS}_6$的BGP路由的属性AS-PATH是$[\mathrm{AS}_3\ \mathrm{AS}_6]$，$\mathrm{AS}_1$在收到的BGP路由的属性AS-PATH的最前面添加上自己的AS，通报给$\mathrm{AS}_2$：$[\mathrm{AS}_1\ \mathrm{AS}_3\ \mathrm{AS}_6]$。$\mathrm{AS}_2$收到

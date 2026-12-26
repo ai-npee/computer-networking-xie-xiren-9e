@@ -1,0 +1,6 @@
+\resizebox{.56\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{7.6bp}{9.1bp}\selectfont,>=Stealth]
+\foreach\x/\txt in {0/{101001110101100},1.9/{\ldots\ldots\ldots},3.8/{001010011101000}}{\draw[CNBlue](\x,1.40)rectangle(\x+1.9,1.92);\node at(\x+.95,1.66){\txt};\fill[CNLight](\x,1.4)--(\x-1.0,.63)--(\x+1.45,.63)--(\x+1.9,1.4)--cycle;\draw[CNBlue,dashed](\x,1.4)--(\x-1.0,.63) (\x+1.9,1.4)--(\x+1.45,.63);\draw[CNBlue,line width=.85bp,->](\x+.54,1.24)--(\x+.34,.78);}
+\foreach\x in{-1,1.45,3.90}{\draw[CNBlue](\x,.1)rectangle(\x+2.45,.63);\draw[CNBlue](\x+.62,.1)--(\x+.62,.63);\node at(\x+.31,.365){首部};\node at(\x+1.53,.365){数据};\draw[CNBlue,<->](\x,-.20)--(\x+2.45,-.20)node[midway,below]{分组};}
+\draw[CNBlue,<->](0,2.15)--(5.7,2.15)node[midway,fill=white,inner sep=1pt]{报文};
+\draw[CNBlue,->](-1,.99)--(-1,.65);\node[above]at(-1,.99){发送在前};
+\end{tikzpicture}}

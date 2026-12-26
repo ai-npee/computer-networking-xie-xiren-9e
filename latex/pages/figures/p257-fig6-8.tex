@@ -1,0 +1,12 @@
+\begin{center}\begin{tikzpicture}[x=12mm,y=5mm,font=\fontsize{7.7bp}{8.4bp}\selectfont]
+\draw[CNBlue](0,0)rectangle(6,1);\node at(3,.5){IP};
+\draw[CNBlue](0,1)rectangle(2.8,4.0);\foreach \y in {2.02,2.95}{\draw[CNBlue](0,\y)--(2.8,\y);}
+\node[align=center] at(1.4,1.5){TCP\\可靠传输，拥塞控制};\node at(1.4,2.47){TLS（加密）};\node at(1.4,3.49){HTTP/2};
+\draw[CNBlue](3.16,1)rectangle(6,4);\filldraw[draw=CNBlue,fill=CNLight](3.16,1.62)rectangle(6,3.45);
+\node at(4.58,3.74){HTTP/3};\node at(4.58,3.12){QUIC};
+\draw[CNBlue](3.27,2.36)rectangle(5.78,2.90);\node at(4.52,2.62){TLS 1.3（加密）};
+\node at(4.58,1.96){可靠传输，拥塞控制};\node at(4.58,1.29){UDP};
+\foreach \y/\s in {3.48/{帧、报文、流},1.49/报文段,.49/{IP 数据报}}{\node[anchor=east]at(-.06,\y){\s};}
+\foreach \y/\s in {3.76/{帧、报文、流},2.48/{帧、分组、流},1.28/用户数据报,.49/{IP 数据报}}{\node[anchor=west]at(6.03,\y){\s};}
+\foreach \y in {1,2.02}{\draw[dashed](-2,\y)--(0,\y);}\foreach \y in {1,1.62,3.45}{\draw[dashed](6,\y)--(8.1,\y);}
+\end{tikzpicture}\CNFigCaption{6-8}{HTTP/2 和 HTTP/3 的比较}\end{center}

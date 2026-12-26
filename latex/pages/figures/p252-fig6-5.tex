@@ -1,0 +1,18 @@
+\begin{center}\begin{tikzpicture}[x=10mm,y=9mm,>=stealth,font=\fontsize{8bp}{9bp}\selectfont,D/.style={->,CNBlue,densely dotted,semithick}]
+\foreach \x/\y/\s in {0/3/A,5.7/3/B,8.4/.15/C,3.15/.15/D}{
+\begin{scope}[shift={(\x,\y)}]
+\draw[CNBlue,fill=CNLight!30](-.40,-.20)rectangle(.4,.08);\draw[CNBlue,fill=CNLight!60](-.54,-.28)--(.54,-.28)--(.42,-.17)--(-.42,-.17)--cycle;
+\draw[fill=white,draw=CNBlue,semithick](-.42,.1)--(.46,.1)--(.46,.99)--(.16,1.23)--(-.42,1.23)--cycle;
+\draw[CNBlue](.16,1.23)--(.16,.99)--(.46,.99);
+\foreach \h in {.29,.47,.65,.84}{\draw[CNBlue](-.29,\h)--(.30,\h);}
+\node[anchor=north] at(0,-.3){万维网站点 \s};
+\end{scope}}
+\foreach \x/\y/\n in {.15/3.82/1,.15/3.40/2,5.58/3.83/3,5.89/3.39/4,2.98/.98/5,2.98/.52/6}{\node[inner sep=0pt](s\n)at(\x,\y){\CNARQstep{\n}};}
+\draw[D](s1)--node[above,sloped]{链接到}(5.37,4.08);
+\draw[D](s2)--node[above,sloped,pos=.28]{链接到}(8,.46);
+\draw[D](s3)--node[above,sloped,pos=.45]{链接到}(3.25,1.35);
+\draw[D](s4)--node[above,sloped]{链接到}(8.15,1.31);
+\draw[D](s5)--node[above,sloped,pos=.53]{链接到}(-.08,3.10);
+\draw[CNBlue,fill=CNLight!65](2.18,-.10)rectangle(2.63,.02);\draw[CNBlue,fill=white](2.40,.02)ellipse(.225 and .07);
+\draw[D](s6)--node[left]{链接到}(2.41,.09);
+\end{tikzpicture}\CNFigCaption{6-5}{万维网提供分布式服务}\end{center}

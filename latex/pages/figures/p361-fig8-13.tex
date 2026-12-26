@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=.96cm,y=.56cm,font=\fontsize{7.4bp}{8.2bp}\selectfont,>=Stealth]
+\foreach \y/\v in {3.6/源站,2.2/目的站,.25/其他站点}{\draw[->,CNDark](0,\y)--(12.2,\y)node[above left]{$t$};\node[above right,inner sep=.7pt]at(.05,\y){\v};}
+\foreach \a/\b/\tex/\alt in {.95/1.80/RTS/,3.25/4.55/分片0/第1个分片,6.04/7.36/分片1/第2个分片,8.81/10.14/分片2/最后一个分片}{\draw[CNBlue,fill=CNLight!45](\a,3.6)rectangle(\b,4.25);\node at({.5*(\a+\b)},3.93){\tex};\node[above] at({.5*(\a+\b)},4.25){\alt};}
+\foreach \a/\b/\tex in {2.10/2.97/CTS,4.83/5.73/ACK 0,7.65/8.52/ACK 1,10.43/11.51/ACK 2}{\draw[CNBlue,fill=CNLight!20](\a,2.2)rectangle(\b,2.86);\node at({.5*(\a+\b)},2.53){\tex};}
+\foreach \x in {1.8,2.1,2.97,3.25,4.55,4.83,5.73,6.04,7.36,7.65,8.52,8.81,10.14,10.43,11.51}{\draw[CNBlue,dashed](\x,2.87)--(\x,3.58);}
+\node[above]at(1.96,4.52){SIFS};\draw[->,CNBlue](1.96,4.61)--(1.96,4.17);
+\foreach \a/\b/\y/\t in {1.8/5.73/1.21/NAV (RTS),7.36/11.51/1.21/NAV (分片1),4.55/8.52/.73/NAV (分片0),10.14/11.51/.73/NAV (分片2),2.97/5.73/.25/NAV (CTS),5.73/8.52/.25/NAV (ACK 0),8.52/11.51/.25/NAV (ACK 1)}{\draw[CNBlue,fill=CNLight!70](\a,\y)rectangle(\b,\y+.46);\node[inner sep=.1pt]at({(\a+\b)/2},\y+.23){\t};}
+\end{tikzpicture}

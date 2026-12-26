@@ -1,0 +1,34 @@
+\CNPage{97}
+把单播IP地址划分为A类、B类、C类三个类别，当初是这样考虑的：A类网络很少，但每个A类网络拥有很多地址；C类网络很多，但每个C类网络中的地址却很少。分类划分IP地址可更好地满足不同用户的要求。
+
+这种分类的IP地址由于管理简单，使用方便，转发分组迅速，完全可以满足当时互联网在美国的科研需求。但是，没有人能事先预料到，互联网在20世纪90年代突然迅速地发展起来了。互联网从美国专用的科研实验网演变到世界范围开放的商用网。互联网用户的猛增，使得IPv4地址面临枯竭的危险。
+
+于是一种新的\CNBlueText{无分类编址}方法就问世了。这种方法虽然也无法解决IP地址枯竭的问题，但可以推迟IP地址用尽的日子。下一小节就介绍现已普遍采用的这种无分类编址方法。
+
+\CNMinor{3}{无分类编址 CIDR}
+
+这种编址方法的全名是\CNBlueText{无分类域间路由 CIDR} (Classless Inter Domain Routing，CIDR的读音是“sider”)[RFC 4632]，其要点有以下三个。
+
+\noindent\hspace{2em}\CNInline{1}{网络前缀}
+
+CIDR把\CNFigRef{4-7}中的网络号改称为“\CNBlueText{网络前缀}(network prefix)”（或简称为“\CNBlueText{前缀}”），用来指明网络（实际上还是网络号）；剩下的后面部分仍然是主机号，用来指明主机。主机号字段又称为\CNBlueText{后缀(suffix)}。
+
+\CNFigRef{4-9}说明了CIDR的网络前缀和主机号的位置。这和\CNFigRef{4-7}的最大区别就是网络前缀的位数$n$不是固定的数，而是可以在0到32之间选取任意的值。
+\par{\centering\input{pages/figures/p108-fig4-9.tex}\par}
+\CNFigCaption{4-9}{CIDR表示的IP地址}
+
+CIDR使用“\CNBlueText{斜线记法}”(slash notation)，或称为\CNBlueText{CIDR记法}，即在IP地址后面加上斜线“/”，斜线后面是网络前缀所占的位数。例如，CIDR表示的一个IP地址128.14.35.7/20，二进制IP地址的前20位是\CNBlueText{网络前缀}（相当于原来的网络号），剩下后面12位是主机号。
+
+\noindent\hspace{2em}\CNInline{2}{地址块}
+
+CIDR把\CNBlueText{网络前缀都相同}的所有连续的IP地址组成一个“\CNBlueText{CIDR地址块}”。一个CIDR地址块包含的IP地址数目，取决于网络前缀的位数。我们只要知道CIDR地址块中的任何一个地址，就可以知道这个地址块的起始地址（即最小地址）和最大地址，以及地址块中的地址数。例如，已知IP地址128.14.35.7/20是某CIDR地址块中的一个地址，现在把它写成二进制表示形式，其中的前20位是网络前缀（用粗体和下划线表示），而前缀后面的12位是主机号：
+\par{\centering128.14.35.7/20 = \textbf{\underline{10000000 00001110 0010}}0011 00000111\par}
+这个地址所在的地址块中的最小地址和最大地址可以很方便地得出：
+
+\par{\centering\fontsize{9bp}{12bp}\selectfont\renewcommand\arraystretch{1.2}
+\begin{tabular}{|l|l|l|}\hline
+最小地址&128.14.32.0&\textbf{\underline{10000000 00001110 0010}}0000 00000000\\\hline
+最大地址&128.14.47.255&\textbf{\underline{10000000 00001110 0010}}1111 11111111\\\hline
+\end{tabular}\par}
+
+这个地址块的IP地址共有$2^{12}$个，扣除通常不使用的主机号为全0和全1的地址（最小地址和最大地址）后，\CNBlueText{可指派}的地址数是$2^{12}-2$个。我们常使用地址块中的最小地址和网络前缀的位数指明一个地址块（不必每次都减2算出可指派的地址数，这样做太麻烦）。

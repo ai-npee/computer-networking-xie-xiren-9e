@@ -1,0 +1,19 @@
+\CNPage{219}
+{\centering\resizebox{.81\linewidth}{!}{\input{pages/figures/p230-fig5-24}}\par}
+\CNFigCaption{5-24}{TCP的拥塞控制有限状态机}
+最后需要指出，尽管快恢复不是强制要求（只是推荐使用），但几乎所有现代操作系统的TCP实现都包含了快恢复，因为使用快恢复对TCP的性能有明显的提升。
+\CNSubsection{5.9.3}{其他TCP拥塞控制机制}
+\CNMinor{1}{TCP CUBIC}
+TCP Reno拥塞控制算法在高带宽、高时延的网络环境中表现不佳。由于响应速度不能满足实际需求，网络吞吐量得不到充分利用。
+
+CUBIC是由谷歌公司开发的一种新的拥塞控制算法，这种算法通过更好地利用网络带宽和更快地适应网络拥塞来提高网络性能，特别是针对高带宽时延积BDP环境下的性能优化。Linux从版本2.6.29开始，Windows从版本10开始，都把CUBIC作为默认的TCP拥塞控制算法。
+
+\CNFigRef{5-25}给出了CUBIC的控制窗口cwnd随时间的变化曲线（三次曲线）。CUBIC的拥塞窗口使用时间$t$作为横坐标，而不是像TCP Reno那样，采用RTT或“每收到一个确认”。\CNFigRef{5-25}所示的三次曲线的起点就是上次发生拥塞的时刻。该图中的$\mathrm W_{\max}$就是上次发生拥塞时的拥塞窗口值，对应于三次曲线的拐点 [RFC 9438，建议标准]。
+
+{\centering\resizebox{.53\linewidth}{!}{\input{pages/figures/p230-fig5-25}}\par}
+\CNFigCaption{5-25}{TCP CUBIC的拥塞窗口cwnd随时间变化的三次曲线}
+从\CNFigRef{5-25}可以很容易地看出CUBIC的几个特点。
+
+一开始是\CNBlueText{快速上升}。三次曲线的开始上升阶段上升很快。拥塞窗口cwnd迅速上升就能迅速接近网络可支持的最大带宽。这样能尽早发现网络的最大可用容量，从而提高传输效率。
+
+其次是\CNBlueText{平坦期}。当cwnd接近或达到历史拥塞窗口的峰值时，cwnd的增长变得缓慢。这是

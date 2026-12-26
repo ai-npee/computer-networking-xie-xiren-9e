@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=.91cm,y=.73cm,draw=CNBlue,font=\fontsize{7.8bp}{9bp}\selectfont,>=stealth]
+\fill[CNLight](3.0,1.8)rectangle(11,2.55);\fill[CNLight](1.5,.7)rectangle(11,1.45);
+\foreach \x/\y/\h/\t in {3/2.55/BGP报文首部/BGP报文主体部分,1.5/1.45/TCP首部/BGP报文,0/.35/IP首部/TCP报文}{
+\draw[fill=white](\x,\y)rectangle(11,\y+.52);\draw(\x+1.75,\y)--(\x+1.75,\y+.52);
+\node at(\x+.875,\y+.26){\h};\node at({(\x+1.75+11)/2},\y+.26){\t};}
+\draw[->,line width=1.2pt] (7.0,2.56)--(7,1.92);\draw[->,line width=1.2pt] (6.7,1.46)--(6.7,.82);\draw[->,line width=.8pt](0,.6)--(-.65,.6);
+\end{tikzpicture}

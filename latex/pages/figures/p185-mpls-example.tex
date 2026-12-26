@@ -1,0 +1,8 @@
+\newcommand\CNMPLSExample[6]{\resizebox{.96\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=.75cm,font=\fontsize{9bp}{10bp}\selectfont,>=stealth]
+\draw(0,-.20)rectangle(1.65,.28);\node at(.825,.04){#1};\node[above]at(.825,.30){IP分组};
+\draw[fill=gray!25](3.04,-.20)rectangle(5.08,.28);\draw[fill=white](4.67,-.20)rectangle(5.08,.28);\node at(4.875,.04){#2};\node[above]at(4.06,.30){MPLS分组};
+\draw[fill=gray!25](6.47,-.20)rectangle(8.51,.28);\draw[fill=white](8.1,-.20)rectangle(8.51,.28);\node at(8.305,.04){#3};\node[above]at(7.49,.30){MPLS分组};
+\draw(9.94,-.20)rectangle(11.59,.28);\node at(10.765,.04){#5};\node[above]at(10.765,.30){IP分组};
+\foreach \a/\b/\c/\l/\ttl in {1.65/2.18/3.04/{R$_1$}/压入标签,5.08/5.61/6.47/{R$_2$}/标签交换,8.51/9.04/9.94/#4/弹出标签}{\draw[->](\a,.04)--(\b-.07,.04);\node at(\b+.25,.04){\l};\draw[->](\b+.54,.04)--(\c,.04);\node[above]at(\b+.20,.30){\ttl};}
+\draw[->](11.59,.04)--(12.16,.04);\node[anchor=west]at(12.17,.04){#6};
+\end{tikzpicture}}}

@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=.9cm,y=.64cm,font=\small,>=Stealth]
+\draw[CNBlue](0,0)--(0,5.6)--(10,5.6)--(10,0);
+\draw[CNBlue,dashed](0,0)--(10,0);
+\node[above]at(0,5.6){A};\node[above]at(10,5.6){B};
+\fill[CNNode,opacity=.65](0,2.95)--(10,1.25)--(10,0)--(0,1.7)--cycle;
+\draw[CNBlue](0,5.6)--(10,3.8)(0,2.95)--(10,1.25)(0,1.7)--(10,0);
+\draw[CNBlue,thick,->](0,5.6)--(10,3.8);\draw[CNBlue,thick,->](10,4.55)--(0,2.95);
+\node[draw=CNBlue,rounded corners,fill=white]at(7.5,4.98){B 开始发送数据};
+\node[draw=CNBlue,fill=white,align=center]at(1.25,3.75){A 检测\\到碰撞};
+\node[draw=CNBlue,fill=white]at(7.8,2.98){发生碰撞};
+\draw[CNBlue,->](7.8,3.22)--(7.8,4.15);
+\node[draw=CNBlue,fill=white,rotate=-10]at(4.9,3.65){A 开始发送数据 $\longrightarrow$};
+\node[draw=CNBlue,fill=white,rotate=-10]at(5.75,1.55){人为干扰信号 $\longrightarrow$};
+\foreach \y in {0,1.7,2.95,5.6}\draw[CNBlue](-.65,\y)--(0,\y);
+\draw[CNBlue,<->](-.5,5.6)--node[left]{$T_{\mathrm B}$}(-.5,2.95);
+\draw[CNBlue,<->](-.5,2.95)--node[left]{$T_{\mathrm J}$}(-.5,1.7);
+\draw[CNBlue,<->](-.5,1.7)--node[left]{$\tau$}(-.5,0);
+\draw[CNBlue,->](-1.18,5.45)--node[left]{$t$}(-1.18,1.2);
+\draw[CNBlue](10,5.6)--(11.6,5.6)(10,0)--(11.6,0);
+\draw[CNBlue,<->](10.4,5.6)--node[right]{$\tau$}(10.4,3.8);
+\draw[CNBlue,<->](11.2,5.6)--node[right,align=center]{信道\\占用\\时间}(11.2,0);
+\end{tikzpicture}

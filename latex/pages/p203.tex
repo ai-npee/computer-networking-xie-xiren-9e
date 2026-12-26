@@ -1,0 +1,17 @@
+\CNPage{203}
+\providecommand{\CNARQstep}[1]{\tikz[baseline=(d.base)]\node[circle,fill=CNBlue,text=white,inner sep=.4pt,font=\normalfont\bfseries\fontsize{6.4bp}{6.4bp}\selectfont,minimum size=8bp](d){#1};}
+假定主机A运行TCP客户程序，而B运行TCP服务器程序。最初两端的TCP进程都处于CLOSED（关闭）状态。\CNFigRef{5-13}中主机下面的方框分别是TCP进程所处的状态。请注意，在本例中，A是客户，\CNBlueText{主动打开连接}，而B是服务器，\CNBlueText{被动打开连接}。
+
+{\centering\resizebox{.79\linewidth}{!}{\input{pages/figures/p214-fig5-13}}\par}
+\CNFigCaption{5-13}{用三报文握手建立TCP连接}
+一开始，B的TCP服务器进程先创建\CNBlueText{传输控制块 TCB (Transmission Control Block)}。这是TCP连接的核心数据结构，它存储了每一个连接中的所有关键信息，保证了TCP协议能够提供可靠、有序和有效的数据传输服务。TCB存储的内容有：TCP连接点的IP地址和传输层端口号，连接的每一方的状态（如LISTEN，SYN-SENT，等等），序号、确认号以及窗口大小的管理，指向发送缓冲区和接收缓冲区的指针以及指向重传队列的指针，各种计时器的管理，各种统计信息，等等。之后，服务器就进入LISTEN（监听）状态。只有处在这个状态的服务器，才知道是否有某个客户请求建立TCP连接。
+
+A的TCP客户进程也是首先创建\CNBlueText{传输控制块TCB}。然后，才能向服务器B发出连接请求报文段\CNARQstep{1}，其首部中的同步位$\mathrm{SYN}=1$，其初始序号$\mathrm{seq}=x$（这是由机器自动生成的，不是人工挑选的。RFC 9293对初始序号的生成有详细的描述）。TCP规定，SYN报文段（即$\mathrm{SYN}=1$的报文段）不能携带数据，但\CNBlueText{要占用一个序号}（如果不占用一个序号，对方就无法确认无序号的报文段）。这时，TCP客户进程进入SYN-SENT（同步已发送）状态。
+
+B收到连接请求报文段后，如同意建立连接，则向A发送确认报文段\CNARQstep{2}。在确认报文段中应把SYN位和ACK位都置1，确认号是$\mathrm{ack}=x+1$，同时也为自己生成一个初始序号$\mathrm{seq}=y$。请注意，B发送的这个确认报文段也不能携带数据，但同样\CNBlueText{要占用一个序号}。这时TCP服务器进程进入SYN-RCVD（同步收到）状态。
+
+TCP客户进程收到B的确认后，还要向B发出确认报文段\CNARQstep{3}。确认报文段的ACK置1，确认号$\mathrm{ack}=y+1$，而自己的序号$\mathrm{seq}=x+1$。TCP的标准规定，ACK报文段可以携带数据。但\CNBlueText{如果不携带数据则不占用序号}，在这种情况下，下一个数据报文段的序号仍是$\mathrm{seq}=x+1$。这时，TCP连接已经建立，A进入ESTABLISHED（已建立连接）状态。
+
+当B收到A的确认后，也进入ESTABLISHED状态。
+
+上面给出的连接建立过程叫作\CNBlueText{三报文握手}。请注意，在\CNFigRef{5-13}中B发送给A的报文段\CNARQstep{2}，也可拆成两个报文段，即先发送确认报文段（$\mathrm{ACK}=1,\mathrm{ack}=x+1$）（请注意，不携带数据的确

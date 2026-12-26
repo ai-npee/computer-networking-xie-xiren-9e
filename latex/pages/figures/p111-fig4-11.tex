@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=.80cm,y=.74cm,font=\fontsize{7.3bp}{9.0bp}\selectfont,>=Stealth,align=center]
+\tikzset{rt/.style={ellipse,draw=CNBlue,fill=CNNode,minimum width=.5cm,minimum height=.21cm,inner sep=0pt},depart/.style={draw=CNBlue,rounded corners=3pt,fill=white,inner sep=2.5pt,align=left}}
+\node[cloud,cloud puffs=12,cloud puff arc=120,draw=CNBlue,fill=white,aspect=1.5,minimum width=1.45cm,minimum height=.9cm](net)at(0,0){互联网};
+\draw[CNBlue,pattern=dots,pattern color=CNBlue] (4.8,0)ellipse(1.85 and 1.3);
+\node[above]at(3.65,1.2){ISP};
+\node[draw=CNBlue,ellipse,fill=CNLight,minimum width=1.45cm,minimum height=.6cm](uni)at(5.84,0){大学};
+\node[draw=CNBlue,ellipse,fill=CNLight,minimum width=.8cm,minimum height=.45cm](other)at(4.2,-.67){};
+\foreach \x/\y in {4.7/-.43,4.86/-.38,5.02/-.30}\fill[CNNode](\x,\y)circle(.055cm);
+\foreach \x/\y/\id in {.88/0/N,3.03/0/I,6.64/0/U}{\node[rt](r\id)at(\x,\y){};\draw[white]($(r\id)+(-.22,-.05)$)--++(.44,.10)($(r\id)+(-.22,.05)$)--++(.44,-.10);}
+\draw[CNBlue,line width=.9bp,->](rI)--(rN)node[midway,above,fill=white]{路由聚合\\206.0.64.0/18};
+\draw[CNBlue,line width=.9bp,->](5.06,0)--(rI)node[midway,above,fill=white]{路由聚合\\206.0.68.0/22};
+
+\node[depart](a)at(10,2.02){206.0.68.0/25\\206.0.68.128/25\\206.0.69.0/25\\206.0.69.128/25};
+\node[depart](b)at(10,.13){206.0.70.0/26\\206.0.70.64/26\\206.0.70.128/26\\206.0.70.192/26};
+\node[depart](c)at(10,-1.48){206.0.71.0/26\\206.0.71.64/26};
+\node[depart](d)at(8.2,-2.77){206.0.71.128/26\\206.0.71.192/26};
+\foreach \n/\lab/\addr in {a/一系/{206.0.68.0/23},b/二系/{206.0.70.0/24},c/三系/{206.0.71.0/25}}{
+ \node[right]at(\n.east){\lab};\draw[CNBlue,line width=.9bp,->](\n.west)--(rU)node[midway,above,sloped,inner sep=1pt]{\addr};}
+\node at(7.85,2){路由聚合};\node[right]at(d.east){四系};\draw[CNBlue,line width=.9bp,->](d.north)--(rU)node[midway,above,sloped,inner sep=1pt]{206.0.71.128/25};
+\end{tikzpicture}

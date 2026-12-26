@@ -1,0 +1,25 @@
+\CNPage{150}
+\noindent 无法选择出最佳路由。
+
+{\centering\input{pages/figures/p161-fig4-51}\CNFigCaption{4-51}{根据经过AS跳数的多少选择BGP路由}\par}
+\noindent\hspace{2em}{\color{CNBlue}$\bullet$}\quad 使用\CNBlueText{热土豆路由算法}。
+
+如果按前两种方法都无法选择出最好的路由，那么就要执行热土豆路由算法。例如在\CNFigRef{4-52}中，从AS$_1$出发，共有两条BGP路由可到达AS$_3$：
+
+\underline{BGP路由1}：从R$_3$离开AS$_1$，经AS$_2$到达AS$_3$。
+
+\underline{BGP路由2}：从R$_4$离开AS$_1$，经AS$_4$到达AS$_3$。
+
+{\centering\input{pages/figures/p161-fig4-52}\CNFigCaption{4-52}{热土豆路由算法的应用举例（图中的连接都是物理连接）}\par}
+假定这两条BGP路由的本地偏好相同，现在所经过的AS个数也相同。在这种情况下，AS$_1$中的每一台路由器都应采用热土豆路由算法。这种算法把分组比喻为烫手的热土豆，要尽快地转发出去，实际上这就是要选择一条离开AS$_1$代价最小的路径，而不考虑从哪台路由器离开AS$_1$。这时要使用内部网关协议（如协议OSPF或RIP）。对于不同的路由器，得出的选择结果是不同的。
+
+例如，对于AS$_1$中的路由器R$_1$，离开AS$_1$代价最小的路径应选择R$_4$作为其下一跳，因此应采用\underline{BGP路由2}。这样，R$_1$的转发路径应当是：R$_1\to$R$_4\to$\underline{BGP路由2}。
+
+同理，对于R$_2$，离开AS$_1$代价最小的路径应选择R$_3$作为下一跳，因此应采用\underline{BGP路由1}。这样，R$_2$的转发路径应当是：R$_2\to$R$_3\to$\underline{BGP路由1}。
+
+\noindent\hspace{2em}{\color{CNBlue}$\bullet$}\quad 选择路由器\CNBlueText{BGP标识符}的数值最小的路由。
+
+当以上几种方法都无法找出最好的BGP路由时，就可使用BGP标识符来选择路由。在BGP进行交互的报文中，其首部有一个4字节的字段，叫作\CNBlueText{BGP标识符}，记为BGP ID。这个字段被赋予一个无符号整数作为运行BGP的路由器的唯一标识符。具有多个接口的路由器有多个IP地址。BGP ID就使用该路由器的IP地址中数值最大的一个。
+
+\CNMinor{5}{BGP的四种报文}
+在协议BGP刚开始运行时，BGP连接的对等端要相互交换整个的BGP路由表。但以后只需要在BGP路由发生变化时，才更新有变化的部分。这对节省网络带宽和减少路由器的处理开销方面都有好处。

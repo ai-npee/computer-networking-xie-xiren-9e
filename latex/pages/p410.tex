@@ -1,0 +1,29 @@
+\CNPage{410}
+\begin{CNQuestions}
+\CNQ{9-17}NFV的基本概念是什么？它与传统硬件网络设备有何不同？
+\CNQ{9-18}NFV架构中包含哪三个主要组件？请分别解释其作用。
+\CNQ{9-19}NFV中的MANO框架由哪些组件组成？分别说明其作用。
+\CNQ{9-20}NFV如何支持服务功能链的构建？请举例说明，并分析在这一过程中主要有哪些问题需要解决。
+\CNQ{9-21}阐述数据中心网络中“东西向流量”和“南北向流量”的区别，并分析它们对网络架构设计的影响。
+\CNQ{9-22}为什么传统的三层网络架构不适用于大规模数据中心？请分析其局限性。
+\CNQ{9-23}请解释数据中心网络中Fat-Tree结构的设计思想及其在网络负载均衡方面的优势。
+\CNQ{9-24}数据中心网络中的叶脊结构的优势是什么？
+\CNQ{9-25}试分析数据中心网络从传统的三层结构向叶脊结构演进的原因及带来的优势。
+\end{CNQuestions}
+\CNExercises{q.9}{习题}
+\begin{CNQuestions}
+\CNQ{T9-01}在SDN中，当某条链路发生故障时，控制器应如何快速感知并做出反应？请描述完整的故障检测与恢复流程，并画出简单的事件顺序图。
+\CNQ{T9-02}结合OpenFlow协议，画图说明一个分组进入OpenFlow交换机后是如何被处理的。如果第一台交换机没有匹配流表项，会发生什么情况？整个过程是否会影响网络性能？
+\CNQ{T9-03}考虑\CNFigRef{9-26}所示的OpenFlow网络拓扑，各主机的IP地址以及OpenFlow交换机的端口号如图中所示，假设外我们希望实现如下的分组转发行为，请设置OpenFlow交换机$\mathrm S_3$的流表项：\par
+(1) 从端口4到达，来自主机$\mathrm H_3$或$\mathrm H_4$，且目的主机为$\mathrm H_1$或$\mathrm H_2$的分组应当通过端口3转发。\par
+(2) 从端口3到达，来自主机$\mathrm H_1$或$\mathrm H_2$，且目的主机为$\mathrm H_3$或$\mathrm H_4$的分组应当通过端口4转发。\par
+(3) 从端口3或4到达，且目的主机为$\mathrm H_5$或$\mathrm H_6$的分组应当交付给对应的主机。\par
+(4) 主机$\mathrm H_5$与$\mathrm H_6$彼此可以互相发送分组。
+\end{CNQuestions}
+{\centering\input{pages/figures/p421-fig9-26.tex}\CNFigCaption{9-26}{OpenFlow网络拓扑}\par}
+\begin{CNQuestions}
+\CNQ{T9-04}网络拓扑见\CNFigRef{9-26}，由主机$\mathrm H_3$或$\mathrm H_4$发出并到达交换机$\mathrm S_2$的分组，应遵循以下规则：\par
+(1) 任何来自$\mathrm H_3$且发往$\mathrm H_1$, $\mathrm H_2$, $\mathrm H_5$或$\mathrm H_6$的分组，应顺时针转发出去。\par
+(2) 任何来自$\mathrm H_4$且发往$\mathrm H_1$, $\mathrm H_2$, $\mathrm H_5$或$\mathrm H_6$的分组，应逆时针转发出去。\par
+试给出交换机$\mathrm S_2$的流表项。
+\end{CNQuestions}

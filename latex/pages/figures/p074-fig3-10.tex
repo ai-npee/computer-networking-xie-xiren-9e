@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=.8cm,y=.8cm,font=\small,>=Stealth]
+\draw[CNBlue,thick](0,0)rectangle(13.5,1);
+\foreach \x in {1,2,3,5,10.4,12.4}\draw(\x,0)--(\x,1);
+\foreach \x/\t in {.5/{F\\7E},1.5/{A\\FF},2.5/{C\\03},4/协议,7.7/信息字段,11.4/FCS,12.95/{F\\7E}}
+\node[align=center]at(\x,.5){\t};
+\foreach \x/\t in {.5/1,1.5/1,2.5/1,4/2,7.7/{不超过1500字节},11.4/2,12.95/1}
+\node[below]at(\x,-.04){\t};
+\node[left]at(0,-.22){字节};
+\draw[CNBlue](0,1.03) to[out=85,in=180](.3,1.15)--(2.15,1.15) to[out=0,in=230](2.5,1.29) to[out=-50,in=180](2.85,1.15)--(4.7,1.15) to[out=0,in=95](5,1.03);
+\node at(2.5,1.53){首部};
+\draw[CNBlue](10.4,1.03) to[out=85,in=180](10.7,1.15)--(11.65,1.15) to[out=0,in=230](11.95,1.29) to[out=-50,in=180](12.25,1.15)--(13.2,1.15) to[out=0,in=95](13.5,1.03);
+\node at(12,1.53){尾部};
+\draw[CNBlue,thick,fill=CNLight](5,1.9)rectangle(10.4,2.65);
+\node at(7.7,2.27){IP 数据报};
+\draw[CNBlue,dashed](5,1)--(5,1.9)(10.4,1)--(10.4,1.9);
+\draw[CNBlue,very thick,->](7.7,1.9)--(7.7,1.02);
+\draw[CNBlue,<->](5,3.1)--node[fill=white]{可变长度}(10.4,3.1);
+\draw[CNBlue,thick,->](0,2.03)--(0,1.06);
+\node at(0,2.3){先发送};
+\draw[CNBlue,<->](0,-1.15)--node[fill=white]{PPP 帧}(13.5,-1.15);
+\end{tikzpicture}

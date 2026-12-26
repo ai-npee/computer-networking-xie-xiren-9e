@@ -1,0 +1,38 @@
+\begin{tikzpicture}[x=.72cm,y=.6cm,font=\scriptsize,>=Stealth]
+\draw[CNBlue] (0,5.6)--(10,5.6)(0,5.6)--(0,2.1)(10,5.6)--(10,2.8);
+\node[above left]at(0,5.6){A};\node[above right]at(10,5.6){B};
+\draw[CNBlue,<->](0,6.1)--node[fill=white]{1 km}(10,6.1);
+\draw[CNBlue,thick,->](0,5.6)--(10,3.9);
+\draw[CNBlue,thick,->](10,4.15)--(0,2.3);
+\draw[CNBlue,thick,->](8.9,4.08)--(10,3.9);
+\draw[CNBlue,thick,->](8.9,4.08)--(0,2.3);
+\draw[CNBlue,fill=white] (8.9,4.08) circle(.16);
+\node[draw=CNBlue,fill=white,rounded corners]at(8.5,4.85){碰撞};
+\node[draw=CNBlue,fill=white,rounded corners](a)at(2.35,4.1){A 检测到发生碰撞};
+\draw[CNBlue,->](a.south west)--(0,2.3);
+\node[draw=CNBlue,fill=white,rounded corners](b)at(7.15,2.9){B 检测到发生碰撞};
+\draw[CNBlue,->](b.north east)--(10,3.9);
+\node[draw=CNBlue,fill=white,rounded corners](bs)at(12.1,5.15){B 发送数据};
+\draw[CNBlue,->](bs.south west)--(10,4.15);
+\draw[CNBlue,->](-.9,5.6)--(0,5.6);\node[left]at(-.9,5.6){$t=0$};
+\draw[CNBlue,->](-.9,2.3)--(0,2.3);\node[left]at(-.9,2.3){$t=2\tau-\delta$};
+\draw[CNBlue,->](-.25,4.9)--node[left]{$t$}(-.25,3.05);
+\node[right]at(10.6,4.34){$t=\tau-\delta$};\node[right]at(10.6,3.84){$t=\tau$};
+\begin{scope}[shift={(0,-.05)}]
+\foreach \i in {0,...,4}{\pgfmathsetmacro{\y}{.75-\i*1.45}
+\node[draw=CNBlue,minimum size=.55cm,fill=CNLight](A\i)at(0,\y){A};
+\node[draw=CNBlue,minimum size=.55cm,fill=CNLight](B\i)at(10,\y){B};}
+\foreach \i/\l in {0/.7,1/7.9,2/9.0,3/9.65,4/9.65}{
+\pgfmathsetmacro{\y}{.75-\i*1.45}
+\draw[CNBlue] (.37,\y-.05)rectangle(\l,\y+.18);\draw[CNBlue,->](\l,\y+.06)--({min(\l+.4,9.65)},\y+.06);}
+\foreach \i/\l in {1/9.35,2/9.0,3/7.85,4/.38}{
+\pgfmathsetmacro{\y}{.75-\i*1.45}
+\draw[CNBlue,fill=CNLight](\l,\y-.35)rectangle({\i==4?2.75:9.65},\y-.12);
+\draw[CNBlue,->](\l,\y-.24)--({\l-.4},\y-.24);}
+\node[align=right,left] at(-.5,.75){$t=0$\\A 发送数据};
+\node[align=left,right] at(10.6,-.7){$t=\tau-\delta$\\B 检测到信道空闲\\发送数据};
+\node[align=left,right] at(10.6,-2.15){$t=\tau-\delta/2$\\发生碰撞};
+\node[align=left,right] at(10.6,-3.6){$t=\tau$\\B 检测到发生碰撞\\停止发送};
+\node[align=right,left] at(-.5,-5.05){$t=2\tau-\delta$\\A 检测到\\发生碰撞};
+\end{scope}
+\end{tikzpicture}

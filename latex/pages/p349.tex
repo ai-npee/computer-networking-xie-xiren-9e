@@ -1,0 +1,23 @@
+\CNPage{349}
+(2) 帧主体就是帧的数据部分，不超过2312字节。这个数值比以太网的最大长度大很多。不过802.11帧的长度通常都小于1500字节。
+
+(3) 尾部是帧校验序列FCS，共4字节。
+\CNMinor{1}{关于802.11数据帧的地址}
+802.11数据帧最特殊的地方就是有4个地址字段。这些地址与帧控制字段中的两个标志位“去往DS”(to DS)和“来自DS”(from DS)的数值有关。
+
+\CNTabRef{8-2}是802.11标准规定的MAC地址使用规则。请注意，本书以前的版本曾把DS改为AP。这是考虑到名词DS较为抽象，改为AP可帮助理解去往DS和来自DS的意思。现在改为使用802.11标准的名词，是为了和标准文档保持一致。
+\CNTabCaption{8-2}{802.11标准规定的MAC地址使用规则}
+{\centering\small\setlength\tabcolsep{4pt}\renewcommand\arraystretch{1.17}
+\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+\rowcolor{CNLight!55}&去往DS&来自DS&地址1&地址2&地址3&地址4\\\hline
+1&0&0&目的地址&源地址&BSSID&—\\\hline
+2&0&1&目的地址&BSSID = AP地址&源地址&—\\\hline
+3&1&0&BSSID = AP地址&源地址&目的地址&—\\\hline
+4&1&1&当前的接收地址&当前的发送地址&目的地址&源地址\\\hline
+\end{tabular}\par}
+\CNTabRef{8-2}给出了4种情况。其中的情况1使用得很少。这是在一个BSS中，两个站点直接通信而不经过AP（地址为BSSID）转发，因此去往DS和来自DS均为0。情况4是两个站点需要经过两个AP的转发，其通信路径是站点$\mathrm A\to\mathrm{AP}_1\to\mathrm{AP}_2\to$站点B。当帧在两个AP之间传输时，几个地址的关系就是：
+\centerline{源地址$\to$当前的发送地址$\to$当前的接收地址$\to$目的地址}
+\CNFigRef{8-12}的例子说明3个地址的使用情况。现在无线局域网$\mathrm{N}_1$中的站点A，向另一无线局域网$\mathrm{N}_2$中的站点B发送数据。在网络层，A看不见在链路层工作的接入点$\mathrm{AP}_1$和$\mathrm{AP}_2$。这两个接入点在链路层转发帧。从网络层看，A向B发送IP数据报，需要经过两段路径：$\mathrm A\to\mathrm R$，$\mathrm R\to\mathrm B$。但从链路层看，数据帧则需要经过4段路径：
+\centerline{A (802.11帧)$\to\mathrm{AP}_1$，$\mathrm{AP}_1$ (802.3帧)$\to$R，R (802.3帧)$\to\mathrm{AP}_2$，$\mathrm{AP}_2$ (802.11帧)$\to$B}
+{\centering\input{pages/figures/p360-fig8-12.tex}\CNFigCaption{8-12}{链路上的802.11帧和802.3帧（图中的“地址”均为MAC地址）}\par}
+$\mathrm{AP}_1$收到802.11帧后，就将其转换成802.3帧。$\mathrm{AP}_2$收到802.3帧后，再将其转换为802.11帧。\CNFigRef{8-12}的最上方给出了在这4段路径上数据帧MAC地址的变化情况。在\CNFigRef{8-12}中，路由器R有两个MAC地址：接口1的MAC地址是$\mathrm{MAC}_{\mathrm{R-1}}$，接口2的MAC地址是$\mathrm{MAC}_{\mathrm{R-2}}$。路由器R的IP地址是$\mathrm{IP}_{\mathrm R}$。

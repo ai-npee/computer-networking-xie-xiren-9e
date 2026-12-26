@@ -1,0 +1,13 @@
+\begin{center}\begin{tikzpicture}[font=\scriptsize,>=Stealth,x=.83cm,y=.65cm]
+\draw[CNBlue] (1,1.95) rectangle(11.8,2.60);
+\foreach \x/\s in {1/SOH,2.8/EOT,5/SOH,7.4/ESC,9.5/SOH,11.08/EOT}{\filldraw[fill=CNLight,draw=CNBlue](\x,1.95)rectangle(\x+.72,2.60);\node at (\x+.36,2.275){\s};}
+\draw[CNBlue,<->] (1.72,2.92)--node[fill=white]{原始数据}(11.08,2.92);
+\draw[CNBlue,->] (1.36,3.03)--(1.36,2.60);\node[above] at (1.36,3.03){帧开始符};
+\draw[CNBlue,->] (11.44,3.03)--(11.44,2.60);\node[above] at (11.44,3.03){帧结束符};
+\foreach \from/\to in {3.16/2.55,5.36/5.35,7.76/8.35,9.86/11.1}{\fill[CNLight,opacity=.7] (\from-.36,1.95)--(\from+.36,1.95)--(\to+.72,.65)--(\to,.65)--cycle;}
+\draw[CNBlue] (0,0) rectangle(13.7,.65);
+\foreach \x/\s in {0/SOH,1.83/ESC,2.55/EOT,4.63/ESC,5.35/SOH,7.63/ESC,8.35/ESC,10.38/ESC,11.1/SOH,12.98/EOT}{\filldraw[fill=CNLight,draw=CNBlue](\x,0)rectangle(\x+.72,.65);\node at (\x+.36,.325){\s};}
+\foreach \x in {2.19,4.99,7.99,10.74}{\draw[CNBlue,->] (\x,1.26) -- (\x,.65); \node[above,fill=white,inner sep=.5pt] at (\x,1.26){字节填充};}
+\draw[CNBlue,<->] (.72,-.38)--node[fill=white]{经过字节填充后发送的数据}(12.98,-.38);
+\draw[CNBlue,->](0,-.63)--(0,0);\node[below,align=center]at(0,-.63){发送\\在前};
+\end{tikzpicture}\end{center}

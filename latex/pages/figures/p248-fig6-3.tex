@@ -1,0 +1,9 @@
+\begin{center}\begin{tikzpicture}[x=10mm,y=7mm,font=\fontsize{8bp}{8.5bp}\selectfont,>=stealth,B/.style={fill=CNLight,draw=CNBlue,align=center,minimum width=18mm,inner sep=2pt}]
+\foreach \y/\s in {3.2/根域名服务器,2.2/顶级域名服务器,.7/权威域名服务器}{\node[anchor=east] at(.68,\y){\s};}
+\draw[dashed](.88,-.65)--(.88,3.63);\foreach \y in {2.73,1.67}{\draw[dashed](-1.25,\y)--(9.05,\y);}
+\node[B](r) at(4.4,3.24){根域名服务器};\foreach \x/\s in {2/org,4.4/com,6.8/edu}{\node[B](\s) at(\x,2.14){\s\ 域名服务器};\draw(r.south)--(\s.north);\foreach \h in {-.38,0,.38}{\draw(\s.south)--++(\h,-.21);}}
+\node at(8.45,2.14){$\cdots$};
+\node[B](a) at(4.4,.97){abc.com\\域名服务器};\node[B](b) at(4.4,-.17){y.abc.com\\域名服务器};\draw(com.south)--(a.north);\draw(a.south)--(b.north);
+\draw[dashed,rounded corners=3pt](3.1,-.69) rectangle (5.75,1.48);
+\node[align=left](text) at(8.0,.42){abc 公司有两个\\权威域名服务器};\draw[->](text.west)--(a.east);\draw[->](text.west)--(b.east);
+\end{tikzpicture}\CNFigCaption{6-3}{树状结构的 DNS 域名服务器分为三个等级}\end{center}

@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,font=\fontsize{7.8bp}{9bp}\selectfont,line width=.45pt]
+\draw[CNBlue,dashed,fill=CNLight!45,rounded corners=2mm](0,9) rectangle (105,25.5);\node at(52.5,23.3){BGP协议};
+\foreach \x/\n in {0/1,27/2,54/3,81/4}{\draw[CNBlue](\x,15.8)--(\x,0)--(\x+24,0)--(\x+24,15.8);\node at(\x+12,-2.7){$\mathrm{AS}_{\n}$};
+\draw[<->,CNBlue](\x+.5,4.6)--(\x+23.5,4.6);\node at(\x+12,6.2){IGP协议};
+\draw[<->,CNBlue](\x+.5,9.7)--(\x+23.5,9.7);\node at(\x+12,11.7){iBGP连接};}
+\foreach \x in {25.5,52.5,79.5}{\draw[<->,CNBlue,thick](\x-5.5,12.8) .. controls(\x-1,18.6) and(\x+1,18.6) .. (\x+5.5,12.8);\node at(\x,20){eBGP连接};}
+\end{tikzpicture}

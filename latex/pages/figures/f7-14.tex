@@ -1,0 +1,9 @@
+\par{\centering\begin{tikzpicture}[x=.99cm,y=.67cm,font=\fontsize{7.2}{8.2}\selectfont,box/.style={draw=CNBlue,fill=white,align=left,inner sep=3pt},a/.style={draw=CNBlue,->,>=latex}]
+\node[box](unc)at(2.22,2.26){证书拥有者：B\\B 的公钥\\证书签发者：CA};\node[left,align=right] at(unc.west){未签名的\\B 的数字证书};
+\node[box](signed)at(8.38,1.73){证书拥有者：B\\B 的公钥\\证书签发者：CA\\\colorbox{CNLight}{CA 的数字签名}};\node[above]at(signed.north){已签名的 B 的数字证书};
+\node[box](h)at(2.22,-.08){$H(X)$};\node[left,align=center]at(h.west){固定长度\\哈希值};
+\draw[a](unc)--(h);\node[left] at(2.17,1.12){哈希函数运算};
+\draw[CNBlue,->,>=latex,line width=2.2pt](3.52,2.25)--(6.92,2.01);
+\draw[a](h.east)--node[above,align=center]{CA 用私钥对 $H(X)$\\进行 $D$ 运算(签名)}(7.28,-.08);
+\draw[a](7.28,-.08)--(7.60,1.05);
+\end{tikzpicture}\par}

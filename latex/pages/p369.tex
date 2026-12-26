@@ -1,0 +1,27 @@
+\CNPage{369}
+\noindent 络$\mathrm{N}_2$。当A移动到$\mathrm{N}_2$时，就向$\mathrm{N}_2$的外地代理注册，$\mathrm{N}_2$的外地代理把A在$\mathrm{N}_2$中的转交地址告诉A的归属代理。此后，归属代理就会把收到的发送给A的数据报再封装后转发到$\mathrm{N}_2$的外地代理。我们注意到，在A的这次移动前后，数据报都是由相同的归属代理转发的，原先转发到$\mathrm{N}_1$，后来转发到$\mathrm{N}_2$。
+
+如\CNFigRef{8-23}所示的这种间接路由可能会引起数据报转发的低效，文献中称之为\CNBlueText{三角形路由问题(triangle routing problem)}。意思是，本来在B和A之间可能有一条更有效的路，但现在要走另外两条路：先把数据报从B发送到A的归属代理，然后再转发给漫游到被访网络的A。设想一个极端的例子。如果B所在的网络就是A到达的被访网络。在这种情况下，B发送数据报给A就是在同一个网络上非常简便的直接交付，根本不需要使用路由器。但由于B并不知道A的位置，因此只好让发送给A的数据报两次穿越广域网，既浪费了时间，也增加了网上不必要的通信量。
+
+解决这个问题的一种方法是使用\CNBlueText{直接路由}，但这是以增加复杂性为代价的。这种方法就是让通信者B创建一个\CNBlueText{通信者代理(correspondent agent)}，让这个通信者代理向归属代理询问移动站在被访网络的转交地址，然后由通信者代理（而不是由归属代理）把数据报用隧道技术发送到被访网络的外地代理，最后再由这个外地代理拆封并把数据报转发给移动站。
+
+使用这种方法时必须解决以下两个问题：
+
+(1) 增加一个协议，即\CNBlueText{移动用户定位协议(mobile-user location protocol)}，用来使通信者代理向移动站的归属代理查询移动站的转交地址。
+
+(2) \CNBlueText{当移动站再移动到其他网络时，怎样得到移动站的位置信息？} 关于这个问题，我们可以用\CNFigRef{8-24}所示的几个重要步骤来说明。
+
+{\centering\input{pages/figures/p380-fig8-24.tex}\CNFigCaption{8-24}{使用直接路由向移动站发送数据报}\par}
+\CNBlueText{\textcircled{\scriptsize1}}\ B的通信者代理从移动站A的归属代理得到A所漫游到的被访网络$\mathrm{N}_1$的外地代理。我们把移动站首次漫游到的被访网络的外地代理称为\CNBlueText{锚外地代理(anchor foreign agent)}。
+
+\CNBlueText{\textcircled{\scriptsize2}}\ 通信者代理把B发给A的数据报再封装后，发送到A的锚外地代理。
+
+\CNBlueText{\textcircled{\scriptsize3}}\ 锚外地代理把拆封后的数据报发送给A。
+
+\CNBlueText{\textcircled{\scriptsize4}}\ A又移动到另一个被访网络$\mathrm{N}_2$。
+
+\CNBlueText{\textcircled{\scriptsize5}}\ A向被访网络$\mathrm{N}_2$的新外地代理注册。
+
+\CNBlueText{\textcircled{\scriptsize6}}\ 新外地代理把A的新转交地址告诉锚外地代理。
+
+\CNBlueText{\textcircled{\scriptsize7}}\ 当锚外地代理收到发给A的封装数据报后，就用A的新转交地址对数据报进行再封装，

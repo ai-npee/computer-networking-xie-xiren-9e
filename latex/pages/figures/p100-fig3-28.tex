@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1.04cm,y=1cm,font=\small]
+\input{pages/figures/ch3-exercise-icons}
+\coordinate (s) at(3.15,1.78);
+\foreach \x/\y/\sx/\sy/\port/\name in {.7/2.08/2.53/1.99/1/A,.7/1.15/2.53/1.57/2/B,1.85/.28/2.79/1.33/3/C,3.77/.28/3.45/1.30/4/D,5.27/.86/3.84/1.53/5/E}{
+\draw[cnq/link] (\x,\y)--(\sx,\sy)--(s);\pic at(\x,\y){cnqpc};
+}
+\foreach \x/\y/\name in {.7/2.08/A,.7/1.15/B,1.85/.28/C,3.77/.28/D}{\node[left]at({\x-.22},\y){\name};}\node[right]at(5.49,.88){E};
+\draw[cnq/link](s)--(4.74,2.04)--(5.9,2.04)--(5.77,2.2)--(6.5,2.2);
+\node[above]at(3.85,2.04){6};\pic at(4.74,2.04){cnqrouter};\pic at(s){cnqcore};
+\foreach \x/\y/\i in {2.42/2.14/1,2.39/1.51/2,2.73/1.21/3,3.54/1.14/4,3.96/1.53/5}{\node[inner sep=.4pt,fill=white,font=\fontsize{7.25bp}{8bp}\selectfont]at(\x,\y){\i};}
+\end{tikzpicture}

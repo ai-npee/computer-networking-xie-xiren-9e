@@ -1,0 +1,13 @@
+\par{\centering\begin{tikzpicture}[x=.80cm,y=.70cm,draw=CNBlue,font=\fontsize{7.6bp}{8bp}\selectfont,every node/.style={inner sep=1pt}]
+\draw[fill=CNLight] (0,0) rectangle (13.5,1.48);\node at (6.72,.75){IP};
+\foreach \x/\s in {1.82/ICMP,3.82/IGMP,10.77/OSPF}{\node[draw=CNBlue,fill=white,minimum height=.42cm,minimum width=.95cm] at (\x,1.08){\s};}
+\node[draw=CNBlue,fill=white,minimum height=.42cm,minimum width=.85cm] at (5.23,.40){ARP};
+\draw[fill=CNLight] (0,1.83) rectangle (6.11,2.30);\node at (3.05,2.06){TCP};
+\draw[fill=CNLight] (6.25,1.83) rectangle (13.5,2.30);\node at (9.88,2.06){UDP};
+\draw (3.05,1.48)--(3.05,1.83) (9.88,1.48)--(9.88,1.83);
+\foreach \a/\b/\s in {0/.92/BGP,1.05/1.91/FTP,2.06/3.50/h,3.61/4.81/h,4.95/6.08/SMTP,6.21/7.39/SNMP,7.55/8.52/SIP,8.61/9.50/DNS,9.66/10.57/RIP,10.72/12.10/h,12.24/13.5/DHCP}{
+\draw (\a,2.82) rectangle (\b,3.34);
+\draw ({(\a+\b)/2},2.82)--({(\a+\b)/2},2.30);}
+\foreach \x/\s in {.46/BGP,1.48/FTP,2.78/{HTTP/1.1},4.21/{HTTP/2},5.52/SMTP,6.80/SNMP,8.03/SIP,9.06/DNS,10.12/RIP,11.41/{HTTP/3},12.87/DHCP}{\node at (\x,3.08){\s};}
+\draw (4.95,3.65) rectangle (6.08,4.15);\node at (5.52,3.9){MIME};\draw (5.52,3.65)--(5.52,3.34);
+\end{tikzpicture}\par}

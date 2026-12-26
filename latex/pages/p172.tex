@@ -1,0 +1,23 @@
+\CNPage{172}
+\CNSubsection{4.11.1}{MPLS的工作原理}
+在传统的IP网络中，分组每到达一台路由器，都必须查找转发表，并按照“最长前缀匹配”的原则找到下一跳的IP地址。当网络很大时，查找含有大量项目的转发表要花费很多的时间。在出现突发性的通信量时，往往还会使缓冲区溢出，这就会引起分组丢失、传输时延增大和服务质量下降。
+
+MPLS的工作方式是在每一个IP分组前面\CNBlueText{压入标签(push label)}（由于在数据链路层首部和IP首部之间插入了MPLS首部，因此MPLS标准中就采用压入标签的术语）。然后路由器根据标签值来\CNBlueText{转发分组（硬件转发）}，并进行\CNBlueText{标签交换(label swapping)}。这就大大地加快了分组的转发。请注意，MPLS标准在这里使用的名词是swapping而不是switching，意思是标签\CNBlueText{置换或互换}。
+
+MPLS的一个重要核心概念就是\CNBlueText{转发等价类FEC (Forwarding Equivalence Class)}。所谓“转发等价类”是指在MPLS网络中，那些被分发了相同标签并沿着相同路径按同样方式转发的分组的集合。“同样方式”就是从同样接口转发到同样的下一跳地址，并且具有同样的服务类别和同样的丢弃优先级等。FEC的例子如下：
+
+(1) 目的IP地址与某一个特定IP地址前缀匹配的IP分组（传统路由器的转发方式）；
+
+(2) 所有源地址与目的地址都相同的IP分组；
+
+(3) 相同服务质量QoS的IP分组。
+
+(4) 所有从某个特定客户发出的IP分组。
+
+划分FEC的方法很灵活，由网络管理员来控制。入口节点给属于同样FEC的IP分组都分发同样的标签。FEC是MPLS中实现高效、灵活转发的关键机制。FEC把转发决策提前到网络的边界完成，核心路由器只需执行快速的标签交换，因而显著提高了转发效率。
+
+MPLS域(domain)是指该域中有许多彼此相邻的\CNBlueText{标签交换路由器LSR (Label Switching Router)}（如\CNFigRef{4-72}中的路由器R$_1\sim$R$_4$），在MPLS网络中，LSR通常既支持传统的IP逐跳转发（基于IP路由转发表），也支持基于MPLS标签的转发（基于标签转发表）。实际转发方式取决于收到的分组类型：IP分组按IP路由转发表转发；带有标签的MPLS分组按标签转发表转发。
+
+在MPLS网络中，LSR需要维护两个\CNBlueText{位于不同平面}的重要数据库，即\CNBlueText{标签信息库LIB (Label Information Base)}和\CNBlueText{标签转发信息库LFIB (Label Forwarding Information Base)}。标签信息库LIB是标签交换路由器LSR基于路由协议提供的网络拓扑信息，以及通过\CNBlueText{标签分发协议LDP (Label Distribution Protocol)}交换的标签映射信息创建的。LIB存储了全部网络前缀到标签的映射，用于标签分发和标签管理，由\CNBlueText{控制平面}维护。然后LSR从LIB中筛选出最佳路径的标签映射信息构建\CNBlueText{标签转发信息库LFIB}，这也就是\CNBlueText{数据平面（或转发平面）}中的\CNBlueText{标签转发表}（见\CNFigRef{4-72}中最上面的3个标签转发表）。LFIB比LIB小得多，只包括最终选定的标签映射（就是入标签到出接口的映射），是实际数据转发的核心。
+
+标签交换路由器LSR又可再细分为\CNBlueText{核心LSR}（如\CNFigRef{4-72}中的R$_2$）与\CNBlueText{边界LSR}（如\CNFigRef{4-72}中的R$_1$，R$_3$和R$_4$）。核心LSR仅负责标签交换，而入口边界LSR对普通IP分组\CNBlueText{压入标签}；出口边界LSR则对MPLS分组\CNBlueText{弹出标签(pop label)}（“弹出”也是标准术语，就是彻底删除MPLS首部的意思），并恢复成普通IP分组。请注意，\CNBlueText{标签并不具有全局性的意义}，关于标签的概念我们将在下面详细介绍。

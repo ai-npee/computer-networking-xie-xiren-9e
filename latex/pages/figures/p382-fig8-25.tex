@@ -1,0 +1,4 @@
+\begin{tikzpicture}[x=1cm,y=.75cm,font=\fontsize{8.2bp}{9bp}\selectfont]
+\foreach \x/\t in {0/A,1.22/B,2.44/C,3.66/D}{\draw[CNBlue,dashed](\x,.27)ellipse[x radius=1.66,y radius=.69];}
+\foreach \x/\t in {0/A,1.22/B,2.44/C,3.66/D}{\begin{scope}[shift={(\x,.28)}]\path[draw=CNBlue,fill=CNNode](-.13,-.08)--(-.20,.24)--(.07,.24)--(.14,-.08)--cycle;\draw[CNBlue,thick](-.14,-.10)--(.23,-.10);\draw[CNBlue](-.09,.27)arc(160:20:.11);\draw[CNBlue](-.14,.29)arc(160:20:.16);\node at(.04,-.31){\t};\end{scope}}
+\end{tikzpicture}

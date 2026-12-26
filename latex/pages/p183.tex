@@ -1,0 +1,21 @@
+\CNPage{183}
+{\centering\begin{tabular}{cc}$\mathrm N_6$&4\\$\mathrm N_8$&3\\$\mathrm N_9$&5\end{tabular}\par}
+\noindent\hspace{4em}试求出路由器B更新后的路由表（详细说明每一个步骤）。
+\begin{CNQuestions}
+\CNQ{T4-38}网络如图4-80所示。假定$\mathrm{AS}_1$和$\mathrm{AS}_4$运行RIP，$\mathrm{AS}_2$和$\mathrm{AS}_3$运行OSPF。所有AS都运行eBGP和iBGP。目前先假定在$\mathrm{AS}_2$和$\mathrm{AS}_4$之间没有物理连接（图中的虚线表示这个假定）。\par
+{\centering\resizebox{.88\linewidth}{!}{\input{pages/figures/p194-fig4-80}}\par}
+\CNFigCaption{4-80}{习题T4-38的图}
+(1) 路由器$\mathrm R_{3c}$使用哪一个协议知道前缀X（X在$\mathrm{AS}_4$中）？\\
+(2) 路由器$\mathrm R_{3a}$使用哪一个协议知道前缀X？\\
+(3) 路由器$\mathrm R_{1c}$使用哪一个协议知道前缀X？\\
+(4) 路由器$\mathrm R_{1d}$使用哪一个协议知道前缀X？
+\CNQ{T4-39}网络同上题。路由器$\mathrm R_{1d}$知道前缀X，并将前缀X写入转发表。\\
+(1) 试问路由器$\mathrm R_{1d}$应当从接口1还是接口2转发分组？请简述理由。\\
+(2) 现假定$\mathrm{AS}_2$和$\mathrm{AS}_4$之间有物理连接，即图4-80中的虚线变成了实线。假定路由器$\mathrm R_{1d}$知道到达前缀X可以经过$\mathrm{AS}_2$，但也可以经过$\mathrm{AS}_3$。试问路由器$\mathrm R_{1d}$应当从接口1还是接口2转发分组？请简述理由。\\
+(3) 现假定有另一个$\mathrm{AS}_5$处在$\mathrm{AS}_2$和$\mathrm{AS}_4$之间（图4-80中的虚线之间未画出$\mathrm{AS}_5$）。假定路由器$\mathrm R_{1d}$知道到达前缀X可以经过路由[$\mathrm{AS}_2$ $\mathrm{AS}_5$ $\mathrm{AS}_4$]，但也可以经过路由[$\mathrm{AS}_3$ $\mathrm{AS}_4$]。试问路由器$\mathrm R_{1d}$应当从接口1还是接口2转发分组？请简述理由。
+\CNQ{T4-40}假定有一个支持3种类别的缓冲区运行加权公平排队WFQ的调度策略，并假定这3种类别的权重分别是0.5, 0.25和0.25。如果采用循环调度，那么这3个类别接受服务的顺序是123123123$\cdots$。\\
+(1) 如果每种类别在缓冲区中都有大量的分组，试问这3个类别的分组可能以何种顺序接受服务？\\
+(2) 如果缓冲区中有大量的第1类和第3类的分组，但没有第2类的分组，试问这两类分组可能以何种顺序接受服务？
+\CNQ{T4-41}试推导式(4-2)。
+\CNQ{T4-42}采用漏桶机制可以控制达到某一数值的、进入网络的数据率的持续时间。设漏桶最多可容纳$b$个权标(token)。若漏桶中的权标数小于$b$个，则新的权标就以$r$ token/s的恒定速率加入漏桶中。设分组到达速率为$N$ pkt/s（pkt代表分组）。试推导以此速率进入网络所能持续的时间$T$。讨论一下为什么改变权标加入漏桶中的速率就
+\end{CNQuestions}

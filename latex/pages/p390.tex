@@ -1,0 +1,22 @@
+\CNPage{390}
+\noindent 成到该模块中。功能库模块则维护了一组通用工具集，包括网络拓扑发现与状态维护工具、分组构造与解析工具、OpenFlow流表操作接口等。南向接口层负责RYU控制器与OpenFlow交换机的通信，当接收到OpenFlow交换机上报的Packet-In等消息时，南向接口层将解析分组并获取信息，随后生成事件供上层应用处理。当上层应用需要进行下发流表等操作时，南向接口层负责将匹配条件和动作封装为OpenFlow消息，确保格式符合目标交换机的OpenFlow版本。RYU控制器也支持与传统网络设备的交互，例如利用NETCONF协议配置传统交换机的VLAN，或者通过SNMP协议监控交换机的CPU利用率、端口状态等。
+
+\par\noindent\hspace{2em}\CNMark{3}{cn.s.9.1.4.3}{9.1.4.3　SDN控制平面与数据平面的交互}\CNBlueText{9.1.4.3\quad SDN控制平面与数据平面的交互}\par
+
+下面我们通过一个例子，具体展示SDN控制平面与数据平面如何进行交互来实现高效数据转发。如\CNFigRef{9-14}所示，在一个由4台OpenFlow交换机所组成的网络中，主机$\mathrm H_1$希望访问服务器$\mathrm W_1$上的服务，其发送的服务请求分组首先到达交换机$\mathrm S_1$。
+
+{\centering\def\CNreroute{0}\input{pages/figures/p401-fig9-14-15.tex}\CNFigCaption{9-14}{SDN路由计算示意}\par}
+
+\CNBlueText{{\fontspec{Segoe UI Symbol}①}} 假设$\mathrm S_1$的流表中无匹配流表项，则$\mathrm S_1$将通过Packet-In消息将分组上报给控制器。
+
+\CNBlueText{{\fontspec{Segoe UI Symbol}②}} OpenFlow协议模块解析Packet-In消息，获取其中包含的交换机标识、分组到达交换机的入端口以及原始分组等数据，随后将该消息封装成事件并通告至处理该事件的应用，这里即路由计算应用。
+
+\CNBlueText{{\fontspec{Segoe UI Symbol}③}} 路由计算应用通过北向接口获取网络视图信息，并计算获得最优转发路径$\mathrm S_1\to\mathrm S_2\to\mathrm S_4$。
+
+\CNBlueText{{\fontspec{Segoe UI Symbol}④}} 路由计算应用将路径信息发送至流表管理模块。
+
+\CNBlueText{{\fontspec{Segoe UI Symbol}⑤}} 流表管理模块根据路径信息生成流表项，并调用OpenFlow协议模块下发流表项。
+
+\CNBlueText{{\fontspec{Segoe UI Symbol}⑥}} OpenFlow协议模块将流表项下发至对应的OpenFlow交换机。交换机随后即可根据流表项正常转发分组。
+
+如\CNFigRef{9-15}所示，假设在通信过程中交换机$\mathrm S_1$与$\mathrm S_2$之间的链路因故障断开。

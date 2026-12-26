@@ -1,0 +1,17 @@
+\CNPage{51}
+\noindent 办公室FTTO（O表示Office）。当然，还有光纤到桌面FTTD（D表示Desk）。截至2023年6月，我国光纤接入FTTH/O的端口，已占互联网宽带接入端口总数的96.2\%，说明光纤接入已在我国互联网宽带接入中占绝对优势。
+
+然而，一个家庭用户远远用不了一根光纤的通信容量。为了有效地利用光纤资源，在光纤干线和广大用户之间，还需要铺设一段中间的转换装置即\CNBlueText{光配线网ODN (Optical Distribution Network)}，使得数十个家庭用户能够共享一根光纤干线。\CNFigRef{2-15}是现在广泛使用的无源光配线网的示意图。“无源”表明在光配线网中没有电源，因而降低了长期运营和维护管理的成本。无源的光配线网常称为\CNBlueText{无源光网络PON (Passive Optical Network)}。
+
+{\centering\input{pages/figures/p062-pon.tex}\CNFigCaption{2-15}{无源光配线网的组成}\par}
+在\CNFigRef{2-15}中，\CNBlueText{光线路终端OLT (Optical Line Terminal)}，即\CNBlueText{头端}，是连接到光纤干线的终端设备。OLT把收到的下行数据发往无源的$1\!:\!N$\CNBlueText{光分路器(splitter)}，然后用广播方式向所有用户端的\CNBlueText{光网络单元ONU (Optical Network Unit)}发送。典型的光分路器使用的分路比是$1:32$，有时也可以使用多级的光分路器。每个ONU根据特有的标识只接收发送给自己的数据，然后转换为电信号发往用户家中。每一个ONU到用户家中的距离可根据具体情况来设置，OLT则给各ONU分配适当的光功率。如果ONU在用户家中，那就是光纤到户FTTH了。光网络单元有时也被称为\CNBlueText{光网络终端ONT (Optical Network Terminal)}，或者更通俗些，被许多用户称为\CNBlueText{光猫}。
+
+当ONU发送上行数据时，先把电信号转换为光信号，光分路器把各ONU发来的上行数据汇总后，以TDMA方式发往OLT，而发送时间和长度都由OLT集中控制，以便有序地共享光纤主干。
+
+光配线网采用波分复用，上行和下行分别使用不同的波长。
+
+现在光网络单元ONU越来越靠近用户的家庭，因此就有了“光进铜退”的说法。
+
+无源光网络PON的种类很多，但最流行的有以下两种，各有其优缺点：
+
+一种是以太网无源光网络EPON (Ethernet PON)。EPON在链路层使用以太网协议，利用PON的拓扑结构实现以太网的接入。EPON的优点是：与现有以太网的兼容性好，并且成本低，

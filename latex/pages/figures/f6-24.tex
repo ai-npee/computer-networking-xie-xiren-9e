@@ -1,0 +1,20 @@
+\par{\centering\begin{tikzpicture}[x=.90cm,y=.80cm,draw=CNBlue,font=\fontsize{8bp}{9bp}\selectfont,every node/.style={inner sep=.8pt,align=center}]
+\foreach \x/\name in {3.5/客户,9.63/服务器}{
+\draw (\x-1.06,.05) rectangle (\x+1.06,1.22);\node at (\x,.63){TCP};
+\draw (\x-1.06,1.70) rectangle (\x+1.06,2.47);\node at (\x,2.05){应用进程};
+\draw[fill=CNLight] (\x-.57,1.17) rectangle (\x+.57,1.78);\node at (\x,1.48){套接字};
+\draw[fill=CNLight] (\x-.24,2.51) rectangle (\x+.24,2.87);
+\draw[fill=CNBlue!36] (\x-.24,2.55)--(\x-.34,2.44)--(\x+.34,2.44)--(\x+.24,2.55)--cycle;
+\node at (\x,3.18){\name};}
+\draw[rounded corners=4pt] (5.13,.41).. controls (4.63,.59) and (4.68,1.16) .. (4.97,1.20)
+.. controls (4.84,1.61) and (5.21,1.86) .. (5.49,1.68) .. controls (5.64,2.10) and (6.09,2.13) .. (6.24,1.94)
+.. controls (6.36,2.24) and (6.85,2.21) .. (6.95,2.01) .. controls (7.17,2.28) and (7.55,2.10) .. (7.63,1.80)
+.. controls (8.05,1.93) and (8.29,1.58) .. (8.15,1.33) .. controls (8.60,1.12) and (8.48,.70) .. (8.20,.62)
+.. controls (8.15,.21) and (7.80,.12) .. (7.47,.34) .. controls (7.26,-.05) and (6.91,-.05) .. (6.66,.18)
+.. controls (6.42,-.17) and (6.09,-.10) .. (5.82,.26) .. controls (5.48,.08) and (5.25,.19) .. cycle;
+\node at (6.53,1.03){互联网};\draw[<->,line width=1.15pt] (4.57,.75)--(8.56,.75);
+\draw[dashed] (-.20,1.18)--(2.44,1.18) (-.20,1.71)--(2.44,1.71);
+\node at (.56,2.26){由应用程序\\控制};\node at (.56,.70){由操作系统\\控制};
+\draw (1.57,1.71)--(1.57,2.66)--(1.44,2.66)--(1.72,2.96)--(2.00,2.66)--(1.87,2.66)--(1.87,1.71)--cycle;
+\draw[fill=CNBlue!28] (1.57,1.16)--(1.57,.27)--(1.44,.27)--(1.72,-.02)--(2.00,.27)--(1.87,.27)--(1.87,1.16)--cycle;
+\end{tikzpicture}\par}

@@ -1,0 +1,33 @@
+\CNPage{261}
+\noindent 删除的邮件以及你的通讯录等内容，都照常呈现在屏幕上。
+
+我们知道，用户在浏览器中浏览各种信息时需要使用HTTP协议。因此，在浏览器和互联网上的邮件服务器之间传送邮件时，仍然使用HTTP协议。但是在各邮件服务器之间传送邮件时，则仍然使用SMTP协议。
+
+\CNSubsection{6.3.6}{通用互联网邮件扩充 MIME}
+\CNMinor{1}{MIME 概述}
+前面所述的电子邮件协议SMTP有以下缺点。
+
+{\emergencystretch=2em (1) SMTP不能传送可执行文件或其他二进制对象。人们曾试图将二进制文件转换为SMTP使用的ASCII文本，例如流行的UNIX UUencode/UUdecode方案，但这些方案均未形成正式标准或事实上的标准。\par}
+
+(2) SMTP限于传送7位的ASCII码。许多非英语国家的文字（如中文、俄文，甚至带重音符号的法文或德文）无法传送。即使在SMTP网关将EBCDIC码（即扩充的二/十进制交换码）转换为ASCII码，也会遇到一些麻烦。
+
+(3) SMTP服务器会拒绝超过一定长度的邮件。
+
+(4) 某些SMTP的实现并没有完全遵循SMTP的互联网标准。常见的问题如下：
+{\setlength{\parindent}{2em}
+\par\textcolor{CNBlue}{\textbullet}\enspace 回车、换行的删除和增加；
+\par\textcolor{CNBlue}{\textbullet}\enspace 超过76个字符时的处理：截断或自动换行；
+\par\textcolor{CNBlue}{\textbullet}\enspace 后面多余空格的删除；
+\par\textcolor{CNBlue}{\textbullet}\enspace 将制表符tab转换为若干个空格。\par}
+于是就有了\CNBlueText{通用互联网邮件扩充 MIME} [RFC 2045～2047, 2049, 4288, 4289，前4个文档都是草案标准]。MIME并没有改动或取代SMTP，而是继续使用原来的邮件格式，但增加了邮件主体的结构，并定义了传送非ASCII码的编码规则。也就是说，MIME邮件可在现有的电子邮件程序和协议下传送。\CNFigRef{6-13}展示了MIME和SMTP的关系。
+\par\noindent{\centering\input{pages/figures/p272-fig6-13}\par}
+\CNFigCaption{6-13}{MIME 和 SMTP 的关系}
+MIME主要包括以下三部分内容：
+
+(1) 5个新的邮件首部字段，它们可包含在原来的邮件首部中。这些字段提供了有关邮件主体的信息。
+
+(2) 定义了许多邮件内容的格式，对多媒体电子邮件的表示方法进行了标准化。
+
+(3) 定义了传送编码，可对任何内容格式进行转换，而不会被邮件系统改变。
+
+为适应任意数据类型和表示，每个MIME报文应让收件人知道所传送的数据类型和使用的编码。MIME把增加的信息加入原来的邮件首部中。

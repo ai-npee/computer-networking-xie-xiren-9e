@@ -1,0 +1,12 @@
+\resizebox{.67\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{8bp}{9.6bp}\selectfont]
+\draw[CNBlue,dashed] (0,0) ellipse(2.82 and 1.84);
+\node[cloud,cloud puffs=11,cloud puff arc=100,fill=CNLight,draw=none,minimum width=3.6cm,minimum height=2.30cm,inner sep=.3pt](core)at(0,.02){\phantom{x}};
+\node[fill=white,inner sep=2pt]at(.05,-.54){互联网的核心部分};\node at(0,2.08){互联网的边缘部分};
+\newcommand\ppeer[2]{\begin{scope}[shift={(#1,#2)}]\filldraw[fill=CNLight,draw=CNBlue](-.20,-.09)rectangle(.20,.23);\fill[white](-.155,-.05)rectangle(.155,.185);\filldraw[fill=CNNode,draw=CNBlue](-.26,-.20)--(.26,-.20)--(.17,-.09)--(-.17,-.09)--cycle;\end{scope}}
+\foreach\x/\y in {-2.08/.67,-1.1/1.27,1.18/1.27,-1.80/-.89,-.75/-1.48,1.13/-1.46}{\draw[CNBlue](core)--(\x,\y);\ppeer{\x}{\y}}
+\filldraw[draw=CNBlue,fill=CNNode](2.04,-.39)rectangle(2.56,.43);
+\foreach\y in {-.30,-.12,.06,.24,.36}{\draw[white](2.11,\y)--(2.48,\y);}
+\draw[CNBlue,dashed,line width=1.4pt](-1.1,1.04)--(-1.80,-.66)--(1.18,1.05)--(1.13,-1.23);
+\node[left,inner sep=.4pt]at(-1.40,1.24){E};\node[right,inner sep=.4pt]at(1.48,1.24){C};\node[left]at(-2.03,-.89){F};\node[left]at(.9,-1.46){D};
+\foreach \x/\y/\u/\v/\a in {-2.45/1.89/-1.28/1.45/east,2.25/1.89/1.3/1.45/west,-2.66/-1.38/-1.98/-.99/east,2.46/-1.33/1.39/-1.49/west}{\node[anchor=\a]at(\x,\y){运行P2P程序};\draw(\x,\y)--(\u,\v);}
+\end{tikzpicture}}

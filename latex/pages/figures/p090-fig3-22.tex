@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=.76cm,y=.67cm,font=\small,>=Stealth]
+\foreach \x/\n/\cap in {0/0/交换表一开始是空的,12.7/1/收到了两个帧后的交换表}{
+\begin{scope}[shift={(\x,0)}]
+\draw[CNBlue,fill=CNLight!35](-2.3,-2.4)rectangle(2.3,3.1);
+\node[above]at(0,3.1){以太网交换机};
+\foreach \xx/\y/\i/\t in {-2.3/2.65/1/A,-2.3/1.85/2/C,2.3/2.65/3/B,2.3/1.85/4/D}{
+\pgfmathsetmacro{\z}{\xx>0?3.5:-3.5}
+\pgfmathsetmacro{\w}{\xx>0?1.98:-1.98}
+\node[draw=CNBlue,fill=white,minimum width=.47cm,minimum height=.38cm,inner sep=1pt](port\i)at(\w,\y){\i};
+\draw[CNBlue](\xx,\y)--(\z,\y+.21);
+\begin{scope}[shift={(\z,\y+.21)}]\draw[CNBlue,fill=white,thick](-.25,-.1)rectangle(.25,.4);\draw[CNBlue,fill=CNNode](-.38,-.29)rectangle(.38,-.15);\node at({\xx>0?.58:-.58},.1){\t};\end{scope}}
+\draw[CNBlue](-1.95,-2.24)rectangle(1.95,.75);
+\draw[CNBlue](.6,-2.24)--(.6,.75);
+\foreach \y in {.15,-.45,-1.05,-1.65}\draw[CNBlue](-1.95,\y)--(1.95,\y);
+\node[above]at(0,.75){交换表};
+\node at(-.68,.46){MAC 地址};\node at(1.28,.46){端口};
+\ifnum\n=1
+\node at(-.68,-.15){A};\node at(1.28,-.15){1};\node at(-.68,-.75){B};\node at(1.28,-.75){3};
+\fi
+\node[below]at(0,-2.4){\cap};
+\end{scope}}
+\node at(6.3,-.15){\textcolor{CNBlue}{\textcircled{\scriptsize 1}} A 从端口1发送一帧给 B};
+\node at(6.3,-.75){\textcolor{CNBlue}{\textcircled{\scriptsize 2}} B 从端口3发送一帧给 A};
+\draw[CNNode,line width=2pt,->](8.95,-.15)--(10.7,-.15);
+\draw[CNNode,line width=2pt,->](8.95,-.75)--(10.7,-.75);
+\node[above]at(9.55,-.15){写入};
+\end{tikzpicture}

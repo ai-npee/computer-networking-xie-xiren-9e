@@ -1,0 +1,13 @@
+\par{\centering\resizebox{.96\linewidth}{!}{\begin{tikzpicture}[x=.89cm,y=.63cm,font=\fontsize{6.5}{7}\selectfont,b/.style={draw=CNBlue,fill=white,inner sep=2pt},e/.style={draw=CNBlue,->,>=latex}]
+\draw[CNBlue,dashed,fill=CNLight,rotate around={-48:(3.04,2.58)}] (3.04,2.58) ellipse(1.27cm and .32cm);
+\foreach \id/\x/\y/\txt in {rt/2.19/3.62/根 CA,t1/1.22/2.56/中间 CA$_1$,t2/3.18/2.56/中间 CA$_2$,c1/.51/1.55/CA$_1$,c2/1.74/1.55/CA$_2$,c3/2.88/1.55/CA$_3$,E/4.10/1.55/E,A/.01/.72/A,B/.97/.72/B,C/1.85/.72/C,D/2.88/.72/D}{\node[b](\id)at(\x,\y){\txt};}
+\foreach \p/\q in {rt/t1,rt/t2,t1/c1,t1/c2,t2/c3,t2/E,c1/A,c1/B,c2/C,c3/D}{\draw[e](\p)--(\q);}
+\node at(4.1,2.12){用户};\node at(3.94,3.43){信任链};\foreach \x in {.1,1,1.88,2.92}{\node at(\x,1.12){用户};}
+\node[b,align=left](r) at(5.88,2.59){根 CA\\根 CA 的公钥\\\colorbox{CNLight}{根 CA 签名}};
+\node[b,align=left](m) at(9.1,2.43){中间 CA$_2$\\中间 CA$_2$ 的公钥\\根 CA 签发\\\colorbox{CNLight}{根 CA 签名}};
+\node[b,align=left](u) at(12.43,2.43){用户名：E\\E 的公钥\\中间 CA$_2$ 签发\\\colorbox{CNLight}{中间 CA$_2$ 签名}};
+\node[above] at(r.north){根证书};\node[above] at(m.north){中间 CA$_2$ 的证书};\node[above] at(u.north){用户 E 的证书};
+\foreach \a/\z in {r/m,m/u}{\draw[e](\a.north east)--node[midway,above,sloped]{签发}(\z.west);\draw[e](\a.east)--node[midway,below,sloped]{验证}(\z.south west);}
+\node at(5.28,.77){证书链：};
+\node[b](r1)at(6.34,.77){根证书};\node[b](m1)at(9.14,.77){中间 CA$_2$ 的证书};\node[b](u1)at(12.45,.77){用户 E 的证书};\draw[e](r1)--(m1);\draw[e](m1)--(u1);
+\end{tikzpicture}}\par}

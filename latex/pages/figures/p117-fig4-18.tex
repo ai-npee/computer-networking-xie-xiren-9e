@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=.32cm,y=.57cm,font=\fontsize{8bp}{10bp}\selectfont,>=Stealth,align=center]
+\draw[CNBlue,fill=CNLight](0,3.95)rectangle(32,4.95);
+\draw[CNBlue,fill=CNLight](0,-1.15)rectangle(32,.0);
+\draw[CNBlue](0,0)rectangle(32,5.95);
+\foreach \y in {1,2,2.95,3.95,4.95}\draw[CNBlue](0,\y)--(32,\y);
+\foreach \x in {4,8,16}\draw[CNBlue](\x,4.95)--(\x,5.95);
+\foreach \x in {16,19}\draw[CNBlue](\x,3.95)--(\x,4.95);
+\foreach \x in {8,16}\draw[CNBlue](\x,2.95)--(\x,3.95);
+\draw[CNBlue](24,0)--(24,1);
+\foreach \x/\y/\lab in {2/5.45/版本,6/5.45/首部长度,12/5.45/区分服务,24/5.45/总长度,8/4.45/标识,17.5/4.45/标志,25.5/4.45/片偏移,4/3.45/生存时间,12/3.45/协议,24/3.45/首部检验和,16/2.45/源地址,16/1.5/目的地址,12/.5/{可选字段（长度可变）},28/.5/填充,16/-.57/数据部分}{\node at(\x,\y){\lab};}
+\foreach \a/\b/\t in {0/4/4,4/8/4,8/16/8,16/32/16}{\draw[CNBlue,<->](\a,6.9)--(\b,6.9)node[midway,fill=white,inner sep=.5pt]{\t 位};}
+\foreach \x in {0,4,8,16,32}\draw[CNBlue](\x,5.96)--(\x,7.15);
+\foreach \x/\t in {.6/0,3.5/3,4.5/4,7.5/7,8.5/8,15.45/15,16.55/16,31.35/31}{\node at(\x,6.25){\t};}
+\node[left]at(0,6.25){位};
+\draw[CNBlue](-.8,5.95)--(-1.15,5.75)--(-1.15,1.22)--(-.8,1);
+\node[left,align=center]at(-1.25,3.5){固定部分\\（20字节）};
+\node[left]at(-1.25,.5){可变部分};
+\draw[CNBlue](-5.25,5.95)--(-5.65,5.75)--(-5.65,3.55)--(-5.95,3.35)--(-5.65,3.15)--(-5.65,.2)--(-5.25,0);
+\node[left]at(-6,3.35){首\\部};
+\foreach \x in {0,32}{\draw[CNBlue] (\x-.2,.44)--(\x+.2,.44) (\x-.2,.30)--(\x+.2,.30);}
+\draw[CNBlue](4.6,-3.0)rectangle(10.6,-2.13);
+\draw[CNBlue,fill=CNLight](10.6,-3)rectangle(27.0,-2.13);
+\node[left]at(4.6,-2.55){IP数据报};\node at(7.6,-2.55){首部};\node at(18.8,-2.55){数据部分};
+\draw[CNBlue,->](4.6,-3.8)--(4.6,-3.02);\node[left]at(4.6,-3.55){发送在前};
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+\par{\centering\begin{tikzpicture}[font=\fontsize{7}{8}\selectfont,x=.91cm,y=.62cm,b/.style={draw=CNBlue,align=center,inner sep=3pt},e/.style={draw=CNBlue,->,>=latex}]
+\node[b] (enc) at (2.08,1.09){$E$ 运算\\加密算法};
+\node[b,rounded corners=8pt,minimum height=9mm] (net) at (5.53,1.13){互联网};
+\node[b] (dec) at (8.95,1.09){$D$ 运算\\解密算法};
+\foreach \x/\k in {2.08/加密,8.95/解密}{\node (k) at (\x,2.68){\k 密钥 $K$};\draw[e] (k)--(\x,1.69);}
+\node[b,fill=CNLight] (A) at (.49,1.84){A};\node[b,fill=CNLight] (B) at (10.58,1.84){B};
+\draw[e] (A.south)|-(enc.west);\draw[e] (dec.east)-|(B.south);
+\node at (.58,.68){明文 $X$};\node at (10.52,.68){明文 $X$};
+\draw[e] (enc)--node[above]{密文 $Y$}(net);\draw[e] (net)--node[above]{密文 $Y$}(dec);
+\node (tap) at (5.53,2.93){截取者};\draw[e,dashed] (net)--(tap);
+\node at (4.24,2.85){截获};\node at (6.83,2.85){篡改};
+\end{tikzpicture}\par}

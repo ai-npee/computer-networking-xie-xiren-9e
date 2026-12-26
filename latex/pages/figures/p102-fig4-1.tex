@@ -1,0 +1,34 @@
+\begin{tikzpicture}[x=.89cm,y=.72cm,font=\fontsize{7.8bp}{9bp}\selectfont,line join=round,>=Stealth]
+\foreach \row/\lab in {0/{(a) 虚电路服务（所有的数据都在此虚电路上传送）},-4.6/{(b) 数据报服务（数据传送的路径是不确定的）}}{
+ \begin{scope}[shift={(0,\row)}]
+ \foreach \s/\h in {0/1,11.1/2}{
+  \foreach \i/\layer in {0/应用层,1/传输层,2/网络层,3/数据链路层,4/物理层}{
+   \pgfmathsetmacro{\yy}{2.0-.5*\i}
+   \ifnum\i=2 \draw[fill=CNNode,draw=CNBlue] (\s,\yy)rectangle++(2,.5);\else\draw[CNBlue](\s,\yy)rectangle++(2,.5);\fi
+   \node at(\s+1,\yy+.25){\layer};}
+  \pgfmathsetmacro{\hx}{\s+(1.5-\h)*3.6+1}
+  \draw[CNBlue,fill=CNLight,rounded corners=1pt] (\hx-.33,.95)rectangle++(.66,.64);
+  \draw[CNBlue,fill=CNNode] (\hx-.35,.95)--++(-.12,-.15)--++(.94,0)--++(-.12,.15)--cycle;
+  \node[above]at(\hx,1.6){H$_{\h}$};
+ }
+ \coordinate (L) at(4.05,.35);\coordinate (T) at(5.8,2.3);\coordinate (M) at(7.1,1.12);\coordinate (B) at(6.3,-.55);\coordinate (R) at(8.98,.31);
+ \draw[CNBlue] (2.80,.8)--(L)--(T)--(M)--(R)--(10.30,.8);
+ \draw[CNBlue] (L)--(M) (L)--(B)--(R) (T)--(R);
+ \foreach \n in {L,T,M,B,R}{
+  \draw[CNBlue,fill=CNNode] ($(\n)+(-.46,0)$)arc[start angle=180,end angle=360,x radius=.46,y radius=.15]--++(0,.18)arc[start angle=0,end angle=180,x radius=.46,y radius=.15]--cycle;
+  \draw[CNBlue,fill=CNLight] ($(\n)+(0,.18)$) ellipse (.46 and .16);
+  \draw[white,line width=.55bp] ($(\n)+(-.27,.09)$)--++(.54,.18) ($(\n)+(-.27,.27)$)--++(.54,-.18);
+ }
+ \ifdim\row pt=0pt
+  \draw[CNNode,line width=2.2bp,->,rounded corners=4pt](2,1.25)--(2.80,.78)--(L)--(M)--(R)--(10.30,.78)--(11.1,1.25);
+  \node[below]at(6.65,.65){虚电路};
+ \else
+  \coordinate (N1)at(2,1.2);\coordinate(N2)at(11.1,1.2);\foreach \a/\b in {N1/L,L/T,L/M,L/B,T/M,T/R,M/R,B/R,R/N2}{
+    \draw[CNBlue,->] (\a)--(\b);\path (\a)--(\b) node[pos=.52,sloped,fill=CNNode,inner sep=0, minimum width=.33cm,minimum height=.12cm]{};}
+  \node[star,star points=10,draw=CNBlue,fill=white,minimum size=.8cm,inner sep=0] at(5.5,-.24){};
+  \node[above right] at(5.85,-.12){丢失};\node at(4.15,2.28){IP 数据报};
+ \fi
+ \node at(6.55,-1.1){\lab};
+ \end{scope}
+}
+\end{tikzpicture}

@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,line width=.4pt,font=\fontsize{7.7bp}{8.3bp}\selectfont]
+\foreach \k/\y in {1/38,2/0}{\begin{scope}[shift={(0,\y)}]
+\node[cloud,cloud puffs=11,cloud ignores aspect,aspect=1.5,draw=CNBlue,fill=CNLight!50,minimum width=41mm,minimum height=27mm] at(35,14){};
+\node[cloud,cloud puffs=10,cloud ignores aspect,aspect=2.0,draw=CNBlue,fill=CNLight!50,minimum width=30mm,minimum height=16mm] at(92,14){};
+\node at(24,22){$\mathrm{AS}_2$};\node at(95,20){$\mathrm{AS}_1$};
+\ifnum\k=1 \draw[CNBlue](15,14)--(33,25)--(52,14) (15,14)--(30,4);\else
+\draw[CNBlue,dashed](33,25)--(52,14)--(15,14) (30,4)--(52,14);
+\node[rotate=-28] at(38,21){iBGP};\node at(23,16.3){iBGP};\node[rotate=24] at(41,6){iBGP};
+\draw[->,CNBlue](44,21.2)--(34,25.8);\draw[->,CNBlue](42,15.5)--(32,15.5);\draw[->,CNBlue](44,9)--(32.8,4.2);
+\fi
+\draw[CNBlue,thick](52,14)--(77,14);\draw[->,CNBlue,thick](76,15.1)--(57,15.1);\node at(64.5,11.5){eBGP};
+\draw[->,CNBlue,thick] (77,14) .. controls(86,15) and (99,16) .. (104.5,12);
+\node at(91.5,11.6){BGP路由};\node[cloud,cloud puffs=8,draw=CNBlue,fill=CNLight!25,inner sep=.8mm] at(107,11){X};
+\foreach \n/\x/\v/\pos in {1/76/14/above,2/52/14/above,3/33/25/above,4/15/14/below,5/30/4/left}{\node[ellipse,draw=CNBlue,fill=CNNode,text=white,inner sep=.4mm] (r\n) at(\x,\v){$\leftrightarrows$};\node[\pos,inner sep=.22mm] at(r\n.\ifcase\n center\or north\or north\or north\or south\or west\fi){$\mathrm R_{\n}$};}
+\ifnum\k=1 \node[draw=CNBlue,rounded corners=1mm,fill=white] (msg) at(76,27){X, $\mathrm{AS}_1$, $\mathrm R_1$};\node[above] at(msg.north){BGP路由};\draw[->,CNBlue](msg.south west)--(65,16);
+\node (br) at(64.5,1.6){边界路由器};\draw[->,CNBlue](br.west)--(52.5,12.3);\draw[->,CNBlue](br.east)--(75.5,12.3);\node (pre) at(108,1.8){前缀};\draw[->,CNBlue](pre)--(107.4,8.0);
+\node at(63,-2.5){(a)};
+\else
+\node[draw=CNBlue,rounded corners=1mm,fill=white] (msg) at(57,28){X, $\mathrm{AS}_1$, $\mathrm R_1$};\node[above] at(msg.north){BGP路由};\foreach \xx/\yy in {40/23,39/15.7,41/8}{\draw[->,CNBlue](msg.south west)--(\xx,\yy);}
+\node at(63,-3.7){(b)};
+\fi\end{scope}}
+\end{tikzpicture}

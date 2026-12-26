@@ -1,0 +1,18 @@
+\resizebox{.89\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{8bp}{9.6bp}\selectfont,>=Stealth]
+\foreach \y/\lab in {2.50/(a) 有失真但可识别,0/(b) 失真大，无法识别}{
+\begin{scope}[yshift=\y cm]
+\draw[CNBlue,thick](0,.32)--(.27,.32)--(.27,1.25)--(.77,1.25)--(.77,.32)--(1.24,.32)--(1.24,1.25)--(1.74,1.25)--(1.74,.32)--(2.12,.32);
+\node[below]at(1.06,.21){发送信号波形};
+\filldraw[fill=CNLight,draw=CNBlue](2.58,.03)--(7.6,.03)arc[start angle=-90,end angle=90,x radius=.17,y radius=.24]--(2.58,.51)--cycle;
+\filldraw[fill=CNLight!60!white,draw=CNBlue](2.58,.27)ellipse(.17 and .24);
+\draw[CNBlue,->](0,.27)--(2.65,.27) (7.78,.27)--(10.91,.27);
+\node[align=center]at(5.1,1.03){实际的信道\\（带宽受限，有噪声、干扰和失真）};
+\node[below]at(9.20,.20){接收信号波形};
+\draw[CNBlue,dashed](7.96,.32)--(8.21,.32)--(8.21,1.27)--(8.71,1.27)--(8.71,.32)--(9.17,.32)--(9.17,1.27)--(9.67,1.27)--(9.67,.32)--(10.05,.32);
+\node[below]at(5.1,-.28){\lab};
+\end{scope}}
+\draw[CNBlue,thick]plot[smooth] coordinates{(7.96,2.82)(8.14,2.90)(8.28,3.43)(8.39,3.67)(8.53,3.53)(8.64,3.62)(8.76,3.34)(8.88,2.84)(9.00,2.81)(9.15,2.90)(9.30,3.57)(9.41,3.63)(9.55,3.48)(9.68,3.58)(9.80,3.10)(9.94,2.83)(10.05,2.82)};
+\node[align=left,anchor=west]at(10.15,3.30){有失真\\但可识别};
+\draw[CNBlue,thick]plot[smooth,domain=7.96:10.05,samples=100](\x,{.43+.07*sin(360*3.3*(\x-7.96))+.045*sin(360*13.1*(\x-7.96))+.13*exp(-18*(\x-8.32)^2)+.13*exp(-18*(\x-9.2)^2)});
+\node[align=left,anchor=west]at(10.15,.80){失真大\\无法识别};
+\end{tikzpicture}}

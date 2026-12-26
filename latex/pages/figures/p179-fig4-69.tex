@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=.91cm,y=.71cm,draw=CNBlue,font=\fontsize{8bp}{9.5bp}\selectfont,>=stealth]
+\draw[thick](.55,-2.20)rectangle(11.5,3.03);\node[anchor=north east]at(11.5,3.03){路由器};
+\node[above,align=center]at(-.56,.18){分组到达\\路由器};\draw[->](-.90,.19)--(.55,.19);\draw(.55,0)--(1.08,0);\draw(1.08,-.40)--(1.08,.40)--(1.88,0)--cycle;\node[above]at(1.34,.40){分类器};
+\foreach\yy/\n in{1.16/1,-1.45/n}{
+\draw(3.35,\yy-.35)--(4.6,\yy-.35)--(4.6,\yy+.35)--(3.35,\yy+.35); \foreach \x in {3.80,4.06,4.32}{\draw(\x,\yy-.35)--(\x,\yy+.35);}
+\node[left]at(3.35,\yy+.16){队列$\n$};\draw[->](1.97,0)--(3.54,\yy);
+\node[draw,fill=white,diamond,aspect=1.25,minimum size=.85cm,inner sep=0](d)at(5.75,\yy){};\draw[->](4.60,\yy)--(d.west);
+\draw (5.48,\yy+.66)--(5.48,\yy+1.34)(6.02,\yy+.66)--(6.02,\yy+1.34)(5.48,\yy+.66)--(6.02,\yy+.66);
+\foreach\z in{.77,.90,1.03,1.16}{\filldraw[fill=CNNode](5.75,\yy+\z)ellipse(.22 and .050);}
+\draw[->](5.75,\yy+.66)--(d.north);
+\node[left]at(5.15,\yy+1.40){$r_\n$};\draw[->](5.16,\yy+1.39)to[out=0,in=100](5.80,\yy+1.18);\node[right]at(6.05,\yy+.90){$b_\n$};
+\draw[->](d.east)--(6.83,\yy); \fill[CNLight](8.10,\yy-.35)rectangle(8.77,\yy+.35);
+\draw(6.77,\yy-.35)--(8.77,\yy-.35)--(8.77,\yy+.35)--(6.77,\yy+.35);
+\foreach\x in{7.04,7.32,7.6,7.88,8.16,8.44}{\draw(\x,\yy-.35)--(\x,\yy+.35);}
+\draw(8.77,\yy)--(10.45,0);\node[anchor=west]at(8.83,\yy){$w_\n$};}
+\node at(4.01,-.08){$\vdots$};\node at(7.76,-.08){$\vdots$};\draw[->](9.68,1.17)..controls(9.53,-2.12)and(10.02,-1.78)..(10.03,.82);
+\node[draw,fill=white,circle,minimum size=.85cm,inner sep=.5pt](sch)at(10.93,0){调度};\draw(sch)--(11.5,0);\draw[->](11.5,.18)--(13.0,.18)node[midway,above,align=center]{分组离开\\路由器};
+\end{tikzpicture}

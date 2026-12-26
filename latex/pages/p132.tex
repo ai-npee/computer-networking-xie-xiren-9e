@@ -1,0 +1,24 @@
+\CNPage{132}
+{\color{CNBlue}$\bullet$\quad\CNBlueText{无状态的DHCPv6}}
+
+无状态的DHCPv6 (stateless DHCPv6)仍然采用客户-服务器方式工作，但其主要目的是提供补充配置信息（例如域名解析服务器的地址），而不是分配IP地址。因此，无状态的DHCPv6通常与IPv6的无状态地址自动配置SLAAC结合使用，由SLAAC负责IPv6地址和前缀配置，而DHCPv6提供其他配置信息，如DNS服务器地址以及域名等配置信息。
+
+使用无状态的DHCPv6的好处是减轻了服务器的负担，因为不需要维护地址分配状态，所以简化了网络管理。无状态DHCPv6的功能目前正逐步被路由器通告RA报文携带的某些选项所取代[RFC 8106，建议标准]。
+
+\CNSubsection{4.5.6}{从IPv4向IPv6过渡}
+
+由于整个互联网的规模太大，因此从IPv4过渡到IPv6是一个复杂的过程，涉及多个方面的考虑和步骤。不可能规定一个日期，从这一天起，所有的路由器、计算机系统以及应用程序一律都改用IPv6。因此，向IPv6过渡\CNBlueText{只能采用逐步演进的办法}，而且还必须使新安装的IPv6系统能够\CNBlueText{向后兼容}。这就是说，IPv6系统必须设法能够接收和转发IPv4分组，并且能够为IPv4分组选择路由。
+
+IPv4向IPv6过渡的基本方法包括部署双协议栈网络、建立协议隧道以及在IPv4和IPv6之间进行协议转换。在实际的IPv6部署中，这几种过渡方法都有可能用到。
+
+\CNMinor{1}{双协议栈}
+
+\noindent\begin{minipage}[c]{.575\linewidth}\setlength{\parindent}{2em}\fontsize{10.3bp}{14bp}\selectfont \CNBlueText{双协议栈(dual stack)}简称为\CNBlueText{双栈}，是指在完全过渡到IPv6之前，使一部分主机（或路由器）同时装有IPv4和IPv6这两种协议栈[RFC 4213，建议标准]。因此，双协议栈主机（或路由器）既能够和IPv6的系统通信，又能够和IPv4的系统通信。双协议栈记为IPv4/IPv6（如\CNFigRef{4-36}所示）。\end{minipage}\hfill\begin{minipage}[c]{.405\linewidth}\centering\input{pages/figures/p143-fig4-36.tex}\CNFigCaption{4-36}{使用双协议栈IPv4/IPv6进行过渡}\end{minipage}\par
+
+双协议栈的主机在和IPv6主机通信时采用IPv6地址，而和IPv4主机通信时则采用IPv4地址。但双协议栈主机怎样知道目的主机采用哪一种地址呢？它是使用域名系统DNS来查询的。若DNS返回的是IPv4地址，则双协议栈的源主机就使用IPv4地址。但如果DNS返回的是IPv6地址，源主机就使用IPv6地址。
+
+双协议栈的优点是兼容性好，过渡平滑，逐步迁移应用和服务。但缺点是需要安装两套协议，存储器和CPU的消耗都会增加；管理更加复杂，因为要同时维护两种协议，成本太高。因此，互联网体系结构委员会IAB在2016年宣布未来互联网标准可以不考虑和IPv4兼容。2021年7月，我国网信办、工业和信息化部等部门联合发布了《关于加快推进互联网协议第六版(IPv6)规模部署和应用工作的通知》（中网办发文〔2021〕15号），推动我国网络全面向IPv6演进升级。该通知要求在2025年前，重要行业和领域系统逐步实现IPv6单栈全覆盖，而IPv4体系则逐步进入维护期。
+
+\CNMinor{2}{隧道技术}
+
+向IPv6过渡的另一种方法是\CNBlueText{隧道技术(tunneling)}[RFC 3056, 4380，建议标准]，又称为\CNBlueText{封装技术}。\CNFigRef{4-37}给出了隧道技术的工作原理。这里有IPv6网络中的两台主机A和F要通信，但需经过一个旧的IPv4网络。在IPv6数据报要进入IPv4网络时，双协议栈路由器B把IPv6数

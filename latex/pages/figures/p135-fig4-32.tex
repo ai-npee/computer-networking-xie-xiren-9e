@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,font=\fontsize{7.8bp}{9bp}\selectfont]
+\draw[CNBlue] (0,15) rectangle(86,22);\draw[CNBlue,fill=CNLight!65] (15,15) rectangle(86,22);
+\node at(7.5,18.5){基本首部};\node at(50.5,18.5){有效载荷};
+\node[anchor=east] at(0,22){发送在前};\draw[-Stealth,very thick,CNBlue] (0,18.5)--(-10,18.5);
+\draw[<->,CNBlue] (0,24.8)--(86,24.8)node[midway,fill=white,text=black]{IPv6数据报（IPv6分组）};\node at(7.5,12.5){40字节};
+\draw[dashed,CNBlue] (15,15)--(15,10); \draw[dashed,CNBlue] (86,15)--(86,10);
+\draw[<->,CNBlue] (15,12)--(86,12)node[midway,fill=white,text=black]{不超过65535字节};
+\draw[CNBlue] (15,2) rectangle(86,9.8);\foreach \x in {25.5,32,43}\draw[CNBlue] (\x,2)--(\x,9.8);
+\node[align=center] at(20.25,5.9){扩展\\首部1};\node at(28.75,5.9){$\cdots$};\node[align=center] at(37.5,5.9){扩展\\首部$N$};\node at(64.5,5.9){数据部分};
+\draw[<->,CNBlue] (15,-.6)--(43,-.6)node[midway,fill=white,text=black]{选项};
+\end{tikzpicture}

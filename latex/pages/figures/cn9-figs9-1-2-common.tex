@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=7.2mm,y=6mm,>=Stealth,font=\fontsize{7.3bp}{8.2bp}\selectfont,line width=.36pt]
+\foreach \n/\x/\y in {a/3/0,b/4.4/1.35,c/5.6/-.38,d/6.6/.48,e/8.4/-.08}{\coordinate(\n)at(\x,\y);}
+\coordinate(l)at(1.45,.58);\coordinate(r)at(9.92,.58);
+\foreach \a/\b in {l/a,a/b,a/d,a/c,b/d,b/e,c/e,d/e,e/r}{\draw[CNDark](\a)--(\b);}
+\foreach \n in {a,b,c,d,e}{\begin{scope}[shift={(\n)}]\filldraw[draw=CNDark,fill=CNBlue](-.39,0)--(-.39,-.11)arc[start angle=180,end angle=360,x radius=.39,y radius=.1]--(.39,0);\filldraw[draw=CNDark,fill=CNLight](0,0)ellipse[x radius=.39,y radius=.1];\draw[CNBlue,thin,->](-.22,.02)--(.17,-.035);\end{scope}}
+\foreach \n in {l,r}{\begin{scope}[shift={(\n)}]\filldraw[fill=CNLight,draw=CNBlue,rounded corners=.4pt](-.27,0)rectangle(.27,.49);\fill[white](-.21,.08)rectangle(.21,.42);\filldraw[fill=CNNode,draw=CNBlue](-.28,0)--(.28,0)--(.39,-.09)--(-.39,-.09)--cycle;\end{scope}}
+\draw[CNBlue,densely dashed](-1.5,2.97)--(9.45,2.97);
+\draw[CNNode,-{Stealth[length=2mm]},line width=1.5pt](-1.25,3.01)--(-1.25,3.82);
+\draw[CNNode,-{Stealth[length=2mm]},line width=1.5pt](-1.25,2.93)--(-1.25,2.12);
+\node[anchor=west]at(-1.18,3.24){控制平面};\node[anchor=west]at(-1.18,2.65){数据平面};
+\ifnum\cnNineSdn=1
+\draw[CNBlue,fill=CNLight!20](2.07,3.28)rectangle(8.51,4.50);
+\node[ellipse,draw=CNBlue,fill=CNLight!45,minimum width=3.7cm,inner ysep=1pt](ctr)at(5.32,4.15){远程控制器};
+\foreach \x/\edge in {1.59/2.07,9.02/8.51}{\draw[CNBlue](\x,3.52)--(\edge,3.8);\filldraw[fill=CNNode,draw=CNBlue](\x-.18,3.12)rectangle(\x+.18,4.05);\foreach \y in {3.83,3.9,3.97}{\draw[white,thin](\x-.12,\y)--(\x+.12,\y);}}
+\else
+\node[align=center]at(1.22,3.42){路由\\算法};\draw[CNDark,dashed,->](1.6,3.45)--(2.63,3.45);
+\fi
+\node at(1.10,2.29){转发表};\draw[CNDark,dashed,->](1.56,2.3)--(2.62,2.3);
+\foreach \x/\dest in {2.85/a,4.25/b,5.52/c,6.65/d,8.28/e}{%
+\ifnum\cnNineSdn=0
+\draw[CNBlue,densely dashed](\x-.34,2.02)rectangle(\x+.34,3.91);
+\draw[CNBlue,fill=CNLight](\x,3.70)ellipse[x radius=.24,y radius=.085];\draw[CNBlue](\x,3.43)ellipse[x radius=.24,y radius=.085];\draw[->,CNBlue](\x,3.33)--(\x,2.56);
+\else
+\draw[CNBlue,dashed,->]({5.32+(\x-5.32)*.7},3.95)--(\x,2.56);
+\fi
+\filldraw[CNBlue,fill=CNLight](\x-.19,2.08)rectangle(\x+.19,2.55);\foreach \y in {2.19,2.3,2.42}{\draw[CNBlue,thin](\x-.19,\y)--(\x+.19,\y);} \draw[CNBlue,thin](\x,2.08)--(\x,2.55);
+\draw[CNBlue,dashed,->](\x,2.06)--([yshift=1.2bp]\dest);
+}
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+\CNPage{313}
+\par{\centering\begin{tikzpicture}[x=1cm,y=.65cm,font=\fontsize{8.1}{9}\selectfont,frame/.style={draw=CNBlue,fill=white,inner sep=3pt},a/.style={draw=CNBlue,->,>=latex}]
+\node at (0,3.06){A};\node at (6.45,3.06){B};\draw[a](0,2.82)--(0,-.21);\draw[a](6.45,2.82)--(6.45,-.21);\node[left] at (0,-.03){时间};
+\draw[a](0,2.42)--node[frame]{A, $R_{\mathrm A}$}(6.45,2.42);
+\draw[a](6.45,1.43)--node[frame]{$R_{\mathrm B}$，\tikz[baseline=(k.base)]\node[draw=CNBlue,fill=CNLight,inner sep=1pt](k){$R_{\mathrm A}$};\;（$K_{\mathrm{AB}}$）}(0,1.43);
+\draw[a](0,.27)--node[frame,fill=CNLight]{$R_{\mathrm B}$\;（$K_{\mathrm{AB}}$）}(6.45,.27);
+\end{tikzpicture}\par}
+\CNFigCaption{7-10}{使用不重数进行鉴别}
+在\CNLink{cn.fig.7-10}{图 7-10} 中，A 首先用明文发送其身份 A 和一个不重数 $R_{\mathrm A}$ 给 B。接着，B 响应 A 的查问，用共享的密钥 $K_{\mathrm{AB}}$ 将不重数 $R_{\mathrm A}$ 加密后发回给 A，同时也给出自己的不重数 $R_{\mathrm B}$。最后，A 再响应 B 的查问，用共享的密钥 $K_{\mathrm{AB}}$ 将收到的不重数 $R_{\mathrm B}$ 加密后发回给 B。这里很重要的一点是 A 和 B 对不同的会话必须使用不同的不重数集。由于不重数不能重复使用，因此入侵者 C 在进行重放攻击时无法重复使用所截获的不重数。
+
+在使用公钥密码体制时，可以对不重数进行签名鉴别。例如在\CNLink{cn.fig.7-10}{图 7-10} 中，B 用其私钥对不重数 $R_{\mathrm A}$ 进行签名后发回给 A。A 用 B 的公钥核实签名，如能得出自己原来发送的不重数 $R_{\mathrm A}$，就核实了和自己通信的对方的确是 B。同样，A 也用自己的私钥对不重数 $R_{\mathrm B}$ 进行签名后发送给 B。B 用 A 的公钥核实签名，鉴别了 A 的身份。
+
+公钥密码体制虽然不必在互相通信的用户之间秘密地分配共享密钥，但仍有受到攻击的可能。
+
+{\small〔本版略去冒充通信对方与替换公钥的操作序列；身份及公钥的归属需要通过可信渠道核实。〕}
+
+\CNBlueText{“中间人攻击”(man-in-the-middle attack)}是本页讨论的另一种风险。
+\CNFigCaption{7-11}{中间人攻击}
+{\small〔本版保留原图号及风险名称，未收入可复现攻击的报文时序图。〕}

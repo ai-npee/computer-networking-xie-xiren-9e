@@ -1,0 +1,22 @@
+\CNPage{312}
+\noindent 发协议，那么可以采用公钥系统的数字签名来解决这个问题。下面用\CNLink{cn.fig.7-8}{图 7-8} 来说明。
+\input{pages/figures/f7-8.tex}
+\CNFigCaption{7-8}{使用数字签名对报文进行鉴别}
+\CNLink{cn.fig.7-8}{图 7-8} 中的用户 A 对报文 $X$ 进行哈希函数运算，得出长度固定但很短的哈希值 $H(X)$。A 接着用自己的私钥对哈希值 $H(X)$ 进行 $D$ 运算，生成\CNBlueText{签名} $S$（又称为\CNBlueText{数字签名}），其长度取决于 A 的私钥长度而不是原来的哈希值长度。A 把签名 $S$ 连同报文 $X$ 一起发送给 B。
+
+B 收到报文 $X$ 和签名 $S$ 后，对报文 $X$ 使用相同的哈希函数进行哈希函数运算，得出哈希值 $H'(X)$。B 同时用 A 的公钥（B 已通过可信渠道获得了 A 的公钥）对收到的签名 $S$ 进行 $E$ 运算，得出 $H(X)$。如果 $H'(X)=H(X)$，就说明报文 $X$ 的确是 A 发送的。如果 A 的私钥保存得很好，那么可以相信，除 A 以外的任何人都不可能伪造出 A 发出的报文。
+
+不难看出，采用这种方法收到的报文，不仅是不可伪造的，也是不可否认的。\CNLink{cn.fig.7-8}{图 7-8} 所示的过程，可简称为：“A 用自己的私钥进行签名，B 用 A 的公钥进行鉴别”。
+
+\CNSubsection{7.3.2}{实体鉴别}
+实体鉴别和报文鉴别不同。报文鉴别对收到的每一个报文都要鉴别报文的发送者，而实体鉴别在系统接入的全部持续时间内对和自己通信的对方实体只需验证一次。
+
+最简单的实体鉴别过程如\CNLink{cn.fig.7-9}{图 7-9} 所示。A 向远端的 B 发送带有自己身份 A（例如，A 的姓名）和口令的报文，并且使用双方约定好的共享对称密钥 $K_{\mathrm{AB}}$ 进行加密。B 收到此报文后，用共享对称密钥 $K_{\mathrm{AB}}$ 进行解密，从而鉴别了实体 A 的身份。
+\par{\centering\begin{tikzpicture}[font=\fontsize{8}{9}\selectfont,draw=CNBlue]
+\node (a) at (0,.42){A};\node (b) at (6,.42){B};\draw (0,.18)--(0,-.59) (6,.18)--(6,-.59);
+\draw[->,>=latex](0,-.20)--node[draw=CNBlue,fill=CNLight,inner xsep=8pt,inner ysep=2pt]{A, 口令}(6,-.20);\node at (2.13,.20){$K_{\mathrm{AB}}$};
+\end{tikzpicture}\par}
+\CNFigCaption{7-9}{仅使用对称密钥传送鉴别实体身份的报文}
+然而这种简单的鉴别方法具有明显的漏洞。{\small〔此处讨论\CNBlueText{重放攻击(replay attack)}与 IP 欺骗。本版保留风险及防护，略去复现过程。〕}
+
+为了对付重放攻击，可以使用\CNBlueText{不重数(nonce}，意思是 \underline{n}umber used \underline{once})。不重数就是一个\CNBlueText{不重复使用的大随机数}，即“\CNBlueText{一次一数}”。在鉴别过程中不重数可以使 B 把重复的鉴别请求和新的鉴别请求区分开。\CNLink{cn.fig.7-10}{图 7-10} 给出了这个过程。

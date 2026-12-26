@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=.9cm,y=.69cm,draw=CNBlue,font=\fontsize{7bp}{8bp}\selectfont,>=Stealth,b/.style={draw=CNBlue,fill=CNLight!65,align=center,inner sep=1.2pt}]
+\foreach \a/\b in {0/1.24,1.67/3.85,4.36/5.66}{\draw(0,\a)rectangle(10.3,\b);}
+\foreach \i in {1,...,7}{\node[b,minimum width=.77cm,minimum height=.64cm](v\i)at(.85+1.41*\i-1.41,5.04){VNF$_{\i}$};}
+\foreach \x/\v/\n in {.42/VM$_1$/m1,1.18/VM$_2$/m2,1.93/VM$_3$/m3,2.87/容器1/c1,3.81/容器2/c2}{\node[b,minimum height=.64cm,minimum width=.64cm](\n)at(\x,3.12){\v};}
+\node[b,minimum width=1.82cm]at(1.17,2.24){Hypervisor};\node[b,minimum width=1.49cm]at(3.33,2.24){操作系统\\内核};
+\node[b,minimum width=2.26cm,minimum height=.64cm]at(5.86,3.12){虚拟存储池};\node[b,minimum width=2.23cm,minimum height=.64cm]at(8.78,3.12){虚拟网络环境};
+\foreach \x/\v in {5.04/{软件定\\义存储},5.89/{分布式\\文件系\\统},6.75/{设备虚\\拟化},7.93/{虚拟交\\换机},8.78/隧道,9.63/SDN}{\node[b,font=\fontsize{6bp}{6.8bp}\selectfont,minimum width=.66cm,minimum height=.64cm]at(\x,2.23){\v};}
+\foreach \a/\b in {m1/v1,m1/v2,m2/v2,m3/v3,m3/v4,m3/v5,c1/v6,c2/v7}{\draw[->,dashed](\a.north)--(\b.south);}
+\draw[->,thick](5.13,1.25)--(5.13,1.65);\draw[->,thick](5.13,3.86)--(5.13,4.34);
+\foreach \x/\v in {1.55/物理服务器,5.14/物理存储设备,8.78/物理网络设备}{\node[b,minimum width=1.92cm,minimum height=.65cm]at(\x,.62){\v};}\end{tikzpicture}

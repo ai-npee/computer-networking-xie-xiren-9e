@@ -1,0 +1,12 @@
+\par{\centering\begin{tikzpicture}[x=.94cm,y=.71cm,font=\fontsize{7}{8}\selectfont]
+\draw[CNBlue,dashed,fill=CNBlue!8] (3.6,1.45) ellipse (3.62cm and 1.18cm);
+\node at (3.9,1.44){自组网络};
+\foreach \x/\y/\lab/\role/\side in {1.26/.53/A/源节点/below,.55/2.02/B/转发节点/left,2.66/2.60/C/转发节点/above,4.8/2.58/D/转发节点/above,6.77/1.69/E/目的节点/right,4.95/.52/F/{}/below}{
+\coordinate (\lab) at (\x,\y);
+\draw[fill=CNBlue!22,CNBlue] (\x-.18,\y-.11)--++(.32,-.02)--++(-.03,.25)--++(-.32,.04)--cycle;
+\draw[fill=CNBlue!45,CNBlue] (\x-.18,\y-.11)--++(-.07,-.08)--++(.42,-.02)--++(-.03,.08)--cycle;
+\draw[CNBlue] (\x-.17,\y+.19) arc[start angle=150,end angle=30,x radius=.18,y radius=.08] (\x-.23,\y+.21) arc[start angle=150,end angle=30,x radius=.25,y radius=.13];
+\node[anchor=west,inner sep=0.6pt] at (\x+.15,\y-.06){\lab};
+\node[\side=3.1mm,inner sep=.5pt] at (\x,\y){\role};}
+\foreach \a/\b in {A/B,B/C,C/D,D/E}{\draw[CNBlue,->,>=latex,line width=.9pt,shorten >=8pt,shorten <=8pt] (\a)--(\b);}
+\end{tikzpicture}\par}

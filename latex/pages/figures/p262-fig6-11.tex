@@ -1,0 +1,12 @@
+\begin{center}\begin{tikzpicture}[x=8.5mm,y=6.5mm,font=\fontsize{7.5bp}{8.5bp}\selectfont,>=stealth,doc/.style={draw=CNBlue,fill=CNLight!35,align=center,minimum width=8mm,minimum height=5mm,inner sep=1pt},msg/.style={->,CNBlue,semithick}]
+\draw[CNBlue](0,-.7)rectangle(3.0,1.97);\draw[CNBlue](6.75,-.7)rectangle(11.12,1.97);
+\node at(1.5,2.22){万维网客户端（浏览器端）};\node at(8.94,2.22){万维网服务器};
+\node[doc](web)at(.78,1.36){网页};\node[doc](app)at(1.91,-.12){程序};
+\node[doc](p)at(7.46,1.32){程序};\node[doc](q)at(7.46,-.13){程序};
+\node[draw=CNBlue,ellipse,fill=CNLight](db)at(10.17,.62){数据库};
+\draw[msg](web.east)--node[above]{\CNARQstep{1} HTTP 请求报文}(p.west);\draw[msg]([yshift=-1.3mm]p.west)--node[below]{\CNARQstep{3} HTTP 响应报文}([yshift=-1.3mm]web.east);
+\draw[msg](app.east)--node[above]{\CNARQstep{5} HTTP 请求报文}(q.west);\draw[msg]([yshift=-1.3mm]q.west)--node[below]{\CNARQstep{7} HTTP 响应报文}([yshift=-1.3mm]app.east);
+\draw[<->,CNBlue](web.south)--node[left]{\CNARQstep{4}}(app.north west);
+\draw[<->,CNBlue](p.east)--node[above]{\CNARQstep{2}}(db.north west);
+\draw[<->,CNBlue](q.east)--node[below]{\CNARQstep{6}}(db.south west);
+\end{tikzpicture}\CNFigCaption{6-11}{第二代万维网的特点}\end{center}

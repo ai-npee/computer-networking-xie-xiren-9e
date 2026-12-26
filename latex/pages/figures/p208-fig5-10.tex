@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=6.3mm,y=5mm,font=\small,>=Stealth]
+\foreach \y/\n in {0/A,2.85/B}{\draw[->,CNBlue](-.4,\y)--(12.65,\y)node[right]{$t$};\node[left]at(-.4,\y){\n};}
+\foreach \a in {0,5.9}{\filldraw[fill=CNLight,draw=CNBlue](\a,0)--(\a+.57,0)--(\a+3.17,2.85)--(\a+2.6,2.85)--cycle;\filldraw[fill=CNLight,draw=CNBlue](\a+3.17,2.85)--(\a+3.3,2.85)--(\a+5.9,0)--(\a+5.77,0)--cycle;\node[rotate=37]at(\a+1.15,1.8){分组 $\to$};\node[rotate=-36]at(\a+4.56,1.85){确认 $\to$};}
+\foreach \a/\b in {0/-1.5,.57/-.9,5.77/-.9,5.9/-1.5}{\draw[CNBlue](\a,0)--(\a,\b);}
+\draw[CNBlue,->](-.8,-.53)--(0,-.53);\node[right,font=\footnotesize]at(0,-.53){$T_{\mathrm D}$};\draw[CNBlue,<->](.57,-.53)--(5.77,-.53)node[midway,fill=white]{$T_{\mathrm P}$};
+\draw[CNBlue,<->](0,-1.24)--(5.9,-1.24)node[midway,fill=white]{$\mathrm{RTT}=T_{\mathrm D}+T_{\mathrm P}+T_{\mathrm A}$};
+\end{tikzpicture}

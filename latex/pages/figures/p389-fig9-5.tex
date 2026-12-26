@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=1.10cm,y=.96cm,draw=CNBlue,font=\fontsize{8.4bp}{10bp}\selectfont,>=Stealth]
+\draw[thick](-3.34,-.14)rectangle(3.34,3.88);
+\node[draw,minimum width=1.9cm,align=center]at(0,3.13){南向接口\\交互逻辑};\node[draw,minimum width=1.9cm,minimum height=.8cm]at(0,.78){分组转发逻辑};
+\draw[<->](0,4.76)--(0,3.51);\node[align=center,right]at(.08,4.42){控制\\分组};\draw[->](0,2.73)--(0,2.42);
+\draw[thick](-.87,1.61) rectangle(.87,2.42);\foreach\x in{-.53,-.18,.17,.53}{\draw(\x,1.61)--(\x,2.42);}\foreach\y in{1.72,1.84,1.96,2.08,2.20,2.32}{\draw(-.87,\y)--(.87,\y);}
+\node[left]at(-.90,2.05){转发表};\draw[<->](0,1.60)--(0,1.32);
+\foreach\x/\s in{-2.85/-1,1.56/1}{\begin{scope}[shift={(\x,0)}]\foreach\y in{.50,.99}{\draw(0,\y) rectangle(1.28,\y+.17);\foreach\j in{1,...,7}{\draw(\j*.16,\y)--(\j*.16,\y+.17);}}\node[above]at(.64,1.17){输入缓冲区};\node[below]at(.64,.50){输出缓冲区};\end{scope}\draw[<->](\s*3.34,.83)--(\s*4.17,.83);\node[above,align=center]at(\s*3.75,.94){数据\\分组};}
+\end{tikzpicture}

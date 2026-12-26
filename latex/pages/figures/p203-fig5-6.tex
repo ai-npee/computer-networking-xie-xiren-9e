@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=6.5mm,y=5.0mm,font=\small,>=Stealth]
+\foreach \x/\mode in {0/0,5.3/1}{
+\filldraw[fill=CNLight,draw=CNBlue,dashed](\x,3.3)rectangle(\x+4.3,6.1);
+\foreach \y in{4.23,5.17}\draw[CNBlue,dashed](\x,\y)--(\x+4.3,\y);
+\draw[CNBlue,dashed](\x+1.08,3.3)--(\x+1.08,4.23)(\x+2.15,3.3)--(\x+2.15,4.23);
+\draw[CNBlue,very thick](\x,-.2)rectangle(\x+4.3,3.3);
+\ifnum\mode=0
+\node at(\x+2.15,5.63){源IP地址};\node at(\x+2.15,4.70){目的IP地址};\node at(\x+3.22,3.76){UDP长度};\draw[CNBlue](\x,1.55)--(\x+4.3,1.55);\node at(\x+2.15,2.42){首部（8字节）};\node at(\x+2.15,.66){数据部分（7字节）};\node[left,align=center]at(\x,4.76){伪首部\\（12字节）};\node[left,align=center]at(\x,1.55){UDP\\用户\\数据报};
+\else
+\node at(\x+2.15,5.63){153.19.8.104};\node at(\x+2.15,4.70){171.3.14.11};\node at(\x+3.22,3.76){15};
+\foreach \y in{.66,1.55,2.42}\draw[CNBlue](\x,\y)--(\x+4.3,\y);
+\draw[CNBlue](\x+2.15,-.2)--(\x+2.15,3.3)(\x+1.075,-.2)--(\x+1.075,1.55)(\x+3.225,-.2)--(\x+3.225,1.55);
+\foreach \a/\y/\t in{1.07/2.86/1087,3.2/2.86/13,1.07/1.98/15,3.2/1.98/0}{\node at(\x+\a,\y){\t};}
+\foreach \i in{0,...,3}{\node[font=\scriptsize]at(\x+\i*1.075+.5375,1.11){数据};\ifnum\i=3\node at(\x+\i*1.075+.5375,.22){0};\else\node[font=\scriptsize]at(\x+\i*1.075+.5375,.22){数据};\fi}
+\node[below,align=center,font=\scriptsize]at(\x+2.15,-.35){填充的全0仅用于计算校验和};
+\fi
+\node at(\x+.54,3.76){0};\node at(\x+1.62,3.76){17};\draw[CNBlue,<->](\x,6.5)--node[fill=white]{32位}(\x+4.3,6.5);}
+\draw[CNNode,very thick,->](4.33,4.8)--(5.24,4.8);\draw[CNNode,very thick,->](4.33,1.6)--(5.24,1.6);
+\foreach \i/\t/\a in{0/{10011001 00010011}/{153.19},1/{00001000 01101000}/{8.104},2/{10101011 00000011}/{171.3},3/{00001110 00001011}/{14.11},4/{00000000 00010001}/{0和17},5/{00000000 00001111}/{15},6/{00000100 00111111}/{1087},7/{00000000 00001101}/{13},8/{00000000 00001111}/{15},9/{00000000 00000000}/{0（校验和字段）},10/{01010100 01000101}/{数据，数据},11/{01010011 01010100}/{数据，数据},12/{01001001 01001110}/{数据，数据},13/{01000111 00000000}/{数据，填充}}{
+\node[anchor=west,font=\scriptsize]at(10.6,7.0-.58*\i){\t\ $\to$ \a};}
+\draw[CNBlue,<->](10.7,8.00)--node[fill=white,inner ysep=1pt]{16位}(14.5,8.00);
+\foreach \i/\y in{0/5.63,1/4.70,2/3.76,3/2.86,4/1.98,5/1.11,6/.22}{\draw[CNBlue](9.61,\y)--(10.37,6.71-1.16*\i);}
+\draw[CNBlue](10.4,-1.0)--(18,-1.0);
+\node[anchor=east,font=\scriptsize]at(10.5,-1.48){按二进制反码运算求和};
+\node[anchor=west,font=\scriptsize]at(10.6,-1.48){10010110 11101101 $\to$ 求和的结果};
+\draw[CNBlue,->](12.7,-1.79)--node[left]{取反码}(12.7,-2.66);
+\node[anchor=east,font=\scriptsize]at(10.5,-2.9){得出校验和};
+\node[anchor=west,font=\scriptsize]at(10.6,-2.9){01101001 00010010 $\to$ 写入校验和字段};
+\end{tikzpicture}

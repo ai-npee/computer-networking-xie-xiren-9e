@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=.92cm,y=.65cm,draw=CNBlue,font=\fontsize{7.6bp}{9bp}\selectfont,>=stealth,net/.style={draw=CNBlue,fill=CNLight,cloud,cloud puffs=8,cloud puff arc=105,minimum width=1.85cm,minimum height=1.03cm,align=center,inner sep=1pt},r/.style={draw=CNBlue,fill=CNNode,ellipse,text=white,minimum width=.66cm,minimum height=.30cm}]
+\node[net](n1)at(0,1.80){网N$_1$\\（支持多播）};\node[net](n2)at(5.72,1.80){网N$_2$\\（支持多播）};
+\node[net,fill=white,minimum width=4.6cm,minimum height=1.9cm](u)at(2.86,0){\phantom{x}};\node[align=center]at(2.86,.61){不支持多播\\的网络};
+\node[r](r1)at(0,-.12){$\leftrightarrow$};\node[r](r2)at(5.72,-.12){$\leftrightarrow$};\node[left]at(0,.34){R$_1$};\node[right]at(5.72,.34){R$_2$};
+\draw[dashed,->,thick] (0,.90)--(0,.20);\draw[dashed,->,thick](5.72,.20)--(5.72,.90);
+\draw[line width=1.9pt](r1.east)--(r2.west);\draw[CNLight,line width=.85pt,dashed,->](r1.east)--(r2.west);\node[below]at(2.86,-.35){隧道};
+\begin{scope}[shift={(6.90,0)}]
+\draw[fill=CNLight](1.0,1.00) rectangle(4.27,1.68);\draw(2.07,1.0)--(2.07,1.68);\node at(1.54,1.34){首部};\node at(3.17,1.34){数据};
+\draw[<->](1.0,2.13)--(4.27,2.13)node[midway,fill=white,align=center]{N$_1$和N$_2$中的\\多播数据报};
+\draw(0,-.38)rectangle(4.27,.30);\draw(1,-.38)--(1,.30);\node at(.50,-.04){首部};\node at(2.64,-.04){IP数据报的数据};
+\draw[dashed](1,1)--(1,.30)(4.27,1)--(4.27,.30);\draw[->,thick](2.62,1.0)--(2.62,.32);
+\draw[<->](0,-.93)--(4.27,-.93)node[midway,fill=white,align=center]{隧道中通行的\\单播IP数据报};
+\end{scope}\end{tikzpicture}

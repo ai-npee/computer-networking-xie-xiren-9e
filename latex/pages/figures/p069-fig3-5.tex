@@ -1,0 +1,10 @@
+\begin{center}\begin{tikzpicture}[font=\small,>=Stealth,x=.9cm,y=.6cm]
+\draw[CNBlue] (0,0) rectangle (10,0.65);
+\filldraw[fill=CNLight,draw=CNBlue](0,0)rectangle(.72,.65);\node at (.36,.325){SOH};
+\filldraw[fill=CNLight,draw=CNBlue](9.28,0)rectangle(10,.65);\node at (9.64,.325){EOT};
+\node at (5,.325){装在帧中的数据部分};
+\draw[CNBlue,->] (.36,1.06)--(.36,.65);\node[above] at (.36,1.06){帧开始符};
+\draw[CNBlue,->] (9.64,1.06)--(9.64,.65);\node[above] at (9.64,1.06){帧结束符};
+\draw[CNBlue,<->] (0,-.45)--node[fill=white]{帧}(10,-.45);
+\draw[CNBlue,->] (0,-.75)--(0,0);\node[below] at (0,-.75){发送在前};
+\end{tikzpicture}\end{center}

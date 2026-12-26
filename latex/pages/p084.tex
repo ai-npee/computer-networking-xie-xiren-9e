@@ -1,0 +1,25 @@
+\CNPage{84}
+\noindent 减小最大电缆长度或增大帧的最小长度，才能使参数 $a$ 保持为较小的数值。若将吉比特以太网最大电缆长度减小到10 m，那么网络的实际价值就大大减小。而若将最短帧长提高到640字节，则在发送短数据时开销又太大。因此，吉比特以太网仍然保持一个网段的最大长度为100 m，但采用了\CNBlueText{“载波延伸”(carrier extension)}的办法，使最短帧长仍为64字节（这样可以保持兼容性），同时将争用期增大为512字节。凡发送的 MAC 帧长不足512字节时，就用一些特殊字符填充在帧的后面，使 MAC 帧的发送长度增大到512字节，这对有效载荷\footnotemark[1]并无影响。接收端在收到以太网的 MAC 帧后，要把所填充的特殊字符删除后才向高层交付。当原来仅64字节长的短帧填充到512字节时，所填充的448字节就造成了多余的开销。
+
+为此，吉比特以太网还增加了一种功能，称为\CNBlueText{分组突发(packet bursting)}：当很多短帧要发送时，第一个短帧要采用上面所说的载波延伸的方法进行填充。但随后的一些短帧则可一个接一个地发送，它们之间只需留有必要的帧间最小间隔即可。这样就形成了一串分组的突发，直到达到1500字节或稍多一些为止。当吉比特以太网工作在全双工方式时（即通信双方可同时进行发送和接收数据），不使用载波延伸和分组突发。
+\CNSubsection{3.5.3}{10 吉比特以太网(10GbE)和更快的以太网}
+10吉比特以太网就是速率为10 Gbit/s 的以太网，通常记为10GbE。不过这并非把吉比特以太网的速率简单地提高到10倍，因为还有许多技术上的问题要解决。顺便指出，现在也有人使用“万兆比特”来表示“10吉比特”。但应注意，“万”是中国的一种常用的计量单位，但这不是国际上通用的表示方法，因此本书不予采用。
+
+10GbE 的帧格式没有改变，同时仍保留了802.3标准规定的\CNBlueText{以太网最小帧长和最大帧长}。因此用户在将其以太网进行升级后，仍能和较低速率的以太网很方便地通信。
+
+10GbE \CNBlueText{只工作在全双工方式}，因此\CNBlueText{不存在争用问题，当然也不使用 CSMA/CD 协议}。这就使得10GbE 的传输距离大大提高了（因为不再受必须进行碰撞检测的限制）。
+
+\CNTabRef{3-3}是10GbE 的物理层标准。
+\CNTabCaption{3-3}{10GbE 的物理层标准}
+{\centering\fontsize{8.5bp}{10.7bp}\selectfont\setlength{\tabcolsep}{3bp}\renewcommand{\arraystretch}{1.10}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{.185\linewidth}|>{\centering\arraybackslash}p{.135\linewidth}|>{\centering\arraybackslash}p{.205\linewidth}|>{\raggedright\arraybackslash}X|}\hline
+\rowcolor{CNLight}名称&媒体&网段最大长度&\multicolumn{1}{c|}{特点}\\\hline
+10GBASE-SR&光缆&300 m&多模光纤（0.85 $\mathrm{\mu m}$）\\\hline
+10GBASE-LR&光缆&10 km&单模光纤（1.3 $\mathrm{\mu m}$）\\\hline
+10GBASE-ER&光缆&40 km&单模光纤（1.5 $\mathrm{\mu m}$）\\\hline
+10GBASE-CX4&铜缆&15 m&使用4对双芯同轴电缆(twinax)\\\hline
+10GBASE-T&铜缆&100 m&使用4对6A类 UTP 双绞线\\\hline
+\end{tabularx}\par\vspace{2bp}}
+\CNTabRef{3-3}中的前三项的标准是 IEEE 802.3ae，在2002年6月完成。第四项的标准是 IEEE 802.3ak，完成于2004年。最后一项的标准是 IEEE 802.3an，完成于2006年。
+
+以太网的技术发展得很快。在10GbE 之后又制定了40GbE/100GbE（即40吉比特以太网
+\footnotetext[1]{\normalfont\fontsize{8bp}{10.5bp}\selectfont 注：\CNBlueText{有效载荷(payload)}是个很常用的名词，它表示在一个分组中，去掉首部和尾部（如果有尾部的话）的控制字段后，剩下的有用的数据部分。显然，在不同层次中，有效载荷所代表的内容是不一样的。例如，数据链路层一个帧的有效载荷，就包含了网络层 IP 数据报的 IP 首部和数据部分；而从网络层看，只有 IP 数据报中的数据部分，才是网络层 IP 数据报的有效载荷。如果 IP 数据报中的数据是传输层的 TCP 报文段，那么从传输层看，其有效载荷只是传输层 TCP 报文段中的数据部分（要把 TCP 的首部去除）。}

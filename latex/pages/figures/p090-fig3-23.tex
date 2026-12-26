@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=.78cm,y=.75cm,font=\small,>=Stealth]
+\tikzset{bb/.style={draw=CNBlue,align=center,minimum height=.95cm,inner sep=2pt},dd/.style={bb,rounded corners=9pt}}
+\node[bb](src)at(0,2.4){从收到帧提取\\源 MAC 地址};
+\node[dd](check)at(0,.3){交换表中有\\该 MAC 地址？};
+\node[bb](update)at(3.7,2.4){更新交换表\\（端口、\\写入时间）};
+\node[bb](write)at(3.7,-1.65){写入交换表\\（源 MAC 地址、\\端口、\\写入时间）};
+\node[bb](dst)at(8.3,2.4){从收到帧提取\\目的 MAC 地址};
+\node[dd](destchk)at(8.3,.3){交换表中有\\该 MAC 地址？};
+\node[bb](broadcast)at(8.3,-1.65){向所有其他端口转发帧};
+\node[dd](portchk)at(13.0,.3){收到帧的端口与\\交换表中 MAC 地址\\对应的端口一致？};
+\node[bb](forward)at(13,-1.65){向该端口转发帧};
+\node[bb](discard)at(17.5,.3){丢弃此帧};
+\node[dd,minimum height=.55cm](end)at(17.5,-2.9){结束};
+\draw[CNBlue,->](src.south)--(check.north);
+\draw[CNBlue,->](check.east)--node[above]{有}++(1.0,0)|-(update.west);
+\draw[CNBlue,->](check.south)--node[left]{无}++(0,-1.15)-|(write.west);
+\draw[CNBlue,->](update.east)--(dst.west);
+\draw[CNBlue,->](write.east)--++(.9,0)|-(dst.west);
+\draw[CNBlue,->](dst.south)--(destchk.north);
+\draw[CNBlue,->](destchk.east)--node[above]{有}(portchk.west);
+\draw[CNBlue,->](destchk.south)--node[right]{无}(broadcast.north);
+\draw[CNBlue,->](portchk.east)--node[above]{是}(discard.west);
+\draw[CNBlue,->](portchk.south)--node[right]{否}(forward.north);
+\draw[CNBlue,->](discard.south)--(end.north);
+\draw[CNBlue,->](forward.east)--++(.65,0)|-(end.west);
+\draw[CNBlue,->](broadcast.south)--++(0,-.6)-|(end.south west);
+\end{tikzpicture}

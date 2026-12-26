@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\fontsize{8.6bp}{10bp}\selectfont]
+\node at(0,3.3){(a)};
+\draw[CNBlue,line width=.7pt](4.8,2.65)--(7.8,2.65)--(7.8,3.95)--(4.8,3.95);
+\foreach\i in{0,...,8}{\draw[CNBlue,fill=CNLight]({5.64+.24*\i},2.65)rectangle({5.64+.24*(\i+1)},3.95);}
+\node[above] at(6.4,3.95){播放缓冲区};
+\node[align=center]at(2.80,3.3){解码后的帧按顺序\\存入播放缓冲区};
+\draw[CNBlue,fill=white](4.02,3.25)--(4.92,3.25)--(4.92,3.16)--(5.18,3.30)--(4.92,3.44)--(4.92,3.35)--(4.02,3.35)--cycle;
+\draw[CNBlue,fill=white](7.98,3.25)--(8.88,3.25)--(8.88,3.16)--(9.14,3.30)--(8.88,3.44)--(8.88,3.35)--(7.98,3.35)--cycle;
+\node[align=center]at(10.2,3.3){按原来的帧率\\读出播放};
+\draw[CNBlue,<->](5.64,2.45)--node[fill=white,inner sep=1bp]{$K$}(7.8,2.45);
+\node at(0,.75){(b)};
+\fill[CNNode](1.5,.55)rectangle(5.0,.99);
+\fill[CNLight](5,.55)rectangle(7.15,.99);
+\draw[CNBlue](1.5,.55)rectangle(13.0,.99);
+\foreach\x/\txt in{1.5/播放起点,5.0/播放点,7.15/{正在存入\\播放缓冲区},13.0/播放终点}{
+\node[align=center,above]at(\x,1.35){\txt};
+\draw[CNBlue,->](\x,1.35)--(\x,1.01);
+\draw[CNBlue](\x,.48)--(\x,-.12);
+}
+\node[left]at(1.5,.77){0:00};\node[right]at(13,.77){30:00};
+\draw[CNBlue,<->](1.5,.17)--node[fill=white,text=black,inner sep=1pt]{已播放的}(5,.17);
+\draw[CNBlue,<->](5,.17)--node[fill=white,text=black,inner sep=1pt]{待播放的}(7.15,.17);
+\draw[CNBlue,<->](7.15,.17)--node[fill=white,align=center,text=black,inner sep=1pt]{尚未存入\\播放缓冲区的}(13,.17);
+\end{tikzpicture}

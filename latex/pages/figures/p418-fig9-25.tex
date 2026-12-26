@@ -1,0 +1,5 @@
+\begin{tikzpicture}[x=1.08cm,y=.91cm,draw=CNBlue,font=\fontsize{7.4bp}{8.4bp}\selectfont,sw/.style={draw=CNBlue,fill=CNLight,minimum width=5.5mm,minimum height=2.5mm,inner sep=0pt}]
+\foreach \i in {1,...,4}{\node[sw](s\i)at(1.36+2.62*\i-2.62,3.18){};}
+\foreach \i in {1,...,8}{\node[sw](l\i)at(1.44*\i-1.44,.91){};\foreach \j in {1,...,4}{\draw(s\j)--(l\i);}\draw(l\i.south)--++(0,-.21);
+\foreach \a in {0,.12,.24}{\draw[fill=CNLight!85](1.44*\i-1.7,.15+\a)rectangle++(.52,.12);}\node[below]at(1.44*\i-1.44,.12){\i};}
+\node[right]at(9.66,3.18){脊交换机};\node[right]at(10.46,.91){叶交换机};\node[right]at(10.46,.30){服务器};\end{tikzpicture}

@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=1.06cm,y=1.00cm,draw=CNBlue,font=\fontsize{7bp}{8bp}\selectfont,sw/.style={draw=CNBlue,fill=CNLight,minimum width=5mm,minimum height=2.3mm,inner sep=0pt}]
+\draw[dotted,rounded corners](.64,3.72)rectangle(10.05,4.63);\foreach \i in {0,...,3}{\node[sw](cs\i)at(1.35+2.63*\i,4.14){};}
+\foreach \p in {0,...,3}{
+\draw[dotted,rounded corners](2.85*\p-.37,.8)rectangle(2.85*\p+1.86,2.27);
+\foreach \i in {0,1}{\node[sw](ag\p\i)at(2.85*\p+.18+1.17*\i,2.03){};\node[sw](ed\p\i)at(2.85*\p+.18+1.17*\i,1.05){};
+\pgfmathtruncatemacro{\a}{2*\i}\pgfmathtruncatemacro{\b}{2*\i+1}\draw(cs\a)--(ag\p\i);\draw(cs\b)--(ag\p\i);
+\foreach \j in {0,1}{\draw(2.85*\p+.18+1.17*\i,1.02)--(2.85*\p-.09+1.17*\i+.55*\j,.43);\draw[fill=CNLight!85](2.85*\p-.21+1.17*\i+.55*\j,.16)rectangle++(.24,.35);}}
+\foreach \i in {0,1}{\foreach \j in {0,1}{\draw(ag\p\i)--(ed\p\j);}}\node at(2.85*\p+.75,-.05){Pod \p};}
+\node[right]at(10.1,4.14){核心层};\node[right]at(10.44,2.03){汇聚层};\node[right]at(10.44,1.05){边缘层};\node[right]at(10.44,.34){服务器};\end{tikzpicture}

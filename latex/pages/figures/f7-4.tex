@@ -1,0 +1,11 @@
+\par{\centering\begin{tikzpicture}[font=\fontsize{7}{8}\selectfont,x=.91cm,y=.62cm,b/.style={draw=CNBlue,align=center,inner sep=3pt},e/.style={draw=CNBlue,->,>=latex}]
+\node[b] (enc) at (2.08,1.09){$D$ 运算};
+\node[b,rounded corners=8pt,minimum height=9mm] (net) at (5.53,1.13){互联网};
+\node[b] (dec) at (8.95,1.09){$E$ 运算};
+\node (pk) at (2.08,2.86){A 的私钥 $\mathrm{SK}_{\mathrm A}$};\node (sk) at (8.95,2.86){A 的公钥 $\mathrm{PK}_{\mathrm A}$};
+\draw[e] (pk)--node[left]{签名}(enc);\draw[e] (sk)--node[left]{核实签名}(dec);
+\node[b,fill=CNLight] (A) at (.49,1.84){A};\node[b,fill=CNLight] (B) at (10.58,1.84){B};
+\draw[e] (A.south)|-(enc.west);\draw[e] (dec.east)-|(B.south);
+\node at (.58,.68){明文 $X$};\node at (10.52,.68){明文 $X$};
+\draw[e] (enc)--node[above]{密文 $Y=D_{\mathrm{SK}_{\mathrm A}}(X)$}(net);\draw[e] (net)--node[above]{密文 $Y=D_{\mathrm{SK}_{\mathrm A}}(X)$}(dec);
+\end{tikzpicture}\par}

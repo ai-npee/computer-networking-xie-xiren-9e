@@ -1,0 +1,34 @@
+\CNPage{80}
+{\centering\resizebox{.72\linewidth}{!}{\input{pages/figures/p091-fig3-24}}\par}
+\CNFigCaption{3-24}{在两台交换机之间兜圈子的帧}
+在\CNFigRef{3-24}中，假定一开始主机 A 通过交换机\#1端口1向主机 B 发送一帧\textcolor{CNBlue}{\textcircled{\scriptsize 1}}。
+
+由于交换表目前是空的，因此交换机\#1收到帧\textcolor{CNBlue}{\textcircled{\scriptsize 1}}后就向本交换机的所有其他端口进行广播发送。我们现在观察其中一个帧的走向：
+
+从端口1广播发送的一个帧进入端口3，然后离开交换机\#1，即帧\textcolor{CNBlue}{\textcircled{\scriptsize 2}}，到达交换机\#2端口1后，向交换机\#2的所有其他端口发送广播帧。
+
+广播发送的一个帧到达交换机\#2端口2，即帧\textcolor{CNBlue}{\textcircled{\scriptsize 3}}。
+
+交换机\#2端口2把这个帧发送到交换机\#1端口4，即帧\textcolor{CNBlue}{\textcircled{\scriptsize 4}}，接着又向交换机\#1的所有其他端口广播发送帧。
+
+广播发送的帧中有一个帧到达交换机\#1端口3，即帧\textcolor{CNBlue}{\textcircled{\scriptsize 5}}。
+
+……上述过程就这样无限制地循环兜圈子（\textcolor{CNBlue}{\textcircled{\scriptsize 2}$\to$\textcircled{\scriptsize 3}$\to$\textcircled{\scriptsize 4}$\to$\textcircled{\scriptsize 5}}）。显然，这就白白消耗了网络资源。
+
+为了解决这种兜圈子问题，IEEE 的802.1D标准制定了一个\CNBlueText{生成树协议 STP (Spanning Tree Protocol)}。其要点是不改变网络的实际拓扑，但在逻辑上切断某些链路，使得从一台主机到所有其他主机的路径是\CNBlueText{无环路的树状结构}，从而消除兜圈子现象。
+\CNSubsection{3.4.3}{虚拟局域网}
+以太网交换机的问世，加速了以太网的普及应用。一台以太网交换机可以非常方便地连接几十台计算机，构成一个星形以太网。
+
+但是，当一个以太网包含的计算机太多时，往往会带来两个缺点。
+
+首先，使用交换机的星形以太网仍然支持发送广播帧。在交换机的交换表的建立过程中要使用许多广播帧。我们经常使用的 ARP 和 DHCP 协议（这将在第4章中讲到），也都要在以太网中传输很多的广播帧。如果网络的配置出了一些差错，就有可能发生广播帧在网络中无限制地兜圈子的情况（如\CNFigRef{3-24}所示那样），形成“广播风暴”，使整个网络瘫痪。
+
+其次，一个单位的以太网往往为好几个下属部门所共享。但有些部门的信息是需要保密的（例如，财务部门或人事部门）。许多部门共享一个局域网对信息安全不利。
+
+如果使每一个小部门各拥有自己较小的局域网，那么不但可使局域网的广播域范围缩小，同时也提高了局域网的安全性。在以太网交换机出现后，我们可以很方便灵活地建立\CNBlueText{虚拟局域网 VLAN (Virtual LAN)}。这样就把一个物理上较大的局域网在逻辑上分割成一些较小的局域网，而每一个局域网是一个较小的广播域。
+
+IEEE 802.1Q 标准指出，虚拟局域网 VLAN 是由一些局域网网段构成的与物理位置无关的逻辑组，而这些网段具有某些共同的需求。每一个 VLAN 的帧都有一个明确的标识符，指明发送这个帧的计算机属于哪一个 VLAN。
+
+可见虚拟局域网只是局域网\CNBlueText{给用户提供的一种服务}，而\CNBlueText{并不是一种新型局域网}。
+
+802.1Q 标准定义了虚拟局域网帧格式：在以太网的帧中，在首部源地址的后面插入一个

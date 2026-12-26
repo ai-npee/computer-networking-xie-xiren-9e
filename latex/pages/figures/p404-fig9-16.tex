@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=.95cm,y=.93cm,draw=CNBlue,>=Stealth,font=\fontsize{7.2bp}{8.1bp}\selectfont]
+\draw[fill=CNLight!70](0,0)rectangle(1.8,3.7);\node[above] at(.9,3.72){可编程解析器};
+\foreach \n/\x/\y in {a/.52/3,b/1.2/2.33,c/.51/1.57,d/1.24/.65}{\node[draw=CNBlue,circle,inner sep=2.3pt](\n)at(\x,\y){};}
+\draw[->](a.east)-|(b.north);\draw[->](a.south)--(c.north);\draw[->](c.east)-|(d.north);\draw[->](d.west) to[out=165,in=195,looseness=4] (d.south west);
+\draw[rounded corners=3mm](2.43,.05)rectangle(8.45,3.75);\node[above] at(5.4,3.75){可编程匹配-动作流水线};
+\foreach \x in {2.74,6.1}{\draw(\x,.22)rectangle(\x+2.12,3.55);\foreach \y in {.77,1.5,2.23,2.96}{\node[draw,fill=CNLight!55,align=center,minimum width=.75cm,inner sep=1pt]at(\x+.69,\y){匹配\\逻辑};\node[draw,fill=CNLight!45,align=center,inner sep=1pt]at(\x+1.61,\y){动作\\逻辑};}}
+\node at(5.45,3.14){$\cdots$};\foreach \x in {1.8,4.87,8.45}{\node[draw=CNBlue,anchor=west,fill=white,align=center,inner sep=.7pt]at(\x,1.81){元\\数\\据};\draw[->](\x+.28,1.81)--(\x+.60,1.81);}
+\draw(9.10,.08)rectangle(10.94,3.77);\node[above]at(10,3.77){可编程逆解析器};\foreach \y in {.58,1.35,2.12,2.89}{\draw(9.19,\y)rectangle(10.78,\y+.30);\draw(10.10,\y)--++(0,.30);\draw(10.47,\y)--++(0,.30);}
+\foreach \y in {.92,1.79,2.66}{\draw[->](-.85,\y)--(-.05,\y);\draw[->](10.96,\y)--(11.75,\y);}\node[above]at(-.56,1.79){分组};\node[above]at(11.44,1.79){分组};\end{tikzpicture}

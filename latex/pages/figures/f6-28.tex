@@ -1,0 +1,15 @@
+\par{\centering\begin{tikzpicture}[x=.83cm,y=.73cm,draw=CNBlue,font=\fontsize{8bp}{9bp}\selectfont,every node/.style={inner sep=.75pt,align=center}]
+\foreach \x/\y/\lab in {4.35/4.46/A,6.52/4.17/{},8.05/2.57/B,.53/1.04/{},2.98/.66/C,6.30/1.30/X}{
+\draw[fill=CNLight] (\x-.27,\y+.07) rectangle (\x+.27,\y+.44);
+\draw[fill=white] (\x-.21,\y+.14) rectangle (\x+.21,\y+.38);
+\draw[fill=CNBlue!35] (\x-.27,\y+.07)--(\x-.36,\y-.05)--(\x+.36,\y-.05)--(\x+.27,\y+.07)--cycle;
+\node[right] at (\x+.41,\y+.18){\lab};}
+\node at (.77,4.39){Napster 集中式\\目录服务器};
+\draw[fill=CNBlue!32] (.46,2.26) rectangle (1.08,3.65);\draw[fill=CNBlue!13] (.46,2.26)--(.24,2.50)--(.24,3.77)--(.46,3.65)--cycle;
+\foreach \y in {2.4,2.62,2.84,3.06,3.28,3.50}{\draw (.53,\y) rectangle (1.0,\y+.10);}
+\draw[->] (5.93,1.50)--(1.16,2.63) node[midway,above,sloped]{谁有文件 MP3\#};
+\draw[->] (1.15,2.50)--(5.94,1.34) node[midway,below,sloped]{A 有，B 有，C 有};
+\draw[->] (6.47,1.75)--(4.56,4.47) node[midway,above,sloped]{请求文件 MP3\#};
+\draw[->,line width=2.4pt] (4.42,4.12)--(6.07,1.77) node[midway,sloped,fill=CNLight,inner sep=1.7pt]{MP3\#};
+\foreach \x/\y/\i in {5.73/1.68/1,1.29/2.21/2,6.65/1.76/3,4.22/4.13/4}{\node[circle,fill=CNBlue,text=white,inner sep=.7pt,font=\fontsize{6bp}{7bp}\selectfont] at (\x,\y){\i};}
+\end{tikzpicture}\par}

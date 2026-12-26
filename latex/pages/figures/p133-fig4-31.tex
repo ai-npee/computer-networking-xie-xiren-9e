@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{8bp}{9.6bp}\selectfont,line width=.4pt]
+\node[above left] at(-1,26){位};
+\foreach \x in {0,32,40,48,56,64,96,127}\node[above] at(\x,26){\x};
+\foreach \n/\y in {32/22,40/17.8,48/13.6,56/9.4,64/5.2,96/1}{
+\draw (0,\y) rectangle (128,\y+4.2);
+\draw[fill=CNLight!75] (\n,\y) rectangle (\n+32,\y+4.2);
+\node at(\n*.5,\y+2.1){\n\ 位前缀};\node at(\n+16,\y+2.1){32位IPv4地址};
+\ifnum\n<96\relax \pgfmathtruncatemacro{\suffix}{96-\n}
+\node at(80+.5*\n,\y+2.1){\suffix\ 位后缀};\fi}
+\end{tikzpicture}

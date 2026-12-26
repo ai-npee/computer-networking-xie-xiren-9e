@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,line width=.5pt,font=\fontsize{7.2bp}{8.3bp}\selectfont]
+\draw[fill=CNLight!50,draw=CNBlue,rounded corners=5mm](0,0) rectangle(130,46);
+\foreach \x/\y/\a/\b in {26/21/22.5/18.8,69.5/31.7/23.2/13.5,70.5/9.5/23.8/8.5,109.5/21.5/18/19.2}{\draw[draw=CNBlue,fill=white](\x,\y) ellipse[x radius=\a mm,y radius=\b mm];}
+\node at(15,42.5){自治系统AS};\node at(70,41.6){主干区域0.0.0.0};\node at(25.5,5.8){区域0.0.0.1};\node at(71,3.5){区域0.0.0.2};\node at(111,7){区域0.0.0.3};
+\foreach \n/\x/\y in {1/28/34,2/18.5/20,3/47/29,4/70/18.2,5/74.5/26,6/80.7/36,7/92.3/27.8,8/71.5/9.8,9/118/25.1}{\coordinate (r\n) at(\x,\y);}
+\foreach \n/\x/\y in {1/13/28.7,2/37/22.4,3/27/13,4/61/27.1,5/70.5/34.5,6/57/11,7/85/12.5,8/112/35.5,9/105.5/24,10/112/13}{\coordinate (n\n) at(\x,\y);}
+\foreach \s/\t in {n1/r1,r1/n2,n2/r2,r2/n3,n2/r3,r3/n4,n4/r5,r3/n5,n5/r6,r6/r5,r5/r7,r5/r4,r4/n7,n7/r8,r8/n6,r7/n9,n9/r9,r9/n8,r9/n10}{\draw[CNBlue](\s)--(\t);}
+\draw[->,CNBlue,line width=.8mm](r6)--(86.3,48.2);\node[above] at(86.3,48.2){至其他自治系统};
+\foreach \n in {1,...,10}\node[cloud,cloud puffs=9,cloud ignores aspect,aspect=1.65,draw=CNBlue,fill=CNLight!25,minimum width=9mm,minimum height=5.5mm,inner sep=0pt] at(n\n){};
+\foreach \n/\pos/\anc in {1/left/west,2/left/west,3/above left/north west,4/above left/north west,5/above left/north west,6/right/east,7/above left/north west,8/above/north,9/above right/north east}{\node[ellipse,draw=CNBlue,fill=CNNode,text=white,inner sep=.5mm] (rr\n) at(r\n){$\leftrightarrows$};\node[\pos,inner sep=.2mm] at(rr\n.\anc){$\mathrm R_{\n}$};}
+\end{tikzpicture}

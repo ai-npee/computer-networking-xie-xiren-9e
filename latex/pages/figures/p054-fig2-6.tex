@@ -1,0 +1,44 @@
+\resizebox{.95\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{7.9bp}{9.3bp}\selectfont,>=Stealth]
+\foreach\s in{0,4.3}{
+\begin{scope}[xshift=\s cm]
+\filldraw[draw=CNBlue,fill=CNLight](0,3.65)rectangle(1.10,4.10);
+\foreach\k/\dy in{0/.70,1/.20,2/-.25,3/-.80}{
+\draw[CNBlue,line width=1.35pt]plot[domain=0:2.08,samples=100](1.1+\x,{3.875+\dy*\x/2.08+.065*sin(360*3.2*\x)});
+\draw[CNBlue!72,line width=1.35pt]plot[domain=0:2.08,samples=100](1.1+\x,{3.875+\dy*\x/2.08-.065*sin(360*3.2*\x)});
+}
+\node at(1.02,4.83){带绝缘层的铜线};\draw[CNBlue,->](1.40,4.66)--(2.04,4.29);
+\node at(.18,3.17){PVC 套层};\draw[CNBlue,->](.31,3.39)--(.66,3.65);
+
+\end{scope}}
+% F/UTP的整体铝箔和接地线
+\filldraw[draw=CNBlue,fill=CNBlue!62](4.3,3.65)rectangle(5.4,4.10);
+\draw[CNBlue,fill=CNLight,rounded corners=1pt](5.12,3.56)rectangle(5.55,4.17);
+\node at(5.83,3.16){铝箔屏蔽层};\draw[CNBlue,->](5.58,3.35)--(5.32,3.61);
+\draw[CNBlue](5.49,3.61)--(7.44,3.05)node[anchor=west]{接地线};
+% 绞合度不同
+\foreach\y/\freq/\lab in{4.40/1.2/3 类线,3.57/3.5/5 类线}{
+\node[above]at(10.2,\y+.10){\lab};
+\draw[CNBlue,line width=1.5pt]plot[domain=0:3.52,samples=150](8.45+\x,{\y+.085*sin(360*\freq*\x)});
+\draw[CNBlue!65,line width=1.5pt]plot[domain=0:3.52,samples=150](8.45+\x,{\y-.085*sin(360*\freq*\x)});
+}
+\node[below]at(10.2,2.82){(c) 不同的绞合度的双绞线};
+\node[below]at(1.55,2.82){(a) 无屏蔽双绞线 UTP};
+\node[below]at(5.85,2.82){(b) 屏蔽双绞线 STP (F/UTP)};
+\begin{scope}[yshift=-.65cm]
+% 横截面，整条铝箔/单对铝箔分别表示。
+\foreach\x/\all/\pairs in{3.53/1/0,6.12/0/1,8.71/1/1}{
+\begin{scope}[xshift=\x cm]
+\filldraw[draw=CNBlue,fill=CNLight,line width=1pt](0,1.43)circle(1.04);
+\ifnum\all=1\draw[CNBlue,thick](0,1.43)circle(.94);\fi
+\foreach\a in{0,90,180,270}{
+\pgfmathsetmacro{\xx}{.50*cos(\a)}\pgfmathsetmacro{\yy}{1.43+.50*sin(\a)}
+\filldraw[fill=CNNode,draw=CNBlue](\xx,\yy)circle(.27);
+\ifnum\pairs=1\draw[CNBlue,thick](\xx,\yy)circle(.32);\fi
+}
+\end{scope}}
+\node at(3.53,2.66){F/UTP};\node at(6.12,2.66){U/FTP};\node at(8.71,2.66){F/FTP};
+\node[align=center]at(4.80,.24){铝箔\\屏蔽层};\draw[CNBlue,->](4.57,.56)--(4.32,.87);
+\node[align=center]at(7.39,.24){铝箔\\屏蔽层};\draw[CNBlue,->](7.11,.60)--(6.66,.90);\draw[CNBlue,->](7.66,.60)--(8.28,.93);
+\node[below]at(6.12,-.12){(d) 三种不同类型的 10GBASE-T 电缆};
+\end{scope}
+\end{tikzpicture}}

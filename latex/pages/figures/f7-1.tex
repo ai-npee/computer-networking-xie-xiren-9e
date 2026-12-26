@@ -1,0 +1,17 @@
+\par{\centering\begin{tikzpicture}[x=1.05cm,y=.64cm,draw=CNBlue,font=\fontsize{7}{8}\selectfont,p/.style={draw=CNBlue,circle,fill=white,inner sep=2pt},a/.style={ellipse,draw=CNBlue,fill=CNNode,minimum width=3.8mm,minimum height=1.4mm,inner sep=0pt}]
+\fill[CNLight] (2.24,0)rectangle(10.15,.58);
+\draw[dashed] (0,0) rectangle(10.15,2.84) (0,.58)--(10.15,.58);
+\foreach \i in {1,2,3,4}{\draw[dashed] (2.24*\i,.58)--(2.24*\i,2.84);}
+\draw[dashed] (2.24,0)--(2.24,.58);
+\foreach \i in {0,1,2,3}{\begin{scope}[shift={(2.24*\i,0)}]
+\node[p] (s\i) at (.42,1.92){};\node[above] at (.42,2.0){源点};
+\node[p] (d\i) at (1.70,1.92){};\node[above] at (1.70,2.0){终点};
+\end{scope}}
+\node[a] (a0) at (1.02,1.13){};\draw[->] (s0)--(d0);\draw[->] (.69,1.92)to[bend left=22](a0);
+\node at (1.67,.95){截获};
+\node[a] (a1) at (3.34,1.14){};\draw[->] (s1)to[bend left=18](a1);\draw[->] (a1)to[bend left=18](d1);\node at (4.05,.92){篡改};
+\node[a] (a2) at (5.49,1.14){};\draw[->] (a2)to[bend left=18](d2);\node[align=center] at (6.22,1.10){恶意\\软件};
+\foreach \j in {0,1,2,3}{\node[a] (a3\j) at (7.24+.22*\j,1.15-.05*\j){};\draw[->] (a3\j)--(d3);}
+\node[align=center] at (8.60,1.07){拒绝\\服务};
+\node at (9.57,1.66){$\cdots$};\node at (1.12,.29){被动攻击};\node at (6.12,.29){主动攻击};
+\end{tikzpicture}\par}

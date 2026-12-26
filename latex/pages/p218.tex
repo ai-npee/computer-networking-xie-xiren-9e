@@ -1,0 +1,21 @@
+\CNPage{218}
+\providecommand{\CNARQstep}[1]{\tikz[baseline=(d.base)]\node[circle,fill=CNBlue,text=white,inner sep=.4pt,font=\normalfont\bfseries\fontsize{6.4bp}{6.4bp}\selectfont,minimum size=8bp](d){#1};}
+\noindent 拥塞窗口减小到$\mathrm{cwnd}=1\ \mathrm{MSS}$（\CNFigRef{5-22}中的\CNARQstep{3}），开始执行慢启动算法。这样就缓解了网络拥塞。
+
+另一种情况则是网络并没有出现拥塞，个别报文段因传输出现差错被丢弃。这时只需重传丢失的报文段，而不必进入慢启动阶段，把拥塞窗口减小到1 MSS。
+
+\CNBlueText{快重传算法}要求接收方在收到报文段后\CNBlueText{立即发送确认}，即使收到了\CNBlueText{失序的报文段}也要立即发出对已收到的报文段的\CNBlueText{重复确认}。\CNFigRef{5-23}表示，接收方收到$\mathrm M_1$后发送确认$\mathrm M_1$。现假定接收方以后未收到$\mathrm M_2$但却收到了$\mathrm M_3$。按照快重传算法，接收方\CNBlueText{必须立即发送重复确认$\mathrm M_1$}。发送方接着发送$\mathrm M_4$和$\mathrm M_5$。接收方在收到后仍然再次分别发送重复确认$\mathrm M_1$。这样，发送方共收到3个重复确认$\mathrm M_1$。快重传算法规定，若发送方\CNBlueText{一连收到3个重复确认}，就立即\CNBlueText{快重传}丢失的$\mathrm M_2$。快重传$\mathrm M_2$通常要比超时重传$\mathrm M_2$节省不少等待时间。
+
+{\centering\resizebox{.64\linewidth}{!}{\input{pages/figures/p229-fig5-23}}\par}
+\CNFigCaption{5-23}{快重传的示意图}
+最早的TCP Tahoe就只有上述的3个算法。后来TCP Reno增加了与快重传算法配合使用的\CNBlueText{快恢复}算法。下面是快恢复算法的要点。
+
+在\CNFigRef{5-22}中的点\CNARQstep{2}若发送方一连收到3个重复确认（\CNFigRef{5-22}中的3 ACK），发送方知道现在只是丢失了个别报文段，网络并未发生拥塞。于是在快重传后就接着调整慢启动门限值，仍然是使ssthresh等于当前拥塞窗口值的一半，即$\mathrm{ssthresh}=\dfrac{\mathrm{cwnd}}{2}=12\ \mathrm{MSS}$。然后就执行快恢复算法，并调整拥塞窗口$\mathrm{cwnd}=\mathrm{ssthresh}+3\ \mathrm{MSS}=15\ \mathrm{MSS}$（见\CNFigRef{5-22}中的\CNARQstep{4}）。加上3 MSS的理由是：发送方收到3个重复确认，表明已有3个报文段离开了网络，进入接收方的TCP缓冲区。可见网络中已减少了3个报文段，因此可以把拥塞窗口增加3 MSS。
+
+快恢复算法规定，每收到一个重复确认，拥塞窗口cwnd就增加1 MSS。但如果收到了新的确认，就要把拥塞窗口cwnd设置为慢启动门限值ssthresh，然后执行拥塞避免算法。
+
+以上所介绍的TCP拥塞控制机制，可以使用\CNFigRef{5-24}所示的有限状态机来描述。
+
+以上所述的拥塞控制又称为AIMD (Additive Increase Multiplicative Decrease)拥塞控制。这是因为在拥塞控制中，有一段\CNBlueText{加法增大AI}（即拥塞避免阶段）和另一段\CNBlueText{乘法减小MD}（即收到3个重复确认后ssthresh减半）。
+
+上面介绍的TCP Reno有一个较大的缺点：如果在一个发送窗口内出现了多个报文段丢失，那么就会出现多次减小拥塞窗口的情况，导致传输性能下降。为此，出现了更新的拥塞控制版本TCP NewReno。这个版本在快恢复阶段引入了“部分ACK”的概念。在收到部分ACK时不会退出快恢复阶段，而是继续发送下一个未确认的报文段，直到所有丢失的报文段都被确认。因此，TCP NewReno在一个RTT内只会把拥塞窗口减小一次，不管有多少个报文段丢失。在现代网络中，TCP NewReno的表现通常优于TCP Reno。

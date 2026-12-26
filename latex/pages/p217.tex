@@ -1,0 +1,15 @@
+\CNPage{217}
+\providecommand{\CNARQstep}[1]{\tikz[baseline=(d.base)]\node[circle,fill=CNBlue,text=white,inner sep=.4pt,font=\normalfont\bfseries\fontsize{6.4bp}{6.4bp}\selectfont,minimum size=8bp](d){#1};}
+\noindent 拥塞窗口$\mathrm{cwnd}=1\ \mathrm{MSS}$，发送方发送第1个报文段$\mathrm M_1$。经过1 RTT后，发送方收到了接收方对$\mathrm M_1$的确认，拥塞窗口增加1 MSS，因此现在$\mathrm{cwnd}=2\ \mathrm{MSS}$，发送方发送$\mathrm M_2\sim\mathrm M_3$。接收方收到这两个报文段后，接连发送两个确认。再经过一个往返时延RTT后，发送方的拥塞窗口cwnd就增大到4 MSS，发送方发送$\mathrm M_4\sim\mathrm M_7$共4个报文段。这样，再经过一个往返时延RTT后，拥塞窗口cwnd就增大到8 MSS，发送方发送$\mathrm M_8\sim\mathrm M_{15}$共8个报文段。\CNFigRef{5-21}为了说明慢启动后拥塞窗口增长的情况，把RTT都画成了理想的固定长度。在实际互联网中的流量是时刻在变化的，因此每个报文段经历的往返时延RTT都应当是不同的数值。
+
+{\centering\resizebox{.72\linewidth}{!}{\input{pages/figures/p228-fig5-21}}\par}
+\CNFigCaption{5-21}{发送方每收到1个对新报文段的确认就把拥塞窗口加1 MSS}
+由此可见，慢启动的“慢”并非指cwnd的增长速率慢，而是指在TCP开始发送报文段时，只发送1 MSS的数据，以试探网络拥塞情况，然后再逐渐增大cwnd（\CNFigRef{5-22}）。这比一开始就把大量报文段注入网络中要“\CNBlueText{慢得多}”。这对防止网络出现拥塞是非常有利的。
+
+\CNFigRef{5-22}是拥塞窗口cwnd（单位为MSS）与往返时延RTT的关系。当拥塞窗口cwnd增长到慢启动门限值$\mathrm{ssthresh}=16\ \mathrm{MSS}$时（\CNFigRef{5-22}中的\CNARQstep{1}），就执行\CNBlueText{拥塞避免}算法，即每经过一个往返时延RTT，发送方的拥塞窗口cwnd就增加1 MSS，而不是像慢启动阶段那样加倍增长。请注意，“拥塞避免”并非完全避免拥塞，而是让拥塞窗口增长得缓慢些，\CNBlueText{使网络不容易出现拥塞}。
+
+{\centering\resizebox{.87\linewidth}{!}{\input{pages/figures/p228-fig5-22}}\par}
+\CNFigCaption{5-22}{拥塞控制的慢启动、拥塞避免、快重传和快恢复算法}
+RFC 5681在拥塞避免阶段有详细的算法确保拥塞窗口cwnd缓慢增长，具体的算法这里从略。RFC 5681还规定，在每个RTT内，拥塞窗口cwnd的增量不能超过1 MSS。在\CNFigRef{5-22}中画出的拥塞避免阶段取了cwnd增长的上限，每经过一个RTT，cwnd的数值加1 MSS。
+
+当拥塞窗口$\mathrm{cwnd}=24\ \mathrm{MSS}$时，假定网络出现报文段丢失（\CNFigRef{5-22}中的\CNARQstep{2}）。这可能有两种不同情况。一种情况是网络出现了拥塞，引起超时重传。于是触发慢启动，慢启动就把门限值设置为当时拥塞窗口的一半，即$\mathrm{ssthresh}=\dfrac{\mathrm{cwnd}}{2}=\dfrac{24}{2}=12\ \mathrm{MSS}$，同时把

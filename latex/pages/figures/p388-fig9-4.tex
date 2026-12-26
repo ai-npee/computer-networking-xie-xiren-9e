@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1.04cm,y=.84cm,font=\fontsize{8bp}{9.2bp}\selectfont,>=Stealth,box/.style={draw=CNBlue,rounded corners=2pt,fill=white,align=center,inner sep=2pt},layer/.style={draw=CNBlue,rounded corners=7pt,fill=CNLight!56},rtr/.style={draw=CNBlue,fill=CNNode,ellipse,minimum width=5.4mm,minimum height=2.2mm,inner sep=0pt,font=\fontsize{5.6bp}{6bp}\selectfont,text=white}]
+\draw[layer](0,4.44)rectangle(8.25,6.65);\draw[layer](0,2.46)rectangle(8.25,3.91);
+\node[left]at(-.27,5.53){应用平面};\node[left]at(-.27,3.23){控制平面};\node[left]at(-.27,1.3){数据平面};
+\node at(.89,5.64){网络应用};
+\foreach\x/\lab in{2.5/1,4.43/2,7.21/{$n$}}{\node[box]at(\x,6.1){网络\\应用\lab};}
+\node at(5.87,6.08){$\cdots\cdots$};
+\newcommand{\cnView}[3]{\begin{scope}[shift={(#1,#2)},scale=#3]\draw[CNBlue,fill=white](-.8,0)..controls(-1.1,.22)and(-.59,.48)..(-.36,.43)..controls(-.1,.73)and(.17,.66)..(.42,.48)..controls(1.03,.49)and(1.08,.19)..(.82,.05)..controls(1.06,-.35)and(.44,-.45)..(.12,-.35)..controls(-.29,-.59)and(-.78,-.41)..(-.8,0)--cycle;
+\draw[CNBlue](-.58,.08)--(-.16,.38)--(.53,.13)--(.13,-.13)--(-.58,.08) (-.16,.38)--(.13,-.13);
+\foreach\u/\v in{-.58/.08,-.16/.38,.53/.13,.13/-.13}{\filldraw[draw=CNBlue,fill=CNNode](\u,\v) ellipse[x radius=.08,y radius=.035];}\end{scope}}
+\cnView{2.48}{5.04}{.75}\cnView{4.44}{5.04}{.75}\cnView{7.21}{5.04}{.69}
+\node[align=center]at(5.93,5.06){抽象网\\络视图};
+\draw[CNBlue,<->,line width=1pt](4.16,4.43)--(4.16,3.93);\node[right]at(4.28,4.17){北向接口};
+\node[align=center]at(.93,3.18){网络操作系统\\(SDN控制器)};
+\foreach\x/\lab in{2.43/{拓扑\\发现},3.55/{路由\\计算},4.61/{$\cdots\cdots$}}{\node[box,minimum height=6.6mm]at(\x,3.15){\lab};}\cnView{6.03}{3.13}{.94}
+\node[align=center]at(7.45,3.16){全局网\\络视图};
+\draw[CNBlue,rounded corners=13pt](1.05,.03)..controls(.35,.21)and(.63,.49)..(1.03,.58)..controls(.43,.81)and(1.20,1.47)..(2.00,1.24)..controls(2.23,1.8)and(2.95,1.86)..(3.39,1.60)..controls(3.95,1.98)and(4.75,1.80)..(4.98,1.49)..controls(5.73,1.88)and(6.48,1.78)..(6.58,1.28)..controls(7.24,1.23)and(7.50,.86)..(6.97,.68)..controls(7.47,.26)and(6.93,.04)..(6.20,.07)..controls(6.07,-.24)and(5.52,-.35)..(4.97,-.18)..controls(4.65,-.54)and(3.97,-.40)..(3.72,-.30)..controls(3.19,-.62)and(2.38,-.45)..(2.14,-.25)..controls(1.58,-.4)and(.94,-.18)..(1.05,.03);
+\foreach\k/\u/\v in{a/1.80/.53,b/3.15/.08,c/4.02/1.32,d/5.14/.38,e/6.47/.74}{\node[rtr](\k)at(\u,\v){$\leftrightarrow$};\draw[CNBlue,dashed,<->](\k.north)--(\u,2.45);}
+\foreach\a/\b in{a/b,a/c,b/c,b/d,c/d,c/e,d/e}{\draw[CNBlue](\a)--(\b);}\node[align=center]at(7.38,1.98){南向接口\\(OpenFlow)};
+\end{tikzpicture}

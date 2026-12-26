@@ -1,0 +1,11 @@
+\par{\centering\begin{tikzpicture}[x=1.04cm,y=.65cm,font=\fontsize{7}{8}\selectfont,frame/.style={draw=CNBlue,fill=white,inner sep=2pt},a/.style={draw=CNBlue,->,>=latex},num/.style={circle,fill=CNBlue,text=white,inner sep=.7pt,font=\fontsize{5.5}{5.5}\selectfont}]
+\node at (0,6.2){A};\node at (9.50,6.2){B};\node[frame] at (4.92,6.32){Kerberos：AS\quad TGS};
+\draw[a](0,5.98)--(0,-.18)node[below]{$t$};\draw[CNBlue](4.37,6.06)--(4.37,4.30);\draw[CNBlue](5.52,6.06)--(5.52,2.35);\draw[a](9.50,5.98)--(9.50,-.18)node[below]{$t$};
+\draw[a](0,5.71)--node[frame]{A}(4.37,5.71);
+\draw[a](4.37,4.65)--node[frame]{$K_{\rm A}$：$K_{\rm S}$，\tikz[baseline=(k.base)]\node[draw=CNBlue,fill=CNLight,inner sep=1pt](k){$K_{\rm TG}$：A, $K_{\rm S}$};}(0,4.65);
+\draw[a](0,3.56)--node[frame]{$K_{\rm S}$：$T$，B，\quad $K_{\rm TG}$：A, $K_{\rm S}$}(5.52,3.56);
+\draw[a](5.52,2.46)--node[frame]{$K_{\rm S}$：B, $K_{\rm AB}$，\quad $K_{\rm B}$：A, $K_{\rm AB}$}(0,2.46);
+\draw[a](0,1.36)--node[frame]{$K_{\rm AB}$：$T$，\quad $K_{\rm B}$：A, $K_{\rm AB}$}(9.50,1.36);
+\draw[a](9.50,.27)--node[frame]{$K_{\rm AB}$：$T+1$}(0,.27);
+\foreach \x/\y/\n in {.17/5.92/1,4.18/4.88/2,.17/3.79/3,5.32/2.69/4,.17/1.60/5,9.30/.50/6}{\node[num] at (\x,\y){\n};}
+\end{tikzpicture}\par}

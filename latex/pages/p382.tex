@@ -1,0 +1,23 @@
+\CNPage{382}
+{\centering\input{pages/figures/p393-fig9-8.tex}\CNFigCaption{9-8}{OpenFlow流表项结构演进示意}\par}
+以OpenFlow 1.5为例，其流表项各个部分的含义如下。
+
+(1) \CNBlueText{匹配字段(match fields)}　用于匹配分组的规则，包括入端口（分组进入交换机的端口）、分组首部字段（如Ethernet, IP, TCP/UDP等协议的首部字段）以及可选流水线字段等（如在多级流表结构中由前序流表传递的元数据）。
+
+(2) \CNBlueText{优先级(priority)}　定义流表项的匹配优先级。长度为16位，理论上共有$2^{16}$个优先级，数值越大，优先级越高，因此0表示最低优先级。
+
+(3) \CNBlueText{计数器(counters)}　用于统计与该流表项匹配的分组信息。OpenFlow定义了多种计数器，包括匹配的分组数量(packet\_count)、匹配的总字节数(byte\_count)、流表项的存活时间(duration)等。
+
+(4) \CNBlueText{指令(instructions)}　用于定义当分组匹配某个流表项后，交换机应如何处理该分组的控制逻辑，包括将一组动作写入动作集以供后续统一执行、立即执行一组动作、清除已有的动作集、对分组的元数据进行操作，以及将分组发送至后续流表进一步处理等。这些指令按优先级执行，共同决定了分组在多级流表流水线中的处理路径和最终行为，从而支持灵活、复杂的转发策略。
+
+OpenFlow的部分核心指令如下。
+
+\noindent\quad\CNBlueText{$\bullet$ apply\_actions}　立即执行一组动作（如转发、修改分组首部等）。\par
+\noindent\quad\CNBlueText{$\bullet$ write\_actions}　将动作合并到当前动作集中（延迟执行）。\par
+\noindent\quad\CNBlueText{$\bullet$ clear\_actions}　清除当前累积的动作集。\par
+\noindent\quad\CNBlueText{$\bullet$ write\_metadata}　修改元数据（metadata字段）。\par
+\noindent\quad\CNBlueText{$\bullet$ goto\_table}　跳转到指定流表。
+
+(5) \CNBlueText{超时时间(timeout)}　控制流表项的生命周期，包括\CNBlueText{空闲超时(idle timeout)}和\CNBlueText{硬超时(hard timeout)}两类，在空闲超时中，若流表项在指定时间内无匹配流量，则自动删除流表项；在硬超时中，无论流表项是否有匹配流量，在指定时间后都强制删除流表项。
+
+(6) \CNBlueText{cookie}　控制器为流表项分配的标识符，用于对流表项的修改、删除、统计等管理工作。该字段仅用于控制器内部逻辑标识。

@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,font=\fontsize{8bp}{9bp}\selectfont,line width=.45pt]
+\node[cloud,cloud puffs=10,cloud ignores aspect,aspect=1.4,draw=CNBlue,fill=CNLight!55,minimum width=31mm,minimum height=23mm] at(17,17){};\node at(9,17){$\mathrm{AS}_1$};
+\foreach \n/\x/\y in {2/57/24,3/58/10,4/76/17}{\coordinate(a\n) at(\x,\y);}
+\draw[CNBlue](24.1,23.5)--(a2)--(a4)--(a3)--(24.1,9.8);
+\foreach \n in {2,3,4}\node[cloud,cloud puffs=9,cloud ignores aspect,aspect=1.55,draw=CNBlue,fill=CNLight!55,minimum width=15mm,minimum height=9mm,inner sep=0pt] at(a\n){$\mathrm{AS}_{\n}$};
+\foreach \n/\y in {1/23.5,2/9.8}{\node[ellipse,draw=CNBlue,fill=CNNode,text=white,inner sep=.5mm](r\n) at(24.1,\y){$\leftrightarrows$};\node[left,inner sep=.15mm] at(r\n.west){$\mathrm R_{\n}$};}
+\draw[<->,CNBlue,dashed](r1.south)--(r2.north);\node at(18.9,17){iBGP};
+\draw[->,CNBlue,thick](r1.east).. controls(36,26) and(45,26)..(53.5,24.5);
+\draw[->,CNBlue,thick](r2.east).. controls(36,7) and(45,7)..(53.5,9.4);
+\node at(40,20.7){高速链路};\node at(40,12.0){低速链路};
+\node[draw=CNBlue](a) at(20,32){LOCAL-PREF = 300};\node[anchor=west] at(a.east){优先选择本地偏好值较高的BGP路由};\draw[->,CNBlue](a.south east)--(36,24.9);
+\node[draw=CNBlue](b) at(21,1){LOCAL-PREF = 200};\draw[->,CNBlue](b.north east)--(38.5,8);
+\end{tikzpicture}

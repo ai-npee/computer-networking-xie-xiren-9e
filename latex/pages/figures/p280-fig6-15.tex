@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1cm,y=.9cm,>=Stealth,font=\fontsize{9bp}{11bp}\selectfont,proto/.style={draw=CNBlue,rounded corners=4pt,minimum width=1.35cm,minimum height=.5cm},line/.style={CNBlue,->}]
+\draw[dashed,CNBlue](-3,2.1)rectangle(3.8,4.22);
+\node at(.4,4){应用层};
+\node[proto](sdp) at(-.9,3.35){SDP};\node[proto](sip)at(-.9,2.5){SIP};
+\node[proto,fill=CNLight](rtp) at(1.18,2.5){RTP};\node[proto](rtcp)at(2.96,2.5){RTCP};
+\node[left]at(sdp.west){会话描述};\node[left]at(sip.west){信令协议};
+\node at(1.18,3.45){音频/视频};\node[above]at(rtcp.north){服务质量};
+\draw[line](sdp)--(sip);
+\draw[draw=CNBlue,fill=white](.99,3.23)--(1.37,3.23)--(1.37,2.94)--(1.52,2.94)--(1.18,2.72)--(.84,2.94)--(.99,2.94)--cycle;
+\draw[CNBlue](-3,1.05)rectangle(3.8,1.65);\node at(.4,1.35){UDP};
+\foreach\n in{sip,rtp,rtcp}{\draw[line](\n.south)--(\n.south|-0,1.65);}
+\draw[CNBlue](-3,-.03)rectangle(3.8,.57);\node at(.4,.27){IPv4/IPv6};
+\fill[CNLight](-3,-1.4)rectangle(3.8,-.50);\node at(.4,-.95){底层网络};
+\draw[line](.4,1.05)--(.4,.57);\draw[line](.4,-.03)--(.4,-.50);
+\end{tikzpicture}

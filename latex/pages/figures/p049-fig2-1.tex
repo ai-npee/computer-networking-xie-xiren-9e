@@ -1,0 +1,14 @@
+\resizebox{.60\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{8.2bp}{9.5bp}\selectfont,>=Stealth]
+\draw[CNBlue,->](0,-1.08)--(0,1.15)node[left]{振幅};
+\draw[CNBlue,->](0,0)--(3.65,0)node[below]{$t$};
+\draw[CNBlue,thick]plot[domain=.16:2.92,samples=220,smooth](\x,{.96*exp(-2.05*(\x-1.55)^2)*sin(360*(2.4*\x+.18*\x*\x))});
+\node at(1.65,-1.43){(a)};
+\begin{scope}[xshift=5.1cm]
+\draw[CNBlue,->](0,-1.08)--(0,1.15)node[left]{振幅};
+\draw[CNBlue,->](0,0)--(3.65,0)node[below]{$t$};
+\foreach\i/\v in{0/0,1/1,2/0,3/0,4/1,5/0}{\node at(.23+.46*\i,.85){\v};\draw[CNBlue,thick](.46*\i,.62*\v)--({.46*(\i+1)},.62*\v);}
+\draw[CNBlue,thick](.46,0)--(.46,.62) (.92,.62)--(.92,0) (1.84,0)--(1.84,.62) (2.30,.62)--(2.30,0);
+\foreach\i in{0,...,5}{\draw[CNBlue,<->,thin](.46*\i,-.10)--({.46*(\i+1)},-.10);\draw[CNBlue,thin](1.38,-.83)--(.23+.46*\i,-.19);}
+\node at(1.38,-.91){码元};\node at(1.65,-1.43){(b)};
+\end{scope}
+\end{tikzpicture}}

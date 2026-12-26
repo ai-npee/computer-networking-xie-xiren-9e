@@ -1,0 +1,12 @@
+\resizebox{.64\linewidth}{!}{\begin{tikzpicture}[x=.72cm,y=1cm,font=\fontsize{8.2bp}{10bp}\selectfont]
+\foreach\y/\lab in{3.05/基带信号,2.15/调幅,1.25/调频,.35/调相}{\node[anchor=east]at(-.4,\y){\lab};}
+\foreach\i/\v in{0/0,1/1,2/0,3/0,4/1,5/1,6/1,7/0,8/0}{
+\node at(\i+.5,3.34){\v};
+\draw[CNBlue,thick](\i,2.91+\v*.34)--(\i+1,2.91+\v*.34);
+\draw[CNBlue,thick]plot[domain=0:1,samples=85](\i+\x,{2.15+\v*.30*sin(360*4*\x)});
+\pgfmathsetmacro{\freq}{2+2*\v}
+\draw[CNBlue,thick]plot[domain=0:1,samples=85](\i+\x,{1.25+.30*sin(360*\freq*\x)});
+\draw[CNBlue,thick]plot[domain=0:1,samples=75](\i+\x,{.35+.30*sin(360*2*\x+180*\v)});
+}
+\foreach\i in{1,2,4,7}{\draw[CNBlue,thick](\i,2.91)--(\i,3.25);}
+\end{tikzpicture}}

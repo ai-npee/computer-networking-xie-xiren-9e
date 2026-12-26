@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1cm,y=.7cm,font=\fontsize{7.0bp}{8.1bp}\selectfont,>=Stealth,router/.style={draw=CNBlue,ellipse,fill=CNLight,inner xsep=3pt,inner ysep=.8pt},endp/.style={circle,draw=CNBlue,fill=CNBlue,inner sep=1.5pt}]
+\foreach \n/\x/\y in {l/1.60/2.10,t/3.85/3.35,m/5.72/2.38,d/3.18/-.36,k/5.02/.66,r/7.06/.53}{\node[router](\n)at(\x,\y){FFD};}
+\node[router,fill=CNBlue!55](c)at(3.18,.93){FFD};
+\foreach \u/\v in {l/c,t/c,t/m,m/c,c/d,c/k,k/d,k/r}{\draw[CNBlue,<->,shorten <=.4pt,shorten >=.4pt](\u)--(\v);}
+\foreach \n/\x/\y/\v in {a/.24/2.95/l,b/1.65/3.23/l,e/.02/1.82/l,f/1.07/.83/l,g/2.76/1.92/l,h/7.04/1.70/r,i/8.40/1.17/r,j/8.10/-.27/r,o/6.08/-.07/r}{\node[endp](\n)at(\x,\y){};\draw[CNBlue,<->,thin](\n)--(\v);}
+\node[above]at(.24,3.0){RFD};\node[above]at(.01,1.88){端设备};\node[above right]at(1.65,2.15){路由器};\node[left]at(2.85,.91){协调器};
+\draw[CNBlue](7.78,1.90)rectangle(10.55,3.55);
+\foreach \y/\v in {3.27/协调器,2.74/路由器,2.18/端设备(RFD)}{\node[align=right,anchor=east]at(9.60,\y){\v};}
+\node[router,fill=CNBlue!55]at(10.04,3.27){FFD};\node[router]at(10.04,2.74){FFD};\node[endp]at(10.04,2.18){};
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=.91cm,y=.73cm,draw=CNBlue,font=\fontsize{8.2bp}{9.5bp}\selectfont,>=stealth]
+\draw (-.4,.35)--(-.4,1.67) (1.03,.35)--(1.03,1.67) (-.4,.35)--(1.03,.35);
+\foreach \y in {.53,.79,1.05,1.31}{\filldraw[fill=CNNode] (.315,\y)ellipse(.62 and .085);}
+\filldraw[fill=CNNode](-2.16,2.05)ellipse(.66 and .078);\draw[->,thick](-1.32,2.05)to[out=0,in=90](.315,1.44);
+\node[above]at(-1.70,2.05){注入漏桶的速率为每秒$r$个权标};
+\draw[rounded corners=1.5pt](1.09,1.67)--(1.23,1.67)--(1.23,.35)--(1.09,.35);\node[right=2pt,align=center]at(1.23,1.01){漏桶中最多\\装入$b$个权标};
+\node[draw=CNBlue,fill=white,diamond,aspect=1.4,inner sep=.6pt,align=center](d)at(.315,-.91){拿走\\权标};\draw[->](.315,.35)--(d.north);
+\draw(-3.18,-1.22)--(-1.46,-1.22)--(-1.46,-.58)--(-3.18,-.58);
+\foreach\x in{-2.46,-2.13,-1.8}{\draw(\x,-1.22)--(\x,-.58);}
+\draw[thick,->](-4.52,-.90)--(-2.76,-.90);\node[above]at(-4,-.9){分组到达};\node[above]at(-2.32,-.58){等待权标};\draw[->](-1.46,-.90)--(d.west);
+\node[draw,cloud,cloud puffs=9,cloud puff arc=105,minimum width=2.15cm,minimum height=1.05cm,inner sep=.5pt](c)at(4.6,-.91){互联网};
+\draw[->,thick](d.east)--(c.west)node[midway,above,align=center]{准许分组\\进入网络};
+\node at(.42,-2.30){在任何时间间隔$t$内准许进入网络的分组数不能超过$rt+b$};
+\end{tikzpicture}

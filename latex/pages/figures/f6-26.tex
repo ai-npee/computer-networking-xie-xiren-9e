@@ -1,0 +1,15 @@
+\par{\centering\begin{tikzpicture}[x=.91cm,y=.78cm,draw=CNBlue,font=\fontsize{8bp}{9bp}\selectfont,every node/.style={inner sep=1pt,align=center}]
+\draw (0,0) rectangle (7.8,5.90);\draw (0,1.84)--(7.8,1.84);
+\node[draw=CNBlue] at (1.28,5.58){主服务器进程};
+\node[circle,draw=CNBlue,double,minimum size=.87cm] (m) at (1.24,4.71){M};
+\foreach \x/\i in {3.17/1,4.80/2,6.37/3}{
+\node[circle,draw=CNBlue,fill=CNLight,minimum size=.67cm] (s\i) at (\x,3.00){S$_{\i}$};
+\draw[->,dashed] (m)--(s\i);\draw[<->] (s\i.south)--(\x,1.84);
+\draw[fill=CNBlue!40] (\x-.26,1.56) rectangle (\x+.26,1.84);
+\node at (\x,1.10){连接\\套接字};}
+\node[draw=CNBlue,fill=CNLight] at (4.66,3.92){从属服务器进程};
+\draw[->] (1.24,1.84)--(m.south);\draw[fill=CNBlue!40] (.98,1.56) rectangle (1.50,1.84);\node at (1.24,1.23){监听套接字};
+\draw[dashed] (2.46,0)--(2.46,1.84);
+\node at (1.25,.45){（原来的套接字）};\draw[<->] (2.85,.42)--(7.0,.42) node[midway,fill=white]{（新创建的套接字）};
+\foreach \y/\t in {3.82/{服务器\\应用进程},.95/操作系统}{\draw[<-] (7.83,\y)--(8.6,\y);\node[right] at (8.69,\y){\t};}
+\end{tikzpicture}\par}

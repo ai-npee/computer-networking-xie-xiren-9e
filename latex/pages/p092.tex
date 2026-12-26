@@ -1,0 +1,42 @@
+\CNPage{92}
+{\raggedleft\small 续表\par}
+{\fontsize{9bp}{12bp}\selectfont\renewcommand\arraystretch{1.1}\setlength\tabcolsep{4pt}
+\noindent\begin{tabularx}{\linewidth}{|p{28mm}|X|X|}
+\hline\rowcolor{CNLight}\centering 对比的方面&\centering 虚电路服务&\centering\arraybackslash 数据报服务\\\hline
+终点地址&仅在连接建立阶段使用，每个分组使用短的虚电路号&每个分组都有终点的完整地址，即IP地址\\\hline
+分组的转发&属于同一条虚电路的分组均按照同一路由进行转发&每个分组独立查找转发表进行转发\\\hline
+当节点出故障时&所有通过出故障的节点的虚电路均不能工作&出故障的节点可能会丢失分组，一些路由可能会发生变化\\\hline
+分组的顺序&总是按发送顺序到达终点&不保证按发送的顺序到达终点\\\hline
+端到端的差错处理和流量控制&可以由网络负责，也可以由用户主机负责&由用户主机负责\\\hline
+\end{tabularx}\par}
+
+\CNSubsection{4.1.2}{网络层中的重要协议}
+
+在网络层中，最重要的协议就是\CNBlueText{互联网协议 IP (Internet Protocol)}，它也是TCP/IP体系中两个最主要的协议之一[RFC 791, STD5]。本书在讲述各种协议的原理时，默认使用的就是IP协议的第4个版本IPv4。以后我们会经常省略版本号，就直接记为IP。在后面的4.5节我们再介绍IP协议新的版本IPv6（版本1～3和版本5都未曾使用过）。
+
+与IP协议配套使用的还有三个协议：
+\begin{itemize}[leftmargin=3em,label={\color{CNNode}\textbullet},itemsep=0pt,parsep=0pt,topsep=0pt]
+\item \CNBlueText{地址解析协议 ARP (Address Resolution Protocol)}
+\item \CNBlueText{互联网控制报文协议 ICMP (Internet Control Message Protocol)}
+\item \CNBlueText{互联网组管理协议 IGMP (Internet Group Management Protocol)}
+\end{itemize}
+\noindent\begin{minipage}[t]{.57\linewidth}\vspace{0pt}\setlength\parindent{2em}
+本来还有一个逆地址解析协议RARP (Reverse Address Resolution Protocol)，是和协议ARP配合使用的，但现在已被淘汰不使用了。
+
+\CNFigRef{4-2}画出了这三个协议和互联网协议IP的关系。在这一层中，ARP画在最下面\textsuperscript{1}，因为IP协议经常要使用这个协议。ICMP和IGMP画在这一层的上部，因为它们要使用IP协议。这三个协议将在后面陆续介绍。
+
+在讨论互联网协议IP之前，必须了解什么是虚拟互连网络。
+\end{minipage}\hfill
+\begin{minipage}[t]{.41\linewidth}\vspace{0pt}\centering
+\input{pages/figures/p103-fig4-2.tex}
+\CNFigCaption{4-2}{互联网协议IP及其配套协议}
+\end{minipage}
+\footnotetext[1]{\color{black}\normalfont\fontsize{8bp}{10.5bp}\selectfont 注：在互联网标准中，ARP被列入链路层协议[RFC 1122, STD3]，因此有些教科书就把ARP放在链路层中介绍[COME14][STEV94][KURO26]。但是ARP并不知道自己处在协议栈的哪一层。从程序调用的关系看，ARP实际上处于链路层和网络层之间[KOZI05]，但不少著名教材都是把ARP放在网络层中讲授的[TANE21][PETE21][FORO10][STAL14]。从教学的观点看，如果从协议的底层自下往上讲授，那么在学习链路层时就讲解ARP的工作原理，因涉及IP地址的转换，似不易理解。编者的意见是，既然协议ARP实际上处于链路层和网络层之间，从教学的角度考虑，对于自底层开始讲的教材，放在网络层讲述似较为方便。实际上，重要的是搞清ARP的工作原理，不必过于追究ARP属于哪一层。}
+
+\CNSubsection{4.1.3}{虚拟互连网络}
+
+我们知道，如果要在全世界范围内把数以亿计的大小网络都互连起来，并且使它们能够互相通信，那么这样的任务一定非常复杂。其中会遇到许多需要解决的问题，如：
+\begin{itemize}[leftmargin=3em,label={\color{CNNode}\textbullet},itemsep=0pt,parsep=0pt,topsep=0pt]
+\item 不同的寻址方案；
+\item 不同的最大分组长度；
+\end{itemize}

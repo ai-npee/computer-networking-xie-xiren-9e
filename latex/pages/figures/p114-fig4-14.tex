@@ -1,0 +1,62 @@
+\begin{tikzpicture}[x=.83cm,y=.65cm,font=\fontsize{7.7bp}{9.2bp}\selectfont,>=Stealth,align=center,line join=round]
+\tikzset{rt/.style={ellipse,draw=CNBlue,fill=CNNode,minimum width=.7cm,minimum height=.32cm,inner sep=1pt},call/.style={draw=CNBlue,rounded corners=2pt,fill=white,inner sep=2pt}}
+\foreach \x/\h in {0/1,12/2}{
+ \draw[CNBlue,fill=CNLight,rounded corners=2pt](\x-.34,1.2)rectangle++(.68,.62);\node at(\x,1.5){IP$_{\h}$};
+ \draw[CNBlue,fill=CNNode](\x-.5,.95)rectangle++(1,.25);
+ \draw[CNBlue,fill=CNLight](\x-.4,.95)--++(-.12,-.18)--++(1.04,0)--++(-.12,.18);
+ \node[above]at(\x,1.88){主机H$_{\h}$};
+ \draw[CNBlue,line width=.8bp](\x,.77)--(\x,0);\node[anchor=west]at(\x,.47){MAC$_{\h}$};
+}
+\foreach \x/\r/\u/\v in {3.85/1/3/4,8.15/2/5/6}{
+ \node[rt](r\r)at(\x,.95){};\draw[white]($(r\r)+(-.27,-.08)$)--++(.54,.16)($(r\r)+(-.27,.08)$)--++(.54,-.16);
+ \node[above]at(\x,1.27){路由器R$_{\r}$};
+ \draw[CNBlue,line width=.8bp](\x-.37,.8)--(\x-.63,.8)--(\x-.63,0) (\x+.37,.8)--(\x+.63,.8)--(\x+.63,0);
+ \node[left]at(\x-.63,.48){MAC$_{\u}$};\node[right]at(\x+.63,.48){MAC$_{\v}$};
+}
+\foreach \a/\b in {-0.3/3.4,4.3/7.7,8.6/12.5}{
+ \draw[CNBlue,line width=1.5bp](\a,0)--(\b,0)node[midway,below,inner sep=1.4pt]{局域网};}
+\node[call](ip)at(1.9,1.85){IP地址};\draw[CNBlue,->](ip.west)--(.31,1.5);
+\node[call](mac)at(1.9,.93){MAC地址};\draw[CNBlue,->](mac.west)--(.45,.47);
+\node at(6,-.93){(a) 网络配置};
+\begin{scope}[shift={(0,-3.03)}]
+\begin{scope}[on background layer]
+\node[cloud,cloud puffs=14,cloud puff arc=120,draw=CNBlue,fill=CNLight,aspect=4,minimum width=11.7cm,minimum height=2.9cm](cloud)at(6,-.55){};
+\end{scope}
+\foreach \x/\h in {0/1,12/2}{
+ \draw[CNBlue,fill=white](\x-.46,-2.65)rectangle(\x+.46,1.25);
+ \fill[CNLight](\x+.46,-2.65)--(\x+.72,-2.4)--(\x+.72,1.49)--(\x+.46,1.25)--cycle;
+ \draw[CNBlue](\x+.46,-2.65)--(\x+.72,-2.4)--(\x+.72,1.49)--(\x+.46,1.25) (\x+.72,1.49)--(\x-.2,1.49)--(\x-.46,1.25);
+ \foreach \y in {-.71,.10,.9}\draw[CNBlue](\x-.46,\y)--(\x+.46,\y);
+ \node[above]at(\x,1.53){主机H$_{\h}$};\node at(\x,-.42){IP$_{\h}$};\node at(\x,-2.42){MAC$_{\h}$};
+ \draw[CNBlue](\x,-2.65)--(\x,-3.08);
+}
+\draw[CNBlue,dashed,line width=1.5bp](.5,-.42)--(11.54,-.42);
+\foreach \x/\r/\i/\j in {3.85/1/3/4,8.15/2/5/6}{
+ \draw[CNBlue,fill=white](\x-.42,-.78)rectangle(\x+.42,.02);
+ \draw[CNBlue,fill=CNLight](\x+.42,-.78)--++(.26,.26)--++(0,.8)--++(-.26,-.26)--cycle;
+ \draw[CNBlue](\x+.42,.02)--++(.26,.26)--++(-.84,0)--++(-.26,-.26);
+ \node[above]at(\x,.3){路由器R$_{\r}$};\node[left]at(\x-.42,-.51){IP$_{\i}$};\node[right]at(\x+.68,-.51){IP$_{\j}$};
+ \draw[CNBlue,fill=white](\x-.42,-1.85)rectangle(\x+.42,-2.65);
+ \draw[CNBlue](\x-.42,-2.65)--(\x-.75,-2.65)--(\x-.75,-3.08) (\x+.42,-2.65)--(\x+.75,-2.65)--(\x+.75,-3.08);
+ \node[left]at(\x-.42,-2.41){MAC$_{\i}$};\node[right]at(\x+.42,-2.41){MAC$_{\j}$};
+}
+\foreach \x/\i in {1.2/1,5.35/2,9.4/3}{
+ \draw[CNBlue,fill=white](\x,-.3)rectangle++(1.75,.59);
+ \draw[CNBlue](\x+.75,-.3)--++(0,.59) (\x+1.25,-.3)--++(0,.59);
+ \node at(\x+1,.0){IP$_1$};\node at(\x+1.5,0){IP$_2$};\draw[CNBlue,->](\x+1.75,0)--++(.42,0);
+}
+\node[call](dg)at(2.1,1.41){IP数据报};\draw[CNBlue,->](dg.south west)--(1.92,.29);
+\node[call]at(6.0,1.56){表示：从IP$_1$到IP$_2$};
+\node[fill=white]at(7.35,-1.45){IP层上的虚拟IP网};
+\node[call](ipl)at(1.25,-1.03){IP地址};\draw[CNBlue,->](ipl.west)--(.35,-.47);
+\node[call](macl)at(1.25,-1.91){MAC地址};\draw[CNBlue,->](macl.west)--(.33,-2.33);
+\foreach \a/\b/\i/\j in {-0.5/3.4/1/3,4.35/7.7/4/5,8.65/12.55/6/2}{
+ \draw[CNBlue,line width=1.5bp](\a,-3.08)--(\b,-3.08);
+ \draw[CNBlue,fill=CNLight](\a,-3.35)rectangle++(3.25,-.52);
+ \draw[CNBlue](\a+1.45,-3.35)--++(0,-.52) (\a+2.35,-3.35)--++(0,-.52);
+ \node at(\a+1.9,-3.61){MAC$_{\i}$};\node at(\a+2.8,-3.61){MAC$_{\j}$};
+ \draw[CNBlue,->](\a+3.25,-3.61)--++(.36,0); \node[below]at(\a+1.63,-3.87){MAC帧};
+}
+\node at(6,-4.68){(b) 不同层次、不同区间的源地址和目的地址};
+\end{scope}
+\end{tikzpicture}

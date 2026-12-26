@@ -1,0 +1,30 @@
+\begin{center}\begin{tikzpicture}[font=\scriptsize,>=Stealth,x=1cm,y=.8cm]
+\foreach \x/\nn in {0/A,7.1/B}{
+\draw[CNBlue,thick] (\x,0) rectangle ++(2.65,2.7);
+\foreach \y in {.9,1.8}{\draw[CNBlue] (\x,\y)--++(2.65,0);}
+\node[above] at (\x+1.325,2.7){节点\nn};
+\draw[CNBlue,fill=CNLight] (\x+.65,2.0) rectangle ++(1.4,.43);\node at (\x+1.35,2.215){IP数据报};
+\draw[CNBlue] (\x+.4,1.11) rectangle ++(1.85,.43); \draw[CNBlue,fill=CNLight] (\x+.65,1.11) rectangle ++(1.35,.43);
+\node[left] at (\x+.38,1.33){帧};
+\draw[CNBlue] (\x+.4,.18) rectangle ++(1.85,.42);\node at (\x+1.325,.39){1010\ldots0110};
+}
+\foreach \y/\s in {2.25/网络层,1.35/数据链路层,.45/物理层}{\node[left] at (-.16,\y){\s};}
+\draw[CNBlue,thick,->](1.325,1.99)--node[right]{装入}(1.325,1.55);
+\draw[CNBlue,thick,->](1.325,1.11)--(1.325,.60);
+\draw[CNBlue,thick,->](8.425,.60)--(8.425,1.11);
+\draw[CNBlue,thick,->](8.425,1.55)--node[right]{取出}(8.425,2.0);
+\draw[CNBlue,thick,->] (2.65,.44)--(7.1,.44);
+\foreach \x/\h in {3.6/.18,3.8/.45,4/.22,4.2/.43,4.4/.22,4.6/.18,4.8/.44,5/.22,5.2/.44,5.4/.22,5.6/.18,5.8/.45}{\fill[CNNode] (\x,.51) rectangle ++(.11,\h);}
+\node[below] at (4.87,.41){链路上传送的是电信号或光信号};
+\node at (4.87,-.66){（a）三层简化模型};
+\begin{scope}[shift={(0,-2.3)}]
+\foreach \x/\nn in {0/A,7.1/B}{\draw[CNBlue] (\x,0) rectangle ++(2.65,.9); \node[above] at (\x+1.325,.9){节点\nn};}
+\node[left] at (-.16,.45){数据链路层};
+\draw[CNBlue,thick] (2.65,.14)--(7.1,.14);
+\foreach \x/\s in {2.45/发送,4.9/链路上传送的是帧,7.1/接收}{
+\node[draw=CNBlue,fill=CNLight,minimum width=.9cm,minimum height=.42cm](f) at (\x,.43){帧};
+\draw[CNBlue,->,thick] (f.east)--++(.48,0); \node[above] at (\x,.78){\s};}
+\node[below] at (4.87,.12){链路};
+\node at (4.87,-.54){（b）只考虑数据链路层};
+\end{scope}
+\end{tikzpicture}\end{center}

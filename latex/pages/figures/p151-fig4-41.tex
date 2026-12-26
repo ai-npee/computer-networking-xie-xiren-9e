@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,font=\fontsize{7bp}{8bp}\selectfont,line width=.4pt]
+\fill[CNLight!50](0,13) rectangle(130,29); \node at(8.5,20.8){正常情况}; \node[align=center] at(8.5,5.8){网$\mathrm{Net}_1$\\出现故障};
+\foreach \y in {6,20}{\draw[CNBlue](27,\y)--(121,\y);
+\foreach \x/\n in {28/1,73/2,119/3}{\node[cloud,cloud puffs=10,cloud ignores aspect,aspect=1.7,draw=CNBlue,fill=white,minimum width=16mm,minimum height=10mm,inner sep=0pt] at(\x,\y){网$\mathrm{Net}_{\n}$};}
+\foreach \x/\n in {50/1,96/2}{\node[ellipse,draw=CNBlue,fill=CNNode,text=white,inner sep=.7mm] at(\x,\y){$\leftrightarrows$};\node[above left,inner sep=.4mm] at(\x-3,\y+1.6){$\mathrm R_{\n}$};}}
+\draw[CNNode,line width=.65mm](20,0)--(36,12) (20,12)--(36,0);
+\node[draw=CNBlue,fill=white,inner sep=.4mm] (u) at(53,25.8){$\mathrm{Net}_1$, 1, 直接};
+\node[draw=CNBlue,fill=white,inner sep=.4mm] (v) at(91,25.8){$\mathrm{Net}_1$, 2, $\mathrm R_1$};
+\draw[->,CNBlue](u.east)--++(4,0);\draw[->,CNBlue](v.west)--++(-4,0);
+\foreach \x/\y/\n/\z in {56/8/1/64,56/4/3/64,89/8/2/82,89/4/4/82}{\node[circle,fill=CNBlue,text=white,inner sep=.2mm] (b\n) at(\x,\y){\n};\draw[->,CNBlue](b\n)--(\z,\y);}
+\node at(61,1){$\cdots$};
+\end{tikzpicture}

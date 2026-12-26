@@ -1,0 +1,52 @@
+\resizebox{.98\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{7.1bp}{8.3bp}\selectfont,>=Stealth]
+\foreach \x/\side/\app in{2.3/1/AP$_1$,11.8/2/AP$_2$}{
+\begin{scope}[xshift=\x cm]
+\node[above]at(.33,3.85){主机\side};
+\filldraw[fill=CNLight,draw=CNBlue](0,3.48)--(.12,3.62)--(.72,3.62)--(.58,3.48)--cycle;
+\draw[CNBlue,fill=white](0,3.03)rectangle(.58,3.48);
+\node at(.29,3.27){\app};
+\foreach \i/\y in{5/2.48,4/1.93,3/1.38,2/.83,1/.28}{
+\filldraw[fill=white,draw=CNBlue](0,\y)rectangle(.58,\y+.55);
+\filldraw[fill=CNLight,draw=CNBlue](.58,\y)--(.72,\y+.12)--(.72,\y+.67)--(.58,\y+.55)--cycle;
+\node[anchor=east]at(.54,{\y+.27}){\i};
+\ifnum\side=1 \draw[CNBlue,->,line width=.7pt](.13,{\y+.6})--(.13,{\y+.17});
+\else\draw[CNBlue,->,line width=.7pt](.13,{\y+.10})--(.13,{\y+.49});\fi
+}
+\end{scope}}
+\foreach \yy/\txt in{3.27/各层数据的单位,2.75/应用层：报文,1.65/网络层：分组,1.1/数据链路层：帧,.55/物理层：比特}{\node[anchor=east]at(2.0,\yy){\txt};\draw[CNBlue,thin](.08,{\yy-.13})--(2.2,{\yy-.13});}
+\node[anchor=east]at(2.0,2.28){传输层：报文段};\node[anchor=east]at(2.0,2.02){用户数据报};\draw[CNBlue,thin](.08,1.88)--(2.2,1.88);
+% 数据单元的形成，主机1和主机2上的相应层。
+\foreach \yy/\xa/\xb/\hh in{3.28/4.78/9.56/,2.75/4.37/9.15/H$_5$,2.20/3.96/8.74/H$_4$,1.65/3.55/8.33/H$_3$,1.10/3.14/7.92/H$_2$}{
+\pgfmathsetmacro{\datal}{6.0-\xa}
+\draw[CNBlue,densely dotted,<->](3.02,\yy)--(11.78,\yy);
+\draw[CNBlue,fill=white](\xa,{\yy-.19})rectangle(6.0,{\yy+.19});
+\draw[CNBlue,fill=white](\xb,{\yy-.19})rectangle(10.78,{\yy+.19});
+\ifx\hh\empty\node at({(\xa+6.0)/2},\yy){数据};\node at({(\xb+10.78)/2},\yy){数据};
+\else
+\draw[CNBlue](\xa+.40,{\yy-.19})--(\xa+.40,{\yy+.19});
+\draw[CNBlue](\xb+.40,{\yy-.19})--(\xb+.40,{\yy+.19});
+\node at(\xa+.20,\yy){\hh};\node at(\xb+.20,\yy){\hh};
+\node at({(\xa+.4+6.0)/2},\yy){数据};\node at({(\xb+.4+10.78)/2},\yy){数据};
+\fi
+}
+\draw[CNBlue,fill=white](6.0,.91)rectangle(6.40,1.29);\node at(6.20,1.10){T$_2$};
+\draw[CNBlue,fill=white](10.78,.91)rectangle(11.18,1.29);\node at(10.98,1.10){T$_2$};
+\node at(4.10,3.16){首部};\draw[CNBlue,->](4.3,3.10)--(4.53,2.91);
+\node at(6.16,1.54){尾部};\draw[CNBlue,->](6.19,1.44)--(6.20,1.29);
+% 路由器
+\node[above]at(7.14,1.93){路由器};
+\draw[CNBlue,fill=white](6.60,.28)rectangle(7.68,1.93);
+\draw[CNBlue](6.6,1.38)--(7.68,1.38) (6.6,.83)--(7.68,.83) (7.14,.28)--(7.14,1.38);
+\node at(6.78,1.67){3};\node at(6.77,1.10){2};\node at(7.31,1.10){2};\node at(6.77,.55){1};\node at(7.31,.55){1};
+\draw[CNBlue,->,line width=.60pt](6.98,.56)--(6.98,1.10);
+\draw[CNBlue,->,line width=.60pt](6.98,1.12)--(6.98,1.58)--(7.27,1.58);
+\draw[CNBlue,->,line width=.60pt](7.31,1.67)--(7.54,1.67)--(7.54,1.10);
+\draw[CNBlue,->,line width=.60pt](7.54,1.04)--(7.54,.56);
+\foreach\a/\z in{3.0/6.6,7.68/11.8}{
+\filldraw[fill=CNLight,draw=CNBlue](\a,.37)--(\z,.37)arc[start angle=-90,end angle=90,x radius=.08,y radius=.19]--(\a,.75)--cycle;
+\filldraw[fill=white,draw=CNBlue](\a,.56)ellipse(.08 and .19);
+\node at({(\a+\z)/2},.56){10100\quad 比特流\quad 110100};
+\node[below,align=center]at({(\a+\z)/2},.30){物理传输媒体\\电信号或光信号};
+\draw[CNBlue,->]({\z-.35},.56)--(\z+.05,.56);
+}
+\end{tikzpicture}}

@@ -1,0 +1,47 @@
+\CNPage{99}\gdef\CNChapterRun{第4章\quad 网络层}
+\CNTabCaption{4-3}{常用的 CIDR 地址块（表中的 $\mathrm{K}=2^{10}=1024$）}
+{\fontsize{9.0bp}{11.8bp}\selectfont\renewcommand\arraystretch{1.16}\setlength\tabcolsep{2.5pt}\centering
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}p{45mm}|}
+\hline
+\rowcolor{CNLight}网络前缀长度 & 点分十进制 & 包含的地址数 & 相当于包含分类的网络数\\\hline
+/13&255.248.0.0&512 K&8个B类或2048个C类\\\hline
+/14&255.252.0.0&256 K&4个B类或1024个C类\\\hline
+/15&255.254.0.0&128 K&2个B类或512个C类\\\hline
+/16&255.255.0.0&64 K&1个B类或256个C类\\\hline
+/17&255.255.128.0&32 K&128个C类\\\hline
+/18&255.255.192.0&16 K&64个C类\\\hline
+/19&255.255.224.0&8 K&32个C类\\\hline
+/20&255.255.240.0&4 K&16个C类\\\hline
+/21&255.255.248.0&2 K&8个C类\\\hline
+/22&255.255.252.0&1 K&4个C类\\\hline
+/23&255.255.254.0&512&2个C类\\\hline
+/24&255.255.255.0&256&1个C类\\\hline
+/25&255.255.255.128&128&1/2个C类\\\hline
+/26&255.255.255.192&64&1/4个C类\\\hline
+/27&255.255.255.224&32&1/8个C类\\\hline
+\end{tabularx}\par}
+从\CNTabRef{4-3}可看出，每一个CIDR地址块中的地址数都一定是2的整数次幂。除最后几行外，CIDR地址块都包含了\CNBlueText{多个}C类地址（即一个C类地址的 $2^n$ 倍，$n$ 是整数），因此在文献中有时称CIDR编址为“\CNBlueText{构造超网}”。
+
+使用CIDR的一个好处就是可以更加有效地分配IP地址，可根据客户的需要分配适当大小的CIDR地址块。然而在以前使用分类地址时，向一个部门分配IP地址，就只能以/8、/16或/24为单位来分配。这显然是很不灵活的。
+
+下面给出的三种前缀都是可以使用的，请注意其使用场合。
+
+\begin{itemize}[leftmargin=3em,label={\color{CNNode}\textbullet},itemsep=0pt,parsep=0pt,topsep=0pt]
+\item 前缀 $n=0$，所有32位都是0，即0.0.0.0。这用于\CNBlueText{默认路由}（见4.2.2节）。
+\item 前缀 $n=31$，这样的地址块只含有两个IP地址，其主机号分别为0和1。这样的地址块用于\CNBlueText{点对点链路}（见后面的第4小节）。
+\item 前缀 $n=32$，即32位IP地址都是前缀，没有指明主机号的位置。这样的地址用于\CNBlueText{主机路由}（见4.2.2节）。
+\end{itemize}
+\noindent\hspace{2em}\CNBlueText{(4)\ 不能接入互联网的地址}
+
+还有四个特殊地址块，其中的地址都不能接入互联网，见\CNTabRef{4-4}。
+
+\CNTabCaption{4-4}{不能接入互联网的地址块}
+{\fontsize{8.8bp}{11.0bp}\selectfont\renewcommand\arraystretch{1.12}\setlength\tabcolsep{2.25pt}\centering
+\begin{tabularx}{\linewidth}{|l|l|l|X|}
+\hline\rowcolor{CNLight}\centering 前缀&\centering 最小地址&\centering 最大地址&\centering\arraybackslash 名称\\\hline
+10.0.0.0/8&10.0.0.0&10.255.255.255&\multirow{3}{*}{私用地址(private-use)\quad [RFC 6890]}\\\cline{1-3}
+172.16.0.0/12&172.16.0.0&172.31.255.255&\\\cline{1-3}
+192.168.0.0/16&192.168.0.0&192.168.255.255&\\\hline
+169.254.0.0/16&169.254.0.0&169.254.255.255&链路本地地址(link local) [RFC 3927]\\\hline
+\end{tabularx}\par}
+\CNTabRef{4-4}中的前三个地址块仅能在专用网的内部使用（见后面的4.9.1节）。RFC文档把这三个地址名称定为private-use，即\CNBlueText{私用}地址\CNNote{注：private在互联网中常译为\CNBlueText{专用、私用}或\CNBlueText{私有}，目前尚无统一的标准译名。}或专用地址、私有地址。最后一个地址用于系统的IP

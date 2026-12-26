@@ -1,0 +1,27 @@
+\CNPage{263}
+\noindent \CNBlueText{(subtype)}，中间用“/”分开。
+
+MIME一直到现在还是草案标准。除了内容类型和子类型，MIME允许发件人和收件人自己定义专用的内容类型。但为避免可能出现的名称冲突，标准要求为专用的内容类型选择的名称以字符串 X-开始。后来陆续出现了几百个子类型，而且子类型的数目还在不断地增加。现在可以在网站上查出现有的MIME类型和子类型的名称，以及申请新的子类型的具体步骤[W-MEDIA-TYPE]。\CNTabRef{6-3}列出了MIME常用的内容类型、子类型举例及其说明\CNNote{注：GIF (Graphics Interchange Format), JPEG (Joint Photographic Expert Group) 和 TIFF (Tagged Image File Format)都是静止图像（如照片）格式的标准，前两者是压缩的；后者可以是压缩的，也可以是不压缩的。而 MPEG (Motion Picture Experts Group)是活动图像（如电影）的压缩标准，包括MPEG视频、MPEG音频和MPEG系统（视频音频同步）三个部分。QuickTime是苹果公司的媒体播放机。VRML (Virtual Reality Modeling Language)是虚拟现实建模语言。PDF (Portable Document Format)是Adobe公司开发的一种电子文件格式。ZIP是一种文件压缩算法。}。
+
+\CNTabCaption{6-3}{可出现在 MIME Content-Type 说明中的类型及子类型举例}
+{\centering\fontsize{8.8bp}{11bp}\selectfont\setlength{\tabcolsep}{4bp}\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{.85\linewidth}{|p{27mm}|X|p{36mm}|}\hline
+\rowcolor{CNLight}\centering 内容类型&\centering 子类型举例&\centering\arraybackslash 说明\\\hline
+text（文本）&plain, html, xml, css&不同格式的文本\\\hline
+image（图像）&gif, jpeg, tiff&不同格式的静止图像\\\hline
+audio（音频）&basic, mpeg, mp4&可听见的声音\\\hline
+video（视频）&mpeg, mp4, quicktime&不同格式的影片\\\hline
+model（模型）&vrml&3D模型\\\hline
+application（应用）&octet-stream, pdf, javascript, zip&不同应用程序产生的数据\\\hline
+message（报文）&http, rfc822&封装的报文\\\hline
+multipart（多部分）&mixed, alternative, parallel, digest&多种类型的组合\\\hline
+\end{tabularx}\par}\vspace{3bp}
+{\emergencystretch=2em MIME的内容类型中的multipart是很有用的，因为它使邮件增加了相当大的灵活性。MIME标准为multipart定义了四种可能的子类型，每种子类型都提供重要的功能。\par}
+
+(1) mixed子类型允许单个报文含有多个相互独立的子报文，每个子报文可有自己的类型和编码。mixed子类型报文使用户能够在单个报文中附上文本、图像和音频，或者用额外数据段发送一个备忘录，类似商业信笺含有的附件。在mixed后面还要用到一个关键字，即Boundary=，此关键字定义了分隔报文各部分所用的字符串（由邮件系统定义），只要在邮件的内容中不会出现这样的字符串即可。当某一行以两个连字符“\mbox{-\kern.1em-}”开始，后面紧跟上述的字符串时，就表示下面开始了另一个子报文。
+
+(2) alternative子类型允许单个报文含有同一数据的多种表示。当给多个使用不同硬件和软件系统的收件人发送备忘录时，这种类型的multipart报文就很有用。例如，用户可同时用普通的ASCII文本和格式化的形式发送文本，从而允许拥有图像功能的计算机用户在查看图像时选择格式化的形式。
+
+(3) parallel子类型允许单个报文含有可同时显示的多个子部分（例如，图像和音频子部分必须一起播放）。
+
+(4) digest子类型允许单个报文含有一组其他报文（如从讨论中收集电子邮件报文）。

@@ -1,0 +1,28 @@
+\CNPage{69}
+{\centering\resizebox{.76\linewidth}{!}{\input{pages/figures/p080-fig3-16}}\par}
+\CNFigCaption{3-16}{传播时延对载波监听的影响}
+\begingroup\fontsize{10.32bp}{14.6bp}\selectfont\emergencystretch=1em\relax 显然，在使用 CSMA/CD 协议时，一个站\CNBlueText{不可能同时进行发送和接收（但必须边发送边监听信道）}。因此这种以太网不可能进行全双工通信而只能进行\CNBlueText{双向交替通信（半双工通信）}。\par\endgroup
+
+下面是\CNFigRef{3-16}中的一些重要的时刻。
+
+在 $t=0$ 时，A 发送数据。B 检测到信道为空闲。
+
+在 $t=\tau-\delta$ 时（这里 $\tau>\delta>0$），A 发送的数据还没有到达 B，由于 B 检测到信道是空闲的，因此 B 发送数据。
+
+经过时间 $\delta/2$ 后，即在 $t=\tau-\delta/2$ 时，A 发送的数据和 B 发送的数据发生了碰撞。但这时 A 和 B 都不知道发生了碰撞。
+
+在 $t=\tau$ 时，B 检测到发生了碰撞，于是停止发送数据。
+
+在 $t=2\tau-\delta$ 时，A 也检测到发生了碰撞，因而也停止发送数据。
+
+A 和 B 发送数据均失败，它们都要推迟一段时间再重新发送。
+
+因此，\CNBlueText{每个站在发送数据后的一小段时间内，存在着遭遇碰撞的可能性}。这一小段时间是\CNBlueText{不确定的}，它取决于另一个发送数据的站到本站的距离。因此，以太网\CNBlueText{不能保证在检测到信道空闲后}，一定能够把数据帧成功发送。这一特点称为\CNBlueText{发送成功的不确定性}。若希望在以太网上发生碰撞的机会很小，必须使整个以太网的平均通信量远小于以太网的最高数据率。
+
+从\CNFigRef{3-16}可看出，A 站在发送数据帧后\CNBlueText{至多}经过时间 $2\tau$，就可知道有无发生碰撞。这相当于 $\delta\to0$ 的情况。端到端往返时间 $2\tau$ 称为\CNBlueText{争用期(contention period)}，又称为\CNBlueText{碰撞窗口(collision window)}。只有\CNBlueText{在争用期不发生碰撞，发送才能成功}。
+
+如果几个发生碰撞的站都停止发送数据，那么这些站在不久后将会同时检测到信道变为空闲。如果这时大家都同时重传数据，就必然发生碰撞。因此必须设法进行协调。以太网使用\CNBlueText{截断二进制指数退避(truncated binary exponential backoff)}算法来协调各站碰撞后重传的时机。这个算法让发生碰撞的站在停止发送数据后各自\CNBlueText{退避}一段随机时间再发送数据。
+
+为了尽可能减小重传时再次发生冲突的概率，退避算法有如下规定：
+
+（1）最小的退避时间是\CNBlueText{争用期} $2\tau$，即 51.2 $\mathrm{\mu s}$。对于 10 Mbit/s 以太网，在争用期内可发送

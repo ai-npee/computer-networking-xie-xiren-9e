@@ -1,0 +1,12 @@
+\begin{center}\begin{tikzpicture}[font=\small,>=Stealth,x=.9cm,y=.57cm]
+\draw[CNBlue,fill=CNLight] (1.5,1.9) rectangle (7.8,2.55);\node at (4.65,2.23){IP数据报};
+\draw[CNBlue,fill=white,thick] (4.4,1.9)--(4.9,1.9)--(4.9,1.53)--(5.15,1.53)--(4.65,1.31)--(4.15,1.53)--(4.4,1.53)--cycle;
+\draw[CNBlue,fill=white] (0,0.6) rectangle (9.3,1.25);
+\draw[CNBlue,fill=CNLight] (1.5,.6) rectangle (7.8,1.25); \node at (.75,.925){帧首部};\node at (4.65,.925){帧的数据部分};\node at (8.55,.925){帧尾部};
+\draw[CNNode,line width=2pt,->] (0,.925)--(-1.5,.925);\node[above] at (-1.25,.925){发送};
+\draw[CNBlue,->] (0,1.7)--(0,1.25);\node[above] at (0,1.7){帧开始};
+\draw[CNBlue,->] (9.3,1.7)--(9.3,1.25);\node[above] at (9.3,1.7){帧结束};
+\draw[CNBlue] (1.5,.48)--(1.5,-.03) (7.8,.48)--(7.8,-.03) (0,.48)--(0,-.65) (9.3,.48)--(9.3,-.65);
+\draw[CNBlue,<->] (1.5,.1)--node[fill=white]{$\leq$MTU}(7.8,.1);\draw[CNBlue,<->] (0,-.4)--node[fill=white]{数据链路层的帧}(9.3,-.4);
+\draw[CNBlue,->] (0,-.89)--(0,.6);\node[below] at (0,-.89){从这里开始发送};
+\end{tikzpicture}\end{center}

@@ -1,0 +1,9 @@
+\par{\centering\begin{tikzpicture}[x=.8cm,y=.73cm,draw=CNBlue,font=\fontsize{8bp}{9bp}\selectfont, every node/.style={inner sep=1pt}]
+\foreach \x/\y/\lab/\bars in {0/1.45/A/{.18,.55,.69,1.01,1.36,1.65,2.16},3.15/2.85/B/{.05,.19,.46,.60,.74,.88,1.16,1.43,1.62,1.76,2.02,2.28,2.47},6.08/1.45/C/{.05,.28,.51,.99,1.25,1.65,2.01,2.27,2.40},3.10/.22/D/{.05,.19,.61,1.02,1.58,1.85,2.21,2.35}}{
+\draw (\x,\y) rectangle ++(2.70,.39);
+\foreach \q in \bars{\fill[CNBlue!37] (\x+\q,\y+.014) rectangle ++(.13,.36);}
+\if B\lab\node[above] at (\x+1.35,\y+.42){对等方 \lab};\else\if C\lab\node[right] at (\x+2.75,\y+.20){对等方 \lab};\else\node[left] at (\x-.05,\y+.20){对等方 \lab};\fi\fi}
+\foreach \a/\b/\c/\d in {3.04/2.88/1.39/1.90,4.48/2.72/4.48/.68,5.96/2.86/7.49/1.93,5.98/1.65/2.83/1.65,3.04/.59/1.43/1.37,5.17/.63/6.60/1.37,6.91/1.42/5.66/.65}{\draw[->] (\a,\b)--(\c,\d);}
+\draw (7.60,2.24) rectangle (9.90,3.14);\node[above] at (8.70,3.16){图例：};
+\fill[CNBlue!37] (7.82,2.76) rectangle (7.98,3.00);\node[right] at (8.19,2.87){数据块};\draw[->] (7.73,2.43)--(8.19,2.43);\node[right] at (8.25,2.43){数据块传送};
+\end{tikzpicture}\par}

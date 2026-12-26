@@ -1,0 +1,42 @@
+\begin{tikzpicture}[x=1cm,y=.90cm,>=Stealth,font=\fontsize{8.5bp}{10bp}\selectfont,heavy/.style={CNBlue,->,line width=.85pt},thin/.style={CNBlue,->,line width=.35pt}]
+\foreach\x/\txt in {0/主叫方,9.3/被叫方}{
+\draw[CNBlue,fill=CNLight](\x-.34,0)rectangle(\x+.34,6.2);
+\node[align=center]at(\x,4.65){用\\户\\代\\理};\node at(\x,2.40){UA};
+\draw[CNBlue,fill=CNLight](\x-.19,6.56)rectangle(\x+.23,6.94);
+\draw[CNBlue,rounded corners=1pt,fill=white](\x-.18,6.63)rectangle(\x+.20,6.91);
+\draw[CNBlue,fill=CNLight](\x-.29,6.38)rectangle(\x+.32,6.56);
+\draw[CNBlue,line width=1.6pt](\x-.32,6.93) to[out=-95,in=160](\x-.16,6.52);
+\node[above]at(\x,7.0){\txt};
+}
+\foreach\x in{2.6,6.7}{
+\draw[CNBlue](\x,6.3)--(\x,3.18);
+\draw[CNBlue,fill=CNNode](\x-.22,6.30)rectangle(\x+.20,7.10);
+\foreach\y in{6.41,6.56,6.71,6.86,7.00}{\draw[white](\x-.16,\y)--(\x+.13,\y);}
+\node[above]at(\x,7.10){代理服务器};
+}
+\draw[heavy](.34,6.0)--node[above,text=black,inner sep=.6pt,fill=white]{INVITE}(2.6,5.86);
+\draw[heavy](2.6,5.86)--node[above,text=black,inner sep=.6pt,fill=white]{INVITE}(6.7,5.7);
+\draw[heavy](6.7,5.7)--node[above,text=black,inner sep=.6pt,fill=white]{INVITE}(8.96,5.57);
+\draw[thin](2.6,5.47)--node[above,text=black,inner sep=.6pt,fill=white]{100 Trying}(.34,5.40);
+\draw[thin](6.7,5.25)--node[above,text=black,inner sep=.6pt,fill=white]{100 Trying}(2.6,5.15);
+\draw[thin](8.96,5.03)--node[above,text=black,inner sep=.6pt,fill=white]{100 Trying}(6.7,4.95);
+\draw[thin](8.96,4.62)--node[above,text=black,inner sep=.6pt,fill=white]{180 Ringing}(6.7,4.53);
+\draw[thin](6.7,4.53)--node[above,text=black,inner sep=.6pt,fill=white]{180 Ringing}(2.6,4.18);
+\draw[thin](2.6,4.18)--node[above,text=black,inner sep=.6pt,fill=white]{180 Ringing}(.34,3.99);
+\draw[heavy](8.96,4.15)--node[above,text=black,inner sep=.6pt,fill=white]{200 OK}(6.7,4.02);
+\draw[heavy](6.7,4.02)--node[above,text=black,inner sep=.6pt,fill=white]{200 OK}(2.6,3.63);
+\draw[heavy](2.6,3.63)--node[above,text=black,inner sep=.6pt,fill=white]{200 OK}(.34,3.45);
+\draw[heavy](.34,3.15)--node[above,text=black,inner sep=.6pt,fill=white]{ACK}(8.96,3.0);
+\draw[CNBlue,fill=CNLight](.34,2.05)--(1.8,2.8)--(1.8,2.5)--(7.5,2.5)--(7.5,2.8)--(8.96,2.05)--(7.5,1.3)--(7.5,1.6)--(1.8,1.6)--(1.8,1.3)--cycle;
+\node[align=center]at(4.65,2.05){双方交谈（使用 RTP/RTCP）};
+\draw[heavy](8.96,.92)--node[above,text=black,inner sep=.6pt,fill=white]{BYE}(.34,.78);
+\draw[heavy](.34,.40)--node[above,text=black,inner sep=.6pt,fill=white]{200 OK}(8.96,.28);
+\draw[rounded corners=3pt](-.39,6.15)--(-.65,6.15)--(-.65,4.71)--(-.84,4.61)--(-.65,4.51)--(-.65,3.15)--(-.39,3.15);
+\node[align=center,left]at(-.85,4.65){建立\\会话};
+\draw[rounded corners=3pt](-.39,2.75)--(-.65,2.75)--(-.65,2.18)--(-.84,2.08)--(-.65,1.98)--(-.65,1.40)--(-.39,1.40);
+\node[left]at(-.85,2.08){通信};
+\draw[rounded corners=3pt](-.39,.96)--(-.65,.96)--(-.65,.56)--(-.84,.46)--(-.65,.36)--(-.65,.04)--(-.39,.04);
+\node[align=center,left]at(-.85,.48){终止\\会话};
+\draw[rounded corners=4pt](-1.55,6.15)--(-1.78,6.15)--(-1.78,3.23)--(-1.97,3.13)--(-1.78,3.03)--(-1.78,.04)--(-1.55,.04);
+\node[align=center,left]at(-1.97,3.13){一次\\会话};
+\end{tikzpicture}

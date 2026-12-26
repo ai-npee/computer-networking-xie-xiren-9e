@@ -1,0 +1,14 @@
+{\fontsize{7.3bp}{9bp}\selectfont\setlength{\tabcolsep}{1.5mm}
+\newcommand{\cnbinaryrow}[2]{\ulineplaceholder{10000000}&\ulineplaceholder{00000001}&\ulineplaceholder{00000010}&\ulineplaceholder{#1}#2}
+\newcommand{\ulineplaceholder}[1]{\underline{\strut #1}}
+\begin{tabular}{crcccc}
+ &&128&1&2&132\\
+ &目的主机IP地址：&\cnbinaryrow{10000100}{}\\
+ &128.1.2.192/26的掩码：&\cellcolor{CNLight}11111111&\cellcolor{CNLight}11111111&\cellcolor{CNLight}11111111&\colorbox{CNLight}{11}000000\\\cline{2-6}
+(a)&按位AND运算：&\cnbinaryrow{10000000}{}\\
+ &得出结果：&128&1&2&128 /26\\[2.4mm]
+ &&128&1&2&132\\
+ &目的主机IP地址：&\cnbinaryrow{10000100}{}\\
+ &128.1.2.128/26的掩码：&\cellcolor{CNLight}11111111&\cellcolor{CNLight}11111111&\cellcolor{CNLight}11111111&\colorbox{CNLight}{11}000000\\\cline{2-6}
+ (b)&按位AND运算：&\cnbinaryrow{10000000}{}\\ &得出结果：&128&1&2&128 /26
+\end{tabular}}

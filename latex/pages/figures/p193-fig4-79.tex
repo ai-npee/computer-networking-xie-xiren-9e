@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=8mm,y=5mm,font=\small,rt/.style={ellipse,draw=CNDark,fill=CNNode,minimum width=6mm,minimum height=3.5mm,text=white,font=\scriptsize,inner sep=1pt},cl/.style={cloud,cloud puffs=8,cloud puff arc=110,draw=CNBlue,fill=CNLight,aspect=1.6,inner sep=2pt,minimum width=5mm,minimum height=4mm},pc/.style={draw=CNBlue,fill=CNLight,rectangle,inner sep=3pt}]
+\node[pc](h1)at(0,1.8){$\mathrm H_1$};\node[pc](h2)at(0,-1.8){$\mathrm H_2$};\node[rt,label=above:$\mathrm R_1$](r1)at(2.4,0){$\times$};
+\node[rt,label=above:$\mathrm R_2$](r2)at(5.5,2){$\times$};\node[rt,label=above:$\mathrm R_3$](r3)at(5.5,-2){$\times$};\node[rt,label=above:$\mathrm R_4$](r4)at(8.1,0){$\times$};\node[cl](c1)at(4.1,1){};\node[cl](c2)at(4.1,-1){};\node[cl](c3)at(7.2,1){};\node[cl](c4)at(7.2,-1){};
+\node[cl,minimum width=15mm,label=above:123.1.2.16/29](c5)at(10.35,0){};\node[pc,label=right:123.1.2.18](h3)at(12.55,0){$\mathrm H_3$};
+\draw[CNDark](h1)--node[pos=.7,above]{1}(r1)(h2)--node[pos=.7,below]{2}(r1)(r1)--node[pos=.55,above]{4}(c1)--(r2)--(c3)--(r4)(r1)--node[pos=.55,below]{3}(c2)--(r3)--(c4)--(r4)--(c5)--(h3);
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+\CNPage{360}
+当用户设备UE（如手机）开机后，就注册到LTE网络，以便使用网络资源来传送IP数据业务。在LTE网络内的数据路径由两大部分组成，即空口无线链路（$\mathrm{UE}\to\mathrm{eNB}$）和核心网中的隧道（$\mathrm{eNB}\to\mathrm{S\!-\!GW}\to\mathrm{P\!-\!GW}$）。关于“隧道”下面还要详细讲解。\CNFigRef{8-21}是LTE的协议栈（用户面），上面说到的数据在隧道中的通信使用\CNBlueText{GPRS隧道协议 GTP (GPRS Tunneling Protocol)}。而GTP-U最后的字母U，表示所传送的是用户面(User plane)的数据。LTE还使用另一个控制面的隧道协议GTP-C来传输有关的信令（限于篇幅，这部分内容从略）。当上下文意思很明确时，也可把GTP-U简写为GTP。只要用户设备UE移动时不超过P-GW的覆盖范围，P-GW分配给UE的IP地址就不改变。
+
+{\centering\input{pages/figures/p371-fig8-21.tex}\CNFigCaption{8-21}{用户面上的LTE协议栈}\par}
+当UE注册完成后，如果一段时间（例如，$10\sim30$ s）没有数据业务，为了节约宝贵的无线频谱资源，UE和eNB之间的空口链路会迅速释放，eNB和S-GW之间的GTP隧道也会接着释放，从而使UE空口进入空闲状态。但是，S-GW与P-GW之间的GTP隧道以及UE的IP地址都仍保持着。P-GW认为该IP地址目前暂时归这个UE使用，并保留UE的有关信息。
+
+当\CNBlueText{UE处于空口空闲状态}时，有两种不同情况，即UE有IP分组发往互联网，或互联网有IP分组发往UE。下面分别进行讨论（关于UE之间的打电话呼叫过程不在此讨论）。
+
+(1) 假定用户设备UE要访问互联网中的百度网站BD。
+
+首先，UE应向所在小区的基站eNB发送连接请求。当eNB收到连接请求后，就要建立空口链路和$\mathrm{eNB}\to\mathrm{S\!-\!GW}$之间的GTP隧道。请注意，$\mathrm{S\!-\!GW}\to\mathrm{P\!-\!GW}$之间原有的GTP隧道仍存在着。然后UE就发送IP分组，从IP层先传送到下面的第2层（现在L2具有三个子层）。
+
+L2的最上层是\CNBlueText{分组数据汇聚协议 PDCP (Packet Data Convergence Protocol)}子层。PDCP子层的主要作用是支持IP分组在无线链路更加有效地传输，包括对IP首部进行压缩/解压缩。当UE发送一连串的IP分组时，每个IP分组都有20字节的IP首部。这些首部中的大部分字段是

@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=8mm,y=5.7mm,font=\small,>=Stealth]
+\foreach \x/\t in{0/发送方,6/接收方}{\draw[CNBlue,->](\x,7)--(\x,-.4)node[below right]{$t$};\node[above]at(\x,7){\t};}
+\foreach \n/\y/\b in{1/6.5/6,2/5.55/4.4,3/4.6/6,4/3.65/6,5/2.7/6,6/1.75/6}{\draw[CNBlue,->](0,\y)--(\b,\y-.62);\node[left]at(0,\y){发送$\mathrm M_{\n}$};}
+\node[draw=CNBlue,fill=white,inner sep=1pt]at(4.5,4.95){丢失};
+\foreach \i/\y in{0/5.84,1/3.94,2/2.99,3/2.04}{\draw[CNBlue,->](6,\y)--(0,\y-.69);\ifnum\i=0\node[right]at(6,\y){确认$\mathrm M_1$};\else\node[right]at(6,\y){重复确认$\mathrm M_1$};\draw[CNBlue,dashed,->](-.03,\y-.69)--(-2.46,\y-.69);\fi}
+\node[draw=CNBlue,fill=CNLight,align=center,anchor=east]at(-2.52,2.0){收到3个连续的\\重复确认$\mathrm M_1$\\立即快重传$\mathrm M_2$};\draw[CNBlue,dashed,->](-2.5,.94)--(0,.94);\draw[CNBlue,thick,->](0,.94)--(6,.26)node[sloped,midway,above]{快重传$\mathrm M_2$};
+\end{tikzpicture}

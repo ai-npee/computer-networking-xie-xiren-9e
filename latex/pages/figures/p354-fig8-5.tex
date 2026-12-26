@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,>=Stealth]
+\def\station#1#2#3{\begin{scope}[shift={(#1,#2)}]\filldraw[draw=CNBlue,fill=CNLight](-.11,0)--(-.18,.19)--(.05,.19)--(.12,0)--cycle;\draw[CNBlue,line width=.8pt](-.12,-.02)--(.24,-.02);\foreach \r in {.07,.12}{\draw[CNBlue,thin](-.07,.25)++(35:\r)arc(35:145:\r);}\node[below]at(0,-.04){#3};\end{scope}}
+\draw[CNBlue,dashed](0,0)circle(1.09) (1.88,0)circle(1.09);
+\station{0}{0}{A}\station{.94}{0}{B}\station{1.88}{0}{C}
+\draw[->,CNNode,line width=1.2pt](.22,.10)--(.74,.10);\draw[->,CNNode,line width=1.2pt](1.67,.10)--(1.11,.10);
+\node (a)at(-.9,1.48){A的作用范围};\draw[->,CNBlue](a.south)--(-.55,.95);
+\node (c)at(.98,1.48){C的作用范围};\draw[->,CNBlue](c.south)--(1.34,.95);
+\node at(.94,-1.32){(a)};
+\begin{scope}[shift={(5.85,0)}]\draw[CNBlue,dashed](0,0)circle(1.09);
+\station{0}{0}{A}\station{.91}{.02}{B}\station{.22}{.91}{C}
+\foreach \x/\h in {-.15/.45,.02/.59,.20/.40}{\draw[CNBlue,fill=CNNode](\x,.25)rectangle++(.13,\h);}
+\draw[->,CNNode,line width=1.2pt](.22,.1)--(.69,.1);\draw[->,CNNode,line width=1.2pt](.43,.79)--(.77,.28);
+\node (a)at(-.85,1.48){A的作用范围};\draw[->,CNBlue](a.south)--(-.52,.94);\node at(0,-1.32){(b)};\end{scope}
+\end{tikzpicture}

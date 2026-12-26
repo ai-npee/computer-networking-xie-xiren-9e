@@ -1,0 +1,17 @@
+\begin{center}\begin{tikzpicture}[x=9mm,y=7mm,font=\fontsize{7.5bp}{8bp}\selectfont,>=stealth,R/.style={draw=CNBlue,fill=CNLight,rounded corners=2pt,inner sep=2pt,minimum width=7mm},V/.style={ellipse,draw=CNBlue,fill=white,inner sep=1pt,minimum width=5.4mm}]
+\foreach \h/\k in {0/0,7.15/1}{\begin{scope}[xshift=\h cm]
+\node[R](root) at(0,4.3){根};\foreach \x/\s in {-2/org,0/com,2/edu}{\node[R](\s) at(\x,3.35){\s};\draw(root.south)--(\s.north);}
+\draw[dashed,rounded corners=4pt](-3.02,-.35) rectangle (3.05,2.7);
+\ifnum\k=0
+\filldraw[fill=CNLight,draw=CNBlue,rounded corners=7pt] (0,2.48)--(-2.72,.18)--(-2.58,-.13)--(2.64,-.13)--(2.77,.18)--(.52,2.48)--cycle;
+\else
+\filldraw[fill=CNLight,draw=CNBlue,rounded corners=5pt](-.4,2.48)--(.68,2.48)--(1.0,2.04)--(.23,1.5)--(.56,.9)--(1.18,.25)--(1.02,-.13)--(-2.70,-.13)--(-2.74,.24)--cycle;
+\filldraw[fill=CNLight,draw=CNBlue,rounded corners=5pt](.62,1.48)--(1.55,1.48)--(2.74,.29)--(2.45,-.13)--(1.56,-.13)--(.53,1.00)--cycle;
+\fi
+\node[V](abc) at(0,2.13){abc};\draw(com.south)--(abc.north);
+\foreach \x/\s in {-.91/x,1.13/y}{\node[V](\s) at(\x,1.25){\s};\draw(abc)--(\s);}
+\foreach \x/\s/\u in {-2.12/u/x,-1.05/v/x,.32/w/x,2.08/t/y}{\node[V](\s) at(\x,.23){\s};\draw(\u)--(\s);}
+\node[anchor=west] at(-3,2.46){域 abc.com};\node[anchor=west] (z) at(-3,1.93){区 abc.com};\draw[->](z.south)--(-1.75,1.16);
+\ifnum\k=0 \node at(0,-.74){(a) 域 abc.com 和区是重叠的};\else \node[anchor=east](yzone) at(3,1.95){区 y.abc.com};\draw[->](yzone.south)--(1.87,1.12);\node at(0,-.74){(b) 域 abc.com 包含两个区};\fi
+\end{scope}}
+\end{tikzpicture}\CNFigCaption{6-2}{DNS 划分区的举例}\end{center}

@@ -1,0 +1,31 @@
+\resizebox{.97\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=.79cm,font=\fontsize{7.5bp}{8.2bp}\selectfont,>=Stealth]
+\def\boxL#1#2#3#4#5{\path[draw=CNBlue,fill=#5](#1,#2)rectangle ++(1.08,#3);\node at({#1+.54},{#2+#3/2}){#4};}
+\foreach \x in {0,2.26}{\boxL{\x}{0}{.53}{PHY}{white}\boxL{\x}{.53}{.52}{MAC}{CNLight}\boxL{\x}{1.05}{1.07}{RLC}{CNLight}\boxL{\x}{2.12}{.53}{PDCP}{CNLight}}
+\foreach \x in {3.34,5.52,6.60,8.80}{\foreach \y/\t/\bg in {0/L1/white,.53/L2/CNLight,1.06/IP/white,1.59/UDP/white,2.12/GTP/CNNode}{\boxL{\x}{\y}{.53}{\t}{\bg}}}
+\boxL{11.06}{0}{.53}{L1}{white}\boxL{11.06}{.53}{2.12}{L2}{CNLight}
+\foreach \x in {0,11.06}{\boxL{\x}{2.65}{.53}{IP}{white}\boxL{\x}{3.18}{.53}{传输层}{white}\boxL{\x}{3.71}{.53}{应用层}{white}}
+\boxL{8.80}{2.65}{.53}{IP}{white}
+\foreach \y in {.26,.79,1.59,2.385}{\draw[CNBlue,<->](1.09,\y)--(2.25,\y);}
+\foreach \a/\b in {4.43/5.51,7.69/8.79}{\foreach \y in {.265,.795,1.325,1.855,2.385}{\draw[CNBlue,<->](\a,\y)--(\b,\y);}}
+\foreach \y in {.265,.795,2.915}{\draw[CNBlue,<->](9.89,\y)--(11.05,\y);}
+\foreach \y in {3.445,3.975}{\draw[CNBlue,<->](1.09,\y)--(11.05,\y);}
+\draw[CNBlue,<->](1.09,2.915)--(8.79,2.915);\draw[CNBlue,dashed](1.60,.02)--(1.60,2.58);\draw[CNBlue](-.04,.53)--(-.13,.53)--(-.13,2.65)--(-.04,2.65);\node[left]at(-.12,1.59){L2};
+\foreach \x/\t in {.54/UE,1.60/空中接口,3.33/eNB,6.60/S-GW,9.34/P-GW,11.60/互联网}{\node at(\x,-.23){\t};}
+\foreach \x/\t in {.54/UE,3.33/eNB,6.60/S-GW,9.34/P-GW,11.60/BD}{\node[draw=CNBlue,fill=white,minimum width=7mm,minimum height=4mm](s\x)at(\x,-1.05){\t};}
+\draw[CNBlue](.92,-1.05)--(2.92,-1.05) (9.71,-1.05)--(11.23,-1.05);
+\foreach \a/\b/\i in {3.73/6.22/2,7.00/8.95/3}{\draw[CNBlue,fill=CNLight](\a,-.92)rectangle(\b,-1.19);\node at({(\a+\b)/2},-.72){GTP 隧道 \textcircled{\scriptsize\i}};\node at({(\a+\b)/2},-1.03){\textcircled{\scriptsize1}};}
+\node at(.54,-1.60){用户设备};\node at(11.60,-1.65){百度网站};
+\foreach \x in {1.83,10.53}{\node[CNBlue]at(\x,-.82){\textcircled{\scriptsize1}};}
+\def\hdr#1#2#3#4{\draw[draw=CNBlue,fill=#4](#1,#2)rectangle++(1.03,.48);\node[inner sep=0pt,font=\fontsize{6.5bp}{7.3bp}\selectfont] at({#1+.515},{#2+.24}){#3};}
+\foreach \y/\b/\label in {-2.78/1/UE$\to$BD,-3.89/2/eNB$\to$S-GW,-5.00/3/S-GW$\to$P-GW}{
+\node[anchor=east,align=right]at(1.60,\y+.25){\textcircled{\scriptsize\b} \label\\\ifnum\b=1 用户设备发送的IP分组\else GTP隧道传送的IP分组\fi};
+\draw[draw=CNBlue,fill=CNLight](1.70,\y)rectangle(3.25,\y+.48);
+\hdr{3.25}{\y}{$\mathrm{IP_S\!=\!UE}$}{CNLight}\hdr{4.28}{\y}{$\mathrm{IP_D\!=\!BD}$}{CNLight}
+\ifnum\b=1\draw[CNBlue,->](5.31,\y+.24)--(5.95,\y+.24);\else
+\hdr{5.31}{\y}{GTP首部}{white}\hdr{6.34}{\y}{UDP首部}{white}
+\ifnum\b=2\def\sa{eNB}\def\da{S\!-\!GW}\def\te{1}\else\def\sa{S\!-\!GW}\def\da{P\!-\!GW}\def\te{2}\fi
+\draw[draw=CNBlue](7.37,\y)rectangle(8.82,\y+.48) (8.82,\y)rectangle(10.28,\y+.48);
+\node[inner sep=0pt,font=\fontsize{6.0bp}{7bp}\selectfont] at(8.10,\y+.24){$\mathrm{IP_S=\sa}$};\node[inner sep=0pt,font=\fontsize{6.0bp}{7bp}\selectfont] at(9.55,\y+.24){$\mathrm{IP_D=\da}$};
+\node at(5.83,\y+.72){$\mathrm{TEID}_{\te}$};\node at(8.10,\y+.72){源IP地址};\node at(9.55,\y+.72){目的IP地址};\draw[CNBlue,->](10.28,\y+.24)--(10.79,\y+.24);\fi}
+\node[align=center]at(3.75,-1.91){源\\IP地址};\node[align=center]at(4.81,-1.91){目的\\IP地址};
+\end{tikzpicture}}

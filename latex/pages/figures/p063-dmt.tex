@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=.87cm,y=.72cm,font=\fontsize{7.6bp}{8.6bp}\selectfont,draw=CNBlue,>=stealth]
+\fill[CNLight] (3.55,0)rectangle(7.43,1.96);
+\draw[->] (0,0)--(8.02,0)node[right]{频率(kHz)};\draw[->](0,0)--(0,2.73)node[left]{频谱};
+\draw(0,1.95)..controls(.25,1.90)and(.35,1.48)..(.46,0);\draw[->](.93,2.19)--(.27,1.64);\node at(1.02,2.40){传统电话};
+\foreach \x in {1.9,2.11,2.32,2.86,3.07,3.28,3.63,3.84,4.05,4.26,4.47,4.68,4.89,5.10,5.83,6.04,6.25,6.46,6.67,6.88,7.09}{\draw(\x,0)..controls(\x+.09,2.60)and(\x+.13,2.60)..(\x+.21,0);}
+\node at(2.71,1.12){$\cdots$};\node at(5.62,1.12){$\cdots$};
+\foreach \x/\lbl in {0/0,.46/4,1.93/$\sim$40,3.54/$\sim$138,7.4/$\sim$1100}{\node[below,inner sep=.9pt] at(\x,0){\lbl};}
+\draw[rounded corners] (1.9,2.01)--(1.95,2.13)--(3.35,2.13)--(3.42,2.01);
+\draw[rounded corners] (3.55,2.01)--(3.62,2.13)--(7.33,2.13)--(7.4,2.01);
+\node at(2.66,2.44){上行信道};\node at(5.56,2.44){下行信道};
+\draw[<-](1.88,2.89)--(3.30,2.89);\draw[->](5.70,2.89)--(7.43,2.89);\node at(4.48,2.89){ADSL的数字业务};
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=9mm,y=8mm,>=Stealth,font=\small]
+\draw[CNBlue,->](0,0)--(9.85,0)node[above left]{提供的负载};\draw[CNBlue,->](0,0)--(0,4.85) node[right]{吞吐量};\node[below left]at(0,0){$O$};
+\draw[CNBlue,thick](0,0)--(4.05,4.05)--(8.55,4.05)node[midway,above]{理想的拥塞控制};
+\draw[CNBlue,thick](0,0) .. controls(2.05,1.45)and(3.05,2.26)..(4.05,2.52) .. controls(5.0,2.8)and(7.25,3.0)..(8.55,3.04);
+\draw[CNBlue,thick](0,0) .. controls(1.85,1.36)and(2.93,2.70)..(4.05,2.59) .. controls(4.95,2.64)and(5.55,1.57)..(5.85,0);
+\draw[CNBlue](5.22,2.78)--(4.82,3.52)node[right=1.2pt]{实际的拥塞控制};\draw[CNBlue](5.25,1.72)--(6.15,2.12)node[right]{无拥塞控制};
+\fill[CNBlue](5.85,0)circle(.07);\draw[CNBlue,<-](5.85,.06)--(6.7,1.06)node[right]{死锁};
+\foreach \x/\h in{2.03/1.9,4.05/2.60,5.85/0}{\draw[CNBlue,dashed](\x,\h)--(\x,0);\draw[CNBlue](\x,0)--(\x,-.89);}
+\draw[CNBlue,<->](2.03,-.60)--(4.05,-.60)node[midway,fill=white,inner sep=.6pt,align=center]{轻度\\拥塞};\draw[CNBlue,<->](4.05,-.60)--(5.85,-.60)node[midway,fill=white,inner sep=.6pt]{拥塞};
+\end{tikzpicture}

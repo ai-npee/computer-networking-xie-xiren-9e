@@ -1,0 +1,35 @@
+\CNPage{383}
+(7) \CNBlueText{标志位(flags)}　控制流表项的特殊行为，例如：
+
+标志位为OFPFF\_SEND\_FLOW\_REM时，当流表项被删除时就会向控制器发送流删除的通知消息。
+
+标志位为OFPFF\_CHECK\_OVERLAP时，在插入流表项时检查规则冲突。
+
+标志位为OFPFF\_NO\_PKT\_COUNTS时，禁用分组计数统计功能。
+
+\CNFigRef{9-9}给出了一个OpenFlow流表项示例，其中匹配字段包括4个部分的内容：入端口为1，以太网类型字段为0x0800，IPv4目的地址为192.168.1.0/24，以及TCP目的端口为443，只有全部符合这些特征的分组才有可能被交换机采用本流表项处理；该流表项的优先级为1000；对匹配的分组执行两条指令：立即将IP首部的DSCP字段设置为46，随后跳转至流表1执行；该流表项的cookie值和超时时间分别为0x1234及600 s；该流表项被删除时就会向控制器发送流删除的通知消息。
+
+{\centering\begin{tabular}{@{}l@{}}
+\textbf{match:}\\
+\quad in\_port $=1$,\\
+\quad eth\_type $=\mathrm{0x0800}$,\\
+\quad ipv4\_dst $=$ 192.168.1.0/24,\\
+\quad tcp\_dst $=443$\\
+\textbf{priority} $=1000$,\\
+\textbf{instructions:}\\
+\quad apply\_actions: [set\_field(ip\_dscp -\textgreater{} 46)]\\
+\quad goto\_table $=1$\\
+\textbf{cookie} $=\mathrm{0x1234}$\\
+\textbf{idle\_timeout} $=600$\\
+\textbf{flags} $=$ OFPFF\_SEND\_FLOW\_REM
+\end{tabular}\CNFigCaption{9-9}{OpenFlow流表项示例}\par}
+
+可见，在OpenFlow交换机规范中，针对每一个流表项，通过匹配字段筛选流量，优先级确定执行顺序，指令定义处理逻辑，并辅以计数器、超时时间、cookie等字段实现灵活控制。
+
+匹配字段是流表项的重要组成部分，在OpenFlow 1.0中，该字段称为首部字段，但在后续的版本中都定义为匹配字段。随着OpenFlow交换机规范版本的变化，匹配字段的数量也不断增加，如在OpenFlow 1.5.1版本中，匹配字段的数量已经达到44个。
+
+下面我们以OpenFlow 1.0为例分析流表项匹配字段的基本原理，从\CNFigRef{9-10}可以看出，在12个匹配项目中，除了“入端口”指明分组进入交换机的端口，其他11个项目涉及了三个层次的首部。这就是说，OpenFlow的匹配抽象与我们以前讲过的分层原则明显不同。在OpenFlow交换机中，既可以处理链路层的帧，也可以处理网络层的IP分组和传输层的报文。
+
+{\centering\input{pages/figures/p394-fig9-10.tex}\CNFigCaption{9-10}{OpenFlow匹配字段示意}\par}
+
+为了更好地理解OpenFlow交换机流表的工作机理，我们讨论下面几个例子。\CNFigRef{9-11}给出

@@ -1,0 +1,20 @@
+\CNPage{194}
+\noindent 程给出的）。所以TCP把收到的字节流先进行分割，再添加上首部，构成一个个TCP报文段发送出去。关于TCP报文段的长度问题，以后还要讨论。\par
+{\centering\resizebox{.96\linewidth}{!}{\input{pages/figures/p205-fig5-7}}\par}
+\CNFigCaption{5-7}{TCP面向字节流的概念}
+\CNSubsection{5.3.2}{TCP的连接}
+TCP把\CNBlueText{连接}作为\CNBlueText{最基本的抽象}。TCP的许多特性都与TCP是面向连接的这个基本特性有关。因此我们对TCP连接需要有更清楚的了解。
+
+前面已经讲过，每一条TCP连接有两个\CNBlueText{端点}。那么，TCP连接的端点是什么呢？不是主机，不是主机的IP地址，不是应用进程，也不是传输层的协议端口。TCP连接的端点叫作\CNBlueText{套接字(socket)}或\CNBlueText{插口}。根据RFC 793的定义：端口号\CNBlueText{拼接到(concatenated with)}IP地址即构成了套接字。因此，套接字的表示方法是在点分十进制的IP地址后面写上端口号，中间用冒号或逗号隔开。例如，若IP地址是192.3.4.5而端口号是80，那么得到的套接字就是(192.3.4.5:80)。总之，我们有
+\begin{equation*}
+ \text{套接字 socket}=(\text{IP地址:端口号})\tag{5-1}
+\end{equation*}
+\CNBlueText{每一条TCP连接唯一地被通信两端的两个端点（即套接字对 socket pair）所确定}，即：
+\begin{equation*}
+ \text{TCP连接}::=\{\mathrm{socket}_1,\mathrm{socket}_2\}=\{(\mathrm{IP}_1:\mathrm{port}_1),\,(\mathrm{IP}_2:\mathrm{port}_2)\}\tag{5-2}
+\end{equation*}
+这里符号::=表示“定义为”。$\mathrm{IP}_1$和$\mathrm{IP}_2$分别是两个端点主机的IP地址，而$\mathrm{port}_1$和$\mathrm{port}_2$分别是两个端点主机中的端口号。因此，TCP连接就是两个套接字$\mathrm{socket}_1$和$\mathrm{socket}_2$之间的连接。套接字socket是个很抽象的概念，在第6章的6.6节还要对套接字进行更多的介绍。
+
+总之，TCP连接就是由协议软件所提供的一种抽象。虽然有时为了方便，我们也可以说，在一个应用进程和另一个应用进程之间建立了一条TCP连接，但一定要记住：\CNBlueText{TCP连接的端点是个相当抽象的套接字}，即\CNBlueText{(IP地址:端口号)}。还应记住：同一个IP地址可以有多个不同的TCP连接，而同一个端口号也可以出现在多个不同的TCP连接中。
+
+本来socket的意思就是\CNBlueText{插座}（或\CNBlueText{插口}）。选用socket这个名词是相当准确的。其实，一条TCP连接就像一条电缆线，其两端各带有一个插头。把每一端的插头插入位于主机的应用层和传输层之间的插座(socket)后，两台主机之间的进程就可以通过这条电缆线进行可靠通信了。但插座通常是个硬件名词，而socket是个软件名词，这样“套接字”就成为socket的标准译名了。

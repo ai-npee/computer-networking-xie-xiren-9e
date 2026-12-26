@@ -1,0 +1,13 @@
+\resizebox{.56\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{8.2bp}{9.6bp}\selectfont,>=Stealth]
+\node[anchor=east]at(.3,2.90){西边蓝军2};
+\node[anchor=west]at(5.30,2.90){东边蓝军1};
+\foreach \y/\side/\txt in{2.41/1/明日正午向白军发起攻击,1.72/2/确认,1.03/1/对“确认”的确认,.34/2/对（“确认”的确认）的确认}{
+\ifnum\side=1
+\draw[CNBlue,fill=white](.68,\y)rectangle(5.13,\y+.42);\node at(2.90,\y+.21){\txt};
+\draw[CNBlue,fill=white](.68,\y+.13)--(.22,\y+.13)--(.22,\y+.03)--(0,\y+.21)--(.22,\y+.39)--(.22,\y+.29)--(.68,\y+.29)--cycle;
+\else
+\draw[CNBlue,fill=CNLight](0,\y)rectangle(4.45,\y+.42);\node at(2.23,\y+.21){\txt};
+\draw[CNBlue,fill=CNLight](4.45,\y+.13)--(4.92,\y+.13)--(4.92,\y+.03)--(5.14,\y+.21)--(4.92,\y+.39)--(4.92,\y+.29)--(4.45,\y+.29)--cycle;
+\fi}
+\node at(2.57,.02){$\vdots$};
+\end{tikzpicture}}

@@ -1,0 +1,11 @@
+\par{\centering\begin{tikzpicture}[x=.98cm,y=.64cm,font=\fontsize{7}{8}\selectfont,e/.style={draw=CNBlue,->,>=latex,line width=.8pt},b/.style={draw=CNBlue,inner sep=3pt}]
+\node[b,align=left,minimum height=1.15cm] (msg) at (1.07,1.16){这是要发送的不\\需要加密的报文，\\长度不限，……\\$\cdots\cdots$};
+\node[above] at (1.07,2.05){任意长度的报文 $X$};
+\node[b] (hash) at (4.49,1.45){哈希函数运算};
+\node[b] (out) at (7.81,1.45){10010\ldots1011};
+\node[align=center] at (7.81,2.25){输出固定长度\\的哈希值 $H(X)$};
+\draw[e] (msg.east|-hash)--(hash);\draw[e] (hash)--(out);
+\draw[e] (7.07,.79)--(2.05,.79);
+\draw[CNBlue,line width=1.05pt] (4.32,.57)--(4.66,1) (4.32,1)--(4.66,.57);
+\node[align=center] at (4.65,.10){从哈希值找出输入报文 $X$\\的逆向变换是不可能的};
+\end{tikzpicture}\par}

@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=9mm,y=7mm,font=\small,rt/.style={ellipse,draw=CNDark,fill=CNNode,minimum width=6mm,minimum height=3.3mm,text=white,font=\scriptsize,inner sep=0pt}]
+\draw[dashed,CNDark,rounded corners=4mm](-.9,-.7)rectangle(13.3,2.3);
+\draw[CNDark,thick](.5,0)--(8.0,0);\node[below]at(4.2,0){$\mathrm{LAN}_1$};
+\foreach \x/\i/\n in{1/2/91,4.2/3/150,7.3/4/3}{\node[rt](r\i)at(\x,.77){$\times$};\draw[CNDark,thick](\x,0)--(r\i)--(\x,1.45); \draw[CNDark,thick](\x-1.15,1.45)--(\x+1.15,1.45);\node[above]at(\x,1.45){$\mathrm{LAN}_{\i}$ \n 个主机};}
+\draw[CNDark,thick](r4.east)--(11.1,.77);\node[above]at(9.55,.77){$\mathrm{LAN}_5$ 15个主机};
+\node[anchor=north east]at(13.1,2.15){30.138.118/23};
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+\resizebox{.73\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{8bp}{9.4bp}\selectfont,>=Stealth]
+\filldraw[draw=CNBlue,fill=CNNode](0,-.84)--(1.08,-.84)arc[start angle=-90,end angle=90,x radius=.26,y radius=.84]--(0,.84)--cycle;
+\filldraw[draw=CNBlue,fill=CNLight](0,0)ellipse(.25 and .84);
+\filldraw[draw=CNBlue,fill=white](1.08,-.38)--(1.92,-.38)arc[start angle=-90,end angle=90,x radius=.14,y radius=.38]--(1.08,.38)--cycle;
+\filldraw[draw=CNBlue,fill=white](1.08,0)ellipse(.13 and .38);
+\node[above]at(.50,1.12){包层};\draw[CNBlue,->](.5,1.12)--(.5,.84);
+\node[above]at(1.97,1.06){纤芯};\draw[CNBlue,->](1.92,1.05)--(1.54,.37);
+\filldraw[draw=CNBlue,fill=CNLight](2.54,-.85)rectangle(6.13,.85);
+\filldraw[draw=CNBlue,fill=white](2.54,-.42)rectangle(6.13,.42);
+\draw[CNBlue,thick,->](2.78,-.42)--(3.46,.42)--(4.88,-.42)--(5.93,.18);
+\draw[CNBlue,dashed](3.46,-.95)--(3.46,1.08) (4.88,-.95)--(4.88,1.08);
+\draw[CNBlue,->](3.46,.42)--(3.95,.80);
+\draw[CNBlue,thin] (3.46,-.02)arc[start angle=-90,end angle=-128,radius=.44];
+\node at(3.90,-.24){入射角};\draw[CNBlue,->](3.75,-.11)--(3.43,.10);
+\node[above]at(4.98,1.14){折射角};\draw[CNBlue,->](4.70,1.12)--(3.90,.68);
+\node[anchor=west]at(6.33,.93){包层（低折射率的媒体）};\draw[CNBlue,->](6.32,.90)--(5.88,.61);
+\node[anchor=west]at(6.82,.17){纤芯（高折射率的媒体）};\draw[CNBlue,->](6.75,.13)--(6.06,.09);
+\node[anchor=west]at(6.31,-.76){包层（低折射率的媒体）};\draw[CNBlue,->](6.28,-.76)--(5.94,-.64);
+\end{tikzpicture}}

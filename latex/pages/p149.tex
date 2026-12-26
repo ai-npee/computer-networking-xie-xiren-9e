@@ -1,0 +1,27 @@
+\CNPage{149}
+\noindent BGP路由后，向$\mathrm{AS}_3$通报BGP路由的属性AS-PATH是$[\mathrm{AS}_2\ \mathrm{AS}_1\ \mathrm{AS}_3\ \mathrm{AS}_6]$。当$\mathrm{AS}_3$收到BGP路由后，检查属性AS-PATH序列中已经有了自己的$\mathrm{AS}_3$，如果$\mathrm{AS}_3$接受这个路由，并添加上本AS号，则将在属性AS-PATH中出现两个$\mathrm{AS}_3$（见有蓝色底纹的两个$\mathrm{AS}_3$）：[{\setlength{\fboxsep}{.45bp}\colorbox{CNLight}{$\mathrm{AS}_3$}} $\mathrm{AS}_2\ \mathrm{AS}_1$ {\setlength{\fboxsep}{.45bp}\colorbox{CNLight}{$\mathrm{AS}_3$}} $\mathrm{AS}_6$]。这就构成了一个兜圈子的BGP路由，因此$\mathrm{AS}_3$应删除这条BGP路由，以避免兜圈子路由的出现。请记住，在属性AS-PATH中不允许出现相同的AS。
+
+$\mathrm{AS}_3$还可向$\mathrm{AS}_2$通报可到达$\mathrm{AS}_6$的另一条BGP路由，其AS-PATH是$[\mathrm{AS}_3\ \mathrm{AS}_6]$。因此$\mathrm{AS}_2$知道有两条BGP路由可到达$\mathrm{AS}_6$，其AS-PATH是$[\mathrm{AS}_2\ \mathrm{AS}_1\ \mathrm{AS}_3\ \mathrm{AS}_6]$和$[\mathrm{AS}_2\ \mathrm{AS}_3\ \mathrm{AS}_6]$。
+
+\CNMinor{4}{BGP的路由选择}
+
+假如从一个AS到另外一个AS中的前缀X只有一条BGP路由，那么就不存在选择BGP路由的问题，因为这时BGP路由是唯一的。
+
+但如果到前缀X有两条或更多的BGP路由可供选择，那么就应当根据以下原则，按照下面给出的先后顺序，选择一条\CNBlueText{较好的}BGP路由。
+
+\noindent\hspace*{2em}{\color{CNBlue}$\bullet$}\quad 应选择\CNBlueText{本地偏好LOCAL-PREF (LOCAL PREFerence)值}最高的路由。
+
+“本地”就是“从本AS开始到同一个前缀的不同BGP路由”。BGP路由的属性除了前面介绍过的AS-PATH和NEXT-HOP，还有一个选项，就是\CNBlueText{本地偏好}，在属性中记为LOCAL-PREF，可由网络管理员根据政治上或经济上的策略来设置为不同的数值。本地偏好值最高的BGP路由应优先选用。
+
+例如，在\CNFigRef{4-50}中，$\mathrm{AS}_1$分别用高速和低速链路连接到$\mathrm{AS}_2$和$\mathrm{AS}_3$，并从这两个AS获悉，通过$\mathrm{AS}_2$或$\mathrm{AS}_3$都可到达$\mathrm{AS}_4$。若$\mathrm{AS}_1$认为，分组从$\mathrm{AS}_1$转发到$\mathrm{AS}_4$，应优先通过路由器$\mathrm R_1$离开$\mathrm{AS}_1$。于是就把可从$\mathrm R_1$离开$\mathrm{AS}_1$的BGP路由的属性LOCAL-PREF值设为300，而把从$\mathrm R_2$离开$\mathrm{AS}_1$的BGP路由的LOCAL-PREF值设为200。这些信息通过iBGP通知$\mathrm{AS}_1$内部的所有路由器。这样，$\mathrm{AS}_1$就应优先选择从本地偏好值较高的BGP路由从$\mathrm R_1$离开$\mathrm{AS}_1$。
+
+{\centering\input{pages/figures/p160-fig4-50.tex}\par}
+\CNFigCaption{4-50}{LOCAL-PREF值较高的路由优先}
+
+若所有到$\mathrm{AS}_4$的通信量都通过这条高速链路转发，就会使这条链路负荷过重，然而协议BGP无法把一些负载调整到负载较轻的那条低速链路上。
+
+如果从几条BGP路由中找不出本地偏好值最高的路由，则执行下一条。
+
+\noindent\hspace*{2em}{\color{CNBlue}$\bullet$}\quad 应选择具有\CNBlueText{AS跳数最少的路由}。
+
+请观察\CNFigRef{4-51}的例子。从$\mathrm{AS}_1$到$\mathrm{AS}_5$共有两条BGP路由，即$\mathrm{AS}_1\to\mathrm{AS}_2\to\mathrm{AS}_3\to\mathrm{AS}_5$和$\mathrm{AS}_1\to\mathrm{AS}_4\to\mathrm{AS}_5$。显然，这时应选择只通过1个AS的BGP路由，即$\mathrm{AS}_1\to\mathrm{AS}_4\to\mathrm{AS}_5$。但分组通过$\mathrm{AS}_4$要经过更多路由器的转发（或许$\mathrm{AS}_4$是个很大的AS），可能要花费更长的时间（但这无法预先知道）。可见选择经过数量最少AS的路由未必是最佳的。本例子再次说明了协议BGP

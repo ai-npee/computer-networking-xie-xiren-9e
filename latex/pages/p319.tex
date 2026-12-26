@@ -1,0 +1,32 @@
+\CNPage{319}
+\noindent 众的、用本 CA 的私钥签名的\CNBlueText{证书撤销名单}，并定期更新。
+\CNSubsection{7.4.3}{DH 密钥交换}
+\CNBlueText{DH 密钥交换 DHKE (Diffie-Hellman Key Exchange}，即\CNBlueText{迪菲-赫尔曼密钥交换)}协议利用数学上的单向函数，可以在不安全的信道上，在不使用密钥分发中心 KDC 的条件下，使双方安全地产生出一个共享密钥。现在 DH 密钥交换广泛用于 IPsec 和 TLS 协议中。下面介绍其工作原理[RFC 2631, 3526，建议标准]。
+
+(1) A 和 B 共同约定好两个公开的数：一个是\CNBlueText{素数} $p$。$p$ 必须是个安全素数(safe prime)，即 $(p-1)/2$ 仍然是个素数。$p$ 应至少是 2048 位的数，目前更推荐使用 3072 位或 4096 位，以达到更强的安全等级。另一个是\CNBlueText{生成元(generator)} $g$，$g$ 是个小整数，通常取为 2 或 5。
+
+(2) A 选择一个至少 256 位的大整数 $a$，作为自己的私钥，并把按下面公式计算出的 A 的公钥发送给 B：
+\begin{equation*}\text{A 的公钥}=g^a\bmod p\tag{7-7}\end{equation*}
+(3) B 也选择一个至少 256 位的大整数 $b$，作为自己的私钥，并把按下面公式计算出的 B 的公钥发送给 A：
+\begin{equation*}\text{B 的公钥}=g^b\bmod p\tag{7-8}\end{equation*}
+(4) A 和 B 分别使用对方的公钥计算出共享密钥。A 使用下面的公式计算：
+\begin{equation*}(\text{B 的公钥})^a\bmod p=(g^b\bmod p)^a\bmod p=g^{ba}\bmod p\tag{7-9}\end{equation*}
+B 使用下面的公式计算：
+\begin{equation*}(\text{A 的公钥})^b\bmod p=(g^a\bmod p)^b\bmod p=g^{ab}\bmod p\tag{7-10}\end{equation*}
+由于式(7-9)和式(7-10)是相等的，因此 A 和 B 就可以使用共享密钥 $g^{ab}\bmod p$ 进行通信了。我们可以选用几个很小的数来说明共享密钥导出的过程。
+
+假定现在选择的素数 $p=11$，生成元 $g=2$。
+
+A 选择的私钥是 3，因此 A 的公钥 $=2^3\bmod 11=8$。发送给 B。
+
+B 选择的私钥是 4，因此 B 的公钥 $=2^4\bmod 11=5$。发送给 A。
+
+A 用 B 的公钥计算共享密钥 $=(\text{B 的公钥})^a\bmod p=5^3\bmod 11=4$。
+
+B 用 A 的公钥计算共享密钥 $=(\text{A 的公钥})^b\bmod p=8^4\bmod 11=4$。
+
+可以看出，A 和 B 计算出的共享密钥是一样的，都是 4。
+
+DH 密钥交换是基于模幂运算的。{\small〔本版省略从攻击者角度讨论私钥还原难度的部分。〕}我们仅仅是为了说明计算的过程，才故意在例子中选择很小的 $p$ 和 $g$。
+
+然而 DH 密钥交换存在一个很大的漏洞，就是缺少了鉴别这个环节，因此很容易受到中间人攻击。{\small〔本版保留身份鉴别的重要性，省略原页至下页的冒充操作和攻击时序。〕}

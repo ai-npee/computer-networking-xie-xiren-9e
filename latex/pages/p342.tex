@@ -1,0 +1,31 @@
+\CNPage{342}
+\renewcommand\CNChapterRun{第8章\quad 无线网络和移动网络}
+\CNTabCaption{8-1}{几种常用的802.11无线局域网}
+{\centering\small\setlength\tabcolsep{2.5pt}\renewcommand\arraystretch{1.2}
+\begin{tabularx}{\linewidth}{|c|c|c|c|c|c|X|}\hline
+\rowcolor{CNLight!55}年&标准&别名&频段&最高数据率&最大带宽&\multicolumn{1}{c|}{\cellcolor{CNLight!55}物理层\textsuperscript{1}}\\\hline
+1997&802.11&--&2.4 GHz&2 Mbit/s&--&扩频\\\hline
+1999&802.11b&官网无&2.4 GHz&11 Mbit/s&22 MHz&扩频\\\hline
+1999&802.11a&官网无&5 GHz&54 Mbit/s&20 MHz&OFDM，64-QAM\\\hline
+2003&802.11g&官网无&2.4 GHz&54 Mbit/s&20 MHz&OFDM，64-QAM\\\hline
+2009&802.11n&Wi-Fi 4&2.4/5 GHz&600 Mbit/s&40 MHz&$4\times4$ MIMO，OFDM，64-QAM\\\hline
+2013&802.11ac&Wi-Fi 5&5 GHz&6.93 Gbit/s&160 MHz&$8\times8$ MIMO，OFDM，256-QAM 支持下行MU-MIMO\\\hline
+2019&\multirow{2}{*}{802.11ax}&Wi-Fi 6&2.4/5 GHz&\multirow{2}{*}{9.6 Gbit/s}&\multirow{2}{*}{160 MHz}&\multirow{2}{=}{$8\times8$ MIMO，OFDMA，1024-QAM 支持上下行MU-MIMO}\\\cline{1-1}\cline{3-4}
+2021&&Wi-Fi 6E&6 GHz&&&\\\hline
+2024&802.11be&Wi-Fi 7&2.4/5/6 GHz&46 Gbit/s&320 MHz&$16\times16$ MIMO，OFDMA，4096-QAM 支持上下行MU-MIMO\\\hline
+\end{tabularx}\par}
+\CNTabRef{8-1}中的802.11ax又称为\CNBlueText{高效率无线标准 HEW (High-Efficiency Wireless)}，向下兼容802.11a/b/g/n/ac。其侧重要解决的问题是在密集环境下（如火车站、飞机场等热点和人员都很密集的场所），保持手机的畅通。但现在已有不少802.11ax产品的最高数据率达到了更高的数值。目前正在研究的还有\CNBlueText{极高吞吐量 EHT (Extremely High Throughput)}的802.11be（Wi-Fi 7），其理论上的最高数据率有望达到46 Gbit/s，它的另一个特点是要降低时延和抖动（时延要降低到5 ms以下），这对实时游戏具有重要意义。
+
+2016年发布的802.11ah（别名为Wi-Fi HaLow，Ha代表ah），工作频段在900 MHz，最高数据率为18 Mbit/s，这种无线局域网的功耗低、传输距离长（最长可达1 km），很适合用于物联网设备之间的通信。
+
+无线局域网最初还使用过跳频扩频 FHSS (Frequency Hopping Spread Spectrum)和红外技术 IR (InfraRed)，但现在已经很少使用了。
+
+下面我们讨论802.11标准的MAC层。
+\CNSubsection{8.1.3}{802.11局域网的MAC层协议}
+\CNMinor{1}{CSMA/CA协议}
+虽然CSMA/CD协议已成功地应用于使用有线连接的局域网，但无线局域网能不能也使用CSMA/CD协议呢？下面我们从无线信道本身的特点出发来详细讨论这个问题。
+
+“碰撞检测”要求一个站点在发送本站数据的同时，还必须不间断地检测信道。一旦检测到碰撞，就立即停止发送。但由于无线信道的传输条件特殊，其信号强度的动态范围非常大，因此在802.11适配器上接收到的信号强度往往会远远小于发送信号的强度（信号强度可能相差百万倍）。因此无线局域网的适配器无法实现碰撞检测。
+
+我们知道，无线电波能够向所有的方向传播，且其传播距离有限。当电磁波在传播过程中遇到障碍物时，其传播距离就会受到限制。如\CNFigRef{8-5}所示的例子就是无线局域网的隐藏站问题。我们假定每个移动站的无线电信号传播范围都是以发送站为圆心的一个圆形。
+\footnotetext[1]{注：QAM见第2章2.2.2节。OFDM和OFDMA见第2章2.4节。MIMO（Multiple Input Multiple Output，多输入多输出）通过使用多个天线同时发送和接收信号来提高数据传输的效率和可靠性。例如，$8\times8$ MIMO就是有8个接收天线（8输入）和8个发射天线（8输出），理论上可提供接近8倍于单天线系统的数据吞吐量。MU-MIMO (Multi-User MIMO)利用空间复用技术，允许无线接入点AP\CNBlueText{同时}服务多个用户，增加了整体吞吐量，因而可更高效地利用有限的频谱资源。}

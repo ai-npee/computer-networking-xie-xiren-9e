@@ -1,0 +1,8 @@
+\begin{center}\begin{tikzpicture}[font=\scriptsize,x=.93cm,y=.65cm,>=Stealth]
+\node at (5.4,3.27){H$_1$的链路层$\to$R$_1$的链路层$\to$R$_2$的链路层$\to$R$_3$的链路层$\to$H$_2$的链路层};
+\foreach \x/\s/\N in {0/H$_1$/5,2.7/R$_1$/3,5.4/R$_2$/3,8.1/R$_3$/3,10.8/H$_2$/5}{
+\foreach \r/\lab in {0/物理层,1/链路层,2/网络层,3/运输层,4/应用层}{\ifnum\r<\N\draw[CNBlue,fill=white] (\x-.57,\r*.54) rectangle (\x+.57,\r*.54+.54);\node at (\x,\r*.54+.27){\lab};\fi}
+\node[above] at (\x,\N*.54){\s};}
+\foreach \a/\b in {0/2.7,2.7/5.4,5.4/8.1,8.1/10.8}{\draw[CNBlue,thick](\a+.57,.25)--(\b-.57,.25);}
+\foreach \a/\b in {0/2.7,2.7/5.4,5.4/8.1,8.1/10.8}{\draw[draw=CNNode,line width=3pt,-{Stealth[length=5mm,width=3mm]}] (\a+.57,.81)--(\b-.57,.81);}
+\end{tikzpicture}\end{center}

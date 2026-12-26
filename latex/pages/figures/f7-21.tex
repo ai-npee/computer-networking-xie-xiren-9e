@@ -1,0 +1,15 @@
+\par{\centering\begin{tikzpicture}[x=8.7mm,y=5.4mm,font=\fontsize{6.7bp}{7.1bp}\selectfont,a/.style={->,>=latex,draw=CNBlue},blk/.style={draw=CNBlue,minimum width=22mm,minimum height=4.5mm,inner sep=1pt},num/.style={circle,fill=CNBlue,text=white,inner sep=.7pt}]
+\foreach \x/\pref in {1.9/A,7.05/B,12.25/C}{
+\node[blk] (\pref m) at(\x,2.45){明文邮件 $X$};
+\node[blk,fill=CNLight] (\pref s) at(\x,1.62){$\mathrm{SK_A}$\quad A 的签名};}
+\draw[CNBlue] (5.68,1.14) rectangle (8.42,2.95);\draw[CNBlue] (10.88,1.14)rectangle(13.62,2.95);
+\node[blk,fill=CNLight] (Ck) at(12.25,.68){一次性密钥 $K$};\draw[CNBlue] (10.42,.17) rectangle (13.83,3.14);
+\node[blk] (Ak) at(2.76,-.32){一次性密钥 $K$};
+\node[blk,fill=CNLight] (Bk) at(7.82,-.32){一次性密钥 $K$};
+\draw[a](Am.east)--(Bm.west);\draw[a](Bm.east)--(Cm.west);
+\draw[a,dashed](Ak.north)--++(0,1.02)-|(5.64,1.62);
+\draw[a](Ak.east)--node[above]{\tikz[baseline=(d.base)]\node[num](d){4}; 用 B 的公钥加密}(Bk.west);\draw[a](Bk.east)--node[pos=.28,above=3pt,xshift=-.7mm,fill=white,inner sep=.5pt]{\tikz[baseline=(d.base)]\node[num](d){5}; 拼接}(Ck.west);
+\draw[a,line width=1pt](13.83,1.6)--(14.65,1.6);\node[above] at(14.24,1.64){发送};
+\node[align=center] at(1.9,3.58){\tikz[baseline=(d.base)]\node[num](d){1}; A 用私钥 $\mathrm{SK_A}$ 对\\明文邮件签名};\node at(7.05,3.29){\tikz[baseline=(d.base)]\node[num](d){3}; A 用一次性密钥 $K$ 加密};\node at(12.25,3.50){加密后待发送的邮件};
+\node[left]at(Ak.west){\tikz[baseline=(d.base)]\node[num](d){2}; A 生成};\node[below] at(Bk.south west){$\mathrm{PK_B}$};\node[left] at(Bs.west){$K$};\node[left]at(Cs.west){$K$};\node[below left,inner sep=1pt] at(Ck.south west){$\mathrm{PK_B}$};
+\end{tikzpicture}\par}\CNFigCaption{7-21}{在发送方 A 的 PGP 处理过程}

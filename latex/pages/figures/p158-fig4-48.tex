@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,line width=.4pt,font=\fontsize{7.2bp}{8bp}\selectfont]
+\node[cloud,cloud puffs=10,cloud ignores aspect,aspect=1.55,draw=CNBlue,fill=CNLight!50,minimum width=38mm,minimum height=26mm] at(49,15){};\node at(40,21){$\mathrm{AS}_2$};
+\node[cloud,cloud puffs=9,cloud ignores aspect,aspect=2.05,draw=CNBlue,fill=CNLight!50,minimum width=30mm,minimum height=15mm] at(105,15){};\node at(105,20.5){$\mathrm{AS}_1$};
+\draw[dashed,CNBlue](49,24.3)--(68,15)--(32.5,15) (68,15)--(46,5.4);
+\node[rotate=-26] at(55,20.8){iBGP};\node at(43,12.5){iBGP};\node[rotate=24] at(58,8.1){iBGP};
+\foreach \xa/\ya/\xb/\yb in {63/19.7/54/23.1,62.5/16.3/53.3/16.3,63/11.8/53.6/7.3,83/16.3/74/16.3}{\draw[->,CNBlue](\xa,\ya)--(\xb,\yb);}
+\draw[CNBlue,thick](68,15)--(90,15);\node at(79,12.2){eBGP};
+\draw[->,CNBlue,thick](90,15)..controls(101,16.5) and(108.5,16.1)..(115.5,12.8);\node at(104,12){BGP路由};
+\node[cloud,cloud puffs=8,fill=CNLight!30,draw=CNBlue,inner sep=.6mm] at(118,11.8){X};
+\foreach \n/\x/\y in {1/90/15,2/68/15,3/49/24.3,4/32.5/15,5/46/5.4}{\node[ellipse,draw=CNBlue,fill=CNNode,text=white,inner sep=.4mm] (r\n) at(\x,\y){$\leftrightarrows$};\node[above,inner sep=.1mm] at(r\n.north){$\mathrm R_{\n}$};}
+\node[align=center] (a) at(90,30.8){BGP路由的起点\\(NEXT-HOP)};\draw[->,CNBlue](a.south)--(90,19.3);
+\node[align=center] (z) at(118,30.8){BGP路由的终点\\（前缀）};\draw[->,CNBlue](z.south)--(118,14.4);
+\node (b) at(79,2.5){边界路由器};\draw[->,CNBlue](b.north west)--(68.5,13.3);\draw[->,CNBlue](b.north east)--(89.5,13.3);
+\node[anchor=west,inner sep=0pt,text=black] (tab) at(0,3.2){\setlength{\tabcolsep}{2bp}\begin{tabular}{|c|c|}\hline 前缀匹配&下一跳\\\hline X&?\\\hline\end{tabular}};
+\draw[CNBlue](tab.north east)--(30.4,14.5);\draw[CNBlue](tab.north west)--(30,14.5);
+\node[ellipse,draw=CNBlue,fill=white,inner sep=.7mm] (msg) at(13.5,20.3){收到“X, $\mathrm{AS}_1$, $\mathrm R_1$”};\draw[->,CNBlue](msg.south)--(tab.north);
+\end{tikzpicture}

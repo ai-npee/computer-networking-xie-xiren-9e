@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=8.8mm,y=5.5mm,font=\small,>=Stealth,ap/.style={ellipse,draw=CNBlue,fill=CNLight,inner sep=1pt,minimum width=9mm},rt/.style={ellipse,draw=CNDark,fill=CNNode,minimum width=9mm,text=white,inner sep=2pt},cl/.style={cloud,cloud puffs=9,draw=CNBlue,fill=CNLight,aspect=1.8,minimum width=10mm,inner sep=1pt}]
+\foreach \x/\s/\a/\b in{0/A/1/2,12/B/3/4}{
+\draw[CNDark](\x,0)rectangle(\x+2.6,5.6);
+\node[above]at(\x+1.3,5.6){主机\s 的协议栈};
+\filldraw[fill=CNLight,draw=CNBlue](\x,2)rectangle(\x+2.6,3);
+\foreach \i in{1,...,4}{\draw[CNBlue](\x,\i)--(\x+2.6,\i); \node[anchor=west]at(\x+.07,\i-.5){\i};}
+\node[anchor=west]at(\x+.07,4.35){5};
+\node[ap](ap\a)at(\x+.68,5.08){$\mathrm{AP}_{\a}$};
+\node[ap](ap\b)at(\x+1.9,4.92){$\mathrm{AP}_{\b}$};
+\draw[CNBlue,dotted,thick](ap\a.south)--(\x+.9,4.05)--(\x+1.3,3.0)--(\x+1.3,.5);
+\draw[CNBlue,dotted,thick](ap\b.south)--(\x+1.7,4.05)--(\x+1.3,3.0);
+\fill[CNBlue](\x+1.3,3.0)circle(1.6pt);
+}
+\fill[CNLight] (2.6,2)rectangle(12,3); \node at(7.3,2.5){IP层};
+\foreach \x in{4.75,8.85}{\draw[CNBlue](\x,0)rectangle(\x+1.6,3);\draw[CNBlue](\x,1)--(\x+1.6,1)(\x,2)--(\x+1.6,2);}
+\draw[CNBlue,very thick,<->](2.68,3.5)--(11.92,3.5);\node[above]at(7.3,3.5){传输层提供应用进程间的逻辑通信};
+\draw[CNBlue,thick,dotted,rounded corners=2mm](1.3,.5)--(5.05,.5)--(5.05,2.6)--(6.02,2.6)--(6.02,.5)--(9.15,.5)--(9.15,2.6)--(10.1,2.6)--(10.1,.5)--(13.3,.5);
+\node[above right]at(2.35,4.9){应用进程};\draw[->](3.2,5.12)--(2.25,4.95);
+\node[above left]at(12.2,4.9){应用进程};\draw[->](11.4,5.12)--(12.23,4.95);
+\foreach \x/\s/\a/\b in{0/A/1/2,12/B/3/4}{\draw[CNDark](\x,-3.5)rectangle(\x+2.6,-1.45);\node[above]at(\x+1.3,-1.45){主机\s};\node[ap](p\a)at(\x+1,-1.92){$\mathrm{AP}_{\a}$};\node[ap](p\b)at(\x+1,-3.0){$\mathrm{AP}_{\b}$};\ifnum\a=1\draw[CNBlue,thick](p\a.east)--(\x+2.6,-2.45)--(p\b.east);\else\draw[CNBlue,thick](p\a.west)--(\x,-2.45)--(p\b.west);\fi}
+\node[cl](l1)at(3.8,-2.45){$\mathrm{LAN}_1$};\node[rt,label=above:路由器1](r1)at(5.8,-2.45){$\times$};\node[cl](wan)at(7.5,-2.45){WAN};\node[rt,label=above:路由器2](r2)at(9.2,-2.45){$\times$};\node[cl](l2)at(11,-2.45){$\mathrm{LAN}_2$};\draw[CNBlue,very thick](2.6,-2.45)--(l1)--(r1)--(wan)--(r2)--(l2)--(12,-2.45);
+\draw[CNBlue,dashed](2.6,-2.45)--(2.6,-4.5)(12,-2.45)--(12,-4.5)(1.8,-3.0)--(1.8,-5.65)(12.8,-3.0)--(12.8,-5.65);
+\draw[CNBlue,<->](2.6,-4.32)--node[fill=white]{网络层为主机之间的通信提供服务}(12,-4.32);
+\draw[CNBlue,<->](1.8,-5.45)--node[fill=white]{传输层为应用层进程之间的通信提供服务}(12.8,-5.45);
+\end{tikzpicture}

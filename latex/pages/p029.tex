@@ -1,0 +1,31 @@
+\CNPage{29}
+\noindent \CNBlueText{用}。应用层协议定义的是\CNBlueText{应用进程间通信和交互的规则}。这里的\CNBlueText{进程}就是指主机中\CNBlueText{正在运行的程序}。对于不同的网络应用需要有不同的应用层协议。互联网中的应用层协议很多，如域名系统DNS、支持万维网应用的HTTP协议、支持电子邮件的SMTP协议，等等。我们把应用层交互的数据单元称为\CNBlueText{报文 (message)}。但message也常常译为\CNBlueText{消息}。
+
+\noindent\hspace{2em}\CNBlueText{(2) 传输层 (transport layer)}
+
+传输层的任务就是负责向\CNBlueText{两台主机中进程之间的通信}提供\CNBlueText{通用的数据传输}服务。应用进程利用该服务传送应用层报文。所谓“通用的”，是指并不针对某个特定网络应用，而是多种应用可以使用同一个传输层服务。由于一台主机可同时运行多个进程，因此传输层有复用和分用的功能。复用就是多个应用层进程可同时使用下面传输层的服务；分用和复用相反，是传输层把收到的信息分别交付上面应用层中的相应进程。
+
+传输层主要使用以下两种协议：
+
+\begin{itemize}[leftmargin=2.35em,label=\textcolor{CNBlue}{$\bullet$},itemsep=0pt,parsep=0pt,topsep=0pt]
+\item \CNBlueText{传输控制协议 TCP (Transmission Control Protocol)}——提供面向连接的、可靠的数据传输服务，其数据传输的单位是\CNBlueText{报文段 (segment)}。
+\item \CNBlueText{用户数据报协议 UDP (User Datagram Protocol)}——提供无连接的\CNBlueText{尽最大努力交付 (best-effort delivery)}的数据传输服务（不保证数据传输的可靠性），其数据传输的单位是\CNBlueText{用户数据报}。
+\end{itemize}
+
+在许多文献中，传输层也常使用“报文”作为传输数据的单位，而UDP传输的数据有时还使用“数据报”作为单位（强调无连接的特点，但容易和网络层使用的单位名称弄混）。
+
+请注意，通常transport译为运输，而transmission译为传输。RFC文档都使用transport layer，其标准译名曾是运输层。现在新的标准译名改为传输层。编者不清楚改为传输层的理由。但从Webster字典可查出，transport与transmission的意思是不一样的。
+
+\noindent\hspace{2em}\CNBlueText{(3) 网络层 (network layer)}
+
+网络层为分组交换网上的\CNBlueText{主机}提供相互之间的通信服务。在发送数据时，网络层把传输层产生的报文段或用户数据报封装成\CNBlueText{分组 (packet，或包)}来传送。TCP/IP体系由于网络层使用IP协议，因此分组也叫作\CNBlueText{IP 数据报}，或简称为\CNBlueText{数据报}。本书把“\CNBlueText{分组}”、“\CNBlueText{包}”和“\CNBlueText{数据报}”作为\CNBlueText{同义词}使用。但应注意，\CNBlueText{在网络层和以上各层传送的数据单位也常用“分组”来表示}。
+
+请注意：不要将传输层的“用户数据报协议UDP”和网络层的“IP数据报”弄混。
+
+网络层的具体任务有两个。第一个任务是通过一定的算法，在互联网中的每一台路由器上生成一个转发表用来转发分组。第二个任务就是每一台路由器在接收到一个分组时，依据转发表中指明的下一跳，把分组转发到下一台路由器。这样就可以使源主机传输层所传下来的分组通过合适的路由，最终到达目的主机。
+
+互联网是由大量\CNBlueText{异构 (heterogeneous)}网络通过\CNBlueText{路由器 (router)}相互连接起来的。\CNBlueText{网络层}是OSI对其体系结构中的第3层采用的名称，现已被广泛接受。本书也采用网络层这一名词。RFC文档把网络层称为更加准确的internet layer，其标准译名是\CNBlueText{互联网络层}，或简称为\CNBlueText{互联网层}。由于网络层的核心协议是IP，因此网络层有时也可称为IP层。
+
+\noindent\hspace{2em}\CNBlueText{(4) 数据链路层 (data link layer)}
+
+目前在有关互联网的文献中，常见到有人使用数据链路层的简称“\CNBlueText{链路层}”。这是可以的。但请注意，有时“链路层”会包含某些物理层的内容，因此要认真看一下上下文。我们知道，两台主机之间的数据传输总是在一段一段的链路上进行的，这就需要使用专门的数据链路层的协议。在两个相邻节点之间传送数据时，数据链路层把网络层交下来的IP数据报\CNBlueText{组装成帧}

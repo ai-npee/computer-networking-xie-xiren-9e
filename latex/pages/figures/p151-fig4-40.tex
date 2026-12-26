@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,font=\fontsize{8bp}{9.5bp}\selectfont,line width=.4pt]
+\draw[draw=CNBlue,fill=CNLight!40] (28,18) rectangle(81,23.5);\draw[CNBlue](38,18)--(38,23.5);
+\node at(33,20.7){首部};\node at(59,20.7){路由部分};\draw[->,CNBlue,thick](54,18)--(54,13.4);
+\draw[CNBlue](0,8) rectangle(81,13.2);\draw[CNBlue](12,8)--(12,13.2);\draw[CNBlue,fill=CNLight!40](28,8) rectangle(81,13.2);
+\node at(6,10.6){IP首部};\node at(20,10.6){UDP首部};\draw[<->,CNBlue] (28.7,10.6)--(80.4,10.6) node[pos=.50,fill=CNLight!40,inner sep=.2mm]{RIP报文};
+\draw[->,CNBlue,thick](0,10.6)--(-6.3,10.6);
+\foreach \x/\y in {0/-1,12/3,81/-1}\draw[CNBlue] (\x,8)--(\x,\y);
+\draw[<->,CNBlue](12,4)--(81,4) node[midway,fill=white,inner sep=.3mm]{UDP用户数据报};
+\draw[<->,CNBlue](0,0)--(81,0) node[midway,fill=white,inner sep=.3mm]{IP数据报};
+\end{tikzpicture}

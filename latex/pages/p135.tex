@@ -1,0 +1,26 @@
+\CNPage{135}
+\providecommand{\CNnetfourbadge}[1]{\tikz[baseline=(m.base)]\node[circle,fill=CNBlue,text=white,inner sep=.12ex,font=\bfseries\scriptsize](m){#1};}
+\noindent 的IPv6地址中嵌入一个IPv4地址（因而占用了一个IPv4地址），变成了IPv4可转换IPv6地址。
+
+{\color{CNBlue}$\bullet$\quad\CNBlueText{无状态协议转换}}
+
+如果一台IPv6主机拥有一个\CNBlueText{IPv4可转换IPv6地址}（需要占用一个IPv4地址），则可以通过前缀转换规则，直接在IPv6地址和IPv4地址之间进行无状态地址转换。同时，IPv4主机的地址也可转换为\CNBlueText{IPv4转换的IPv6地址}。因此，当一台拥有IPv4可转换IPv6地址的IPv6主机与IPv4主机通信时，协议转换器无须使用地址转换表来记录地址转换关系，这样就实现了\CNBlueText{无状态协议转换}。
+
+{\color{CNBlue}$\bullet$\quad\CNBlueText{有状态协议转换}}
+
+若希望具有任意IPv6地址的主机能够与IPv4主机通信，则需要采用\CNBlueText{有状态协议转换}技术。有状态NAT64 [RFC 6146，建议标准]的主要功能是让任意IPv6客户机能发起对IPv4服务器的访问，其工作方式与IPv4的NAT类似。
+
+这里通过一个实例来讲解有状态NAT64的工作过程。如\CNFigRef{4-38}所示，IPv6主机2001:db8::1需要主动访问位于IPv4网络中的主机192.0.2.1。
+
+{\centering\input{pages/figures/p146-fig4-38.tex}\par}
+\CNFigCaption{4-38}{有状态NAT64的工作过程}
+
+首先，管理员要在协议转换器（在这里也称为NAT64路由器）上配置IPv4地址到IPv6地址的前缀转换规则，可以指定特定网络前缀NSP或使用周知前缀WKP。这里以使用周知前缀64:ff9b::/96为例。其次，要在协议转换器IPv4接口上配置用于将IPv6地址动态转换到IPv4地址的IPv4地址池，例如203.0.113.1～203.0.113.10。为简单起见，这里仅介绍非端口地址转换模式。
+
+工作过程如下：
+
+(1) 根据周知前缀转换规则，可以计算出目的主机192.0.2.1的\CNBlueText{IPv4转换的IPv6地址}是64:ff9b::c000:201。该地址可以由用户计算好直接提供给客户程序，但更一般的是根据服务器的域名从具有地址转换功能的DNS服务器(DNS64)获得该IPv6地址（DNS服务器用于将一个域名解析为IP地址，其具体工作原理将在\CNSectionRef{6.1}讲解）。
+
+IPv6主机向IPv4主机发送IPv6数据报\CNnetfourbadge{1}，目的地址为IPv4主机的\CNBlueText{IPv4转换的IPv6地址}64:ff9b::c000:201，源地址为自己的IPv6地址2001:db8::1。
+
+(2) 协议转换器收到该IPv6数据报后，由于数据报目的地址64:ff9b::c000:201的前缀与本地配置的地址转换前缀64:ff9b::/96相同，因此进行地址前缀转换，提取嵌入的32位IPv4地址，其点分十进制记法是192.0.2.1，作为新的目的地址。然后从协议转换器配置的IPv4地址池中取一个未用地址（例如203.0.113.1）作为新的源地址来替换源IPv6地址。在地址转换表中创建目的地址和源地址的地址转换记录，供后续使用直至状态到期。

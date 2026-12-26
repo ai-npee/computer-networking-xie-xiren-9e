@@ -1,0 +1,30 @@
+\CNPage{147}
+{\centering\input{pages/figures/p158-fig4-47.tex}\par}
+\CNFigCaption{4-47}{协议BGP在iBGP和eBGP之上运行}
+
+后面我们经常要讲到BGP路由，因此下面介绍一下BGP路由的一般格式。前面例子中的BGP路由正是按照这种格式书写的：
+
+{\centering\fbox{\strut BGP路由 = “前缀, BGP属性” = “前缀, AS-PATH, NEXT-HOP”}\par}
+
+\CNBlueText{前缀}的意思很明确，就是BGP路由\CNBlueText{终点}（子网前缀）。
+
+\CNBlueText{BGP属性}有好几种类型，但最重要的两种类型就是这里列出的AS-PATH和NEXT-HOP。
+
+\CNBlueText{AS-PATH（自治系统路径）}是BGP路由所经过的一些自治系统。BGP路由每经过一个AS，就将其\CNBlueText{自治系统号}ASN加入AS-PATH中。我们在举例中没有使用具体的ASN数字号码，而是用$\mathrm{AS}_1$, $\mathrm{AS}_2$等符号来表示不同的自治系统AS。
+
+\CNBlueText{NEXT-HOP（下一跳）}是BGP路由的\CNBlueText{起点}。
+
+例如在\CNFigRef{4-48}中，BGP路由“X, $\mathrm{AS}_1$, $\mathrm R_1$”的意思是：BGP路由的起点是$\mathrm R_1$，经过路径$\mathrm{AS}_1$，可到达前缀X。
+
+{\centering\input{pages/figures/p158-fig4-48.tex}\par}
+\CNFigCaption{4-48}{BGP路由的起点、经过的AS和终点}
+
+细心的读者会问：虽然$\mathrm{AS}_2$中的路由器$\mathrm R_2$可以从对等端$\mathrm R_1$获得到达前缀X的BGP路由，但$\mathrm{AS}_2$中的其他路由器，例如$\mathrm R_4$，应当怎样构造自己到达前缀X的转发表呢？这需要经过两次递归查找。
+
+首先，$\mathrm R_4$要对这条BGP路由的起点进行转换。原来的BGP路由是“$\mathrm R_1\to\mathrm X$”，路由的起点$\mathrm R_1$并不在$\mathrm{AS}_2$中。$\mathrm{AS}_2$中的路由器（除$\mathrm R_2$外）都不能识别$\mathrm R_1$。因此，现在$\mathrm R_4$要把BGP路由的起点改为$\mathrm R_1$的对等端$\mathrm R_2$，把BGP路由转换为“$\mathrm R_2\to\mathrm R_1\to\mathrm X$”。由于$\mathrm R_2$位于$\mathrm{AS}_2$中，因此$\mathrm{AS}_2$里面的所有路由器都能把分组转发到$\mathrm R_2$，然后就能再经过$\mathrm R_1$，最后到达前缀X。
+
+其次，$\mathrm R_4$要利用内部网关协议，找到从$\mathrm R_4$到$\mathrm R_2$的最佳路由中的下一跳。在本例中，查出下一跳是$\mathrm R_3$。于是$\mathrm R_4$在转发表中增加到达前缀X的下一跳是$\mathrm R_3$这一项目。
+
+{\centering\small\begin{tabular}{|c|c|c|}\hline 前缀匹配&下一跳&注释\\\hline X&$\mathrm R_3$&转发表中有下一跳$\mathrm R_3$表示前缀X可达\\\hline\end{tabular}\par}
+
+用类似的方法，路由器$\mathrm R_3$也在自己的转发表中增加到达前缀X的项目。

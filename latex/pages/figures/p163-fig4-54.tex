@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=.93cm,y=.77cm,draw=CNBlue,font=\fontsize{8.3bp}{10bp}\selectfont,>=stealth]
+\fill[CNNode!70!CNLight] (0,2.85)rectangle(12.6,5.6);\fill[CNLight] (0,0)rectangle(12.6,2.85);\draw[dashed](0,2.85)--(12.6,2.85);
+\draw[fill=white] (3.4,3.25)rectangle(6.55,5.33);
+\node at(4.975,5.03){路由处理机};\node[draw,fill=white,minimum width=2.0cm,minimum height=4.1mm] (rp)at(4.975,4.47){路由协议};\node[draw,fill=white,minimum height=4.1mm] (rt)at(4.975,3.67){路由表};\draw(rp)--(rt);
+\draw[fill=CNLight!65!white,thick] (3.4,.27)rectangle(6.55,2.53);\node[align=center]at(4.975,1.40){交换结构\\（转发分组）};
+\draw[<->,very thick] (4.975,3.25)--(4.975,2.53);
+\foreach \yy in {.52,2.02}{\draw[fill=CNLight!65!white] (.42,\yy-.33)rectangle(3.26,\yy+.33);\draw[fill=CNLight!65!white] (6.70,\yy-.33)rectangle(9.58,\yy+.33);
+\ifdim\yy pt>1pt\node[above]at(1.86,\yy+.33){输入端口};\node[above]at(8.13,\yy+.33){输出端口};\else\node[above,inner sep=.3pt]at(1.86,\yy+.33){输入端口};\node[above,inner sep=.3pt]at(8.13,\yy+.33){输出端口};\fi
+\foreach \x/\v in {1.02/1,1.86/2,2.70/3,7.27/3,8.13/2,8.99/1}{\node[draw,fill=white,minimum height=3.8mm,minimum width=5.0mm,inner sep=.4pt]at(\x,\yy){\v};}
+\foreach \a/\b in {.25/.75,1.29/1.59,2.13/2.43,2.97/3.40,6.55/7.00,7.54/7.86,8.40/8.72,9.26/9.66}{\draw[->](\a,\yy)--(\b,\yy);}}
+\node at(1.86,1.43){$\vdots$};\node at(8.13,1.43){$\vdots$};
+\draw[dashed,->](rp.west)-|(2.70,2.30);\draw[dashed,->](2.70,1.70)--(2.70,.85);
+\node[draw,fill=white,align=center,minimum width=2.2cm](c)at(11.17,4.42){控制平面\\路由、管理\\（软件完成）};
+\node[draw,fill=CNLight!50!white,align=center,minimum width=2.2cm](d)at(11.17,1.35){数据平面\\分组转发\\（硬件完成）};
+\draw[->](c.north)--(11.17,5.6);\draw[->](c.south)--(11.17,2.85);\draw[->](d.north)--(11.17,2.85);\draw[->](d.south)--(11.17,0);
+\end{tikzpicture}

@@ -1,0 +1,15 @@
+\par{\centering\begin{tikzpicture}[x=.84cm,y=.71cm,draw=CNBlue,font=\fontsize{8bp}{9bp}\selectfont,every node/.style={inner sep=.7pt}]
+\draw[fill=CNLight] (3.32,2.87) .. controls (3.10,3.47) and (3.43,3.86) .. (3.78,3.91) .. controls (3.67,4.59) and (4.44,4.95) .. (5.01,4.73) .. controls (5.58,5.32) and (6.66,5.29) .. (7.18,4.74) .. controls (7.96,4.95) and (8.49,4.46) .. (8.18,3.92) .. controls (8.72,3.65) and (8.84,3.15) .. (8.44,2.80) .. controls (8.57,2.01) and (8.05,1.55) .. (7.42,1.71) .. controls (6.63,1.12) and (5.50,1.18) .. (5.01,1.80) .. controls (4.30,1.55) and (3.53,1.90) .. (3.58,2.50) .. controls (3.36,2.55) and (3.27,2.73) .. cycle;
+\node at (5.98,3.31){互联网};
+\foreach \x/\y/\i/\ex/\ey in {3.32/5.90/1/5.44/4.89,.85/3.84/2/3.26/3.19,2.18/.64/3/4.36/1.75,7.43/-.08/4/6.38/1.38,10.23/.83/5/8.15/1.81,9.56/5.73/N/7.71/4.66}{
+\draw[fill=CNBlue!34] (\x-.17,\y+.08)--(\x-.05,\y+.57)--(\x+.35,\y+.48)--(\x+.23,\y+.02)--cycle;
+\draw[fill=white] (\x-.07,\y+.14)--(\x,\y+.46)--(\x+.22,\y+.40)--(\x+.15,\y+.13)--cycle;
+\draw[fill=CNBlue!46] (\x-.17,\y+.08)--(\x-.47,\y+.10)--(\x-.29,\y-.10)--(\x+.23,\y+.02)--cycle;
+\draw[->,shorten <=8pt] (\x,\y+.17)--(\ex,\ey+.16) node[midway,above,fill=white]{$u_{\i}$};
+\draw[<-,shorten <=8pt] (\x,\y-.05)--(\ex,\ey-.08) node[midway,below,fill=white]{$d_{\i}$};}
+\node at (6.40,5.94){$\cdots$};
+\draw[fill=CNBlue!25] (10.57,2.71) rectangle (11.15,3.88);\draw[fill=CNBlue!40] (10.57,2.71)--(10.31,2.98)--(10.31,3.97)--(10.57,3.88)--cycle;
+\foreach \y in {2.84,3.03,3.22,3.41,3.60}{\draw (10.67,\y) rectangle (11.07,\y+.10);}
+\node[above] at (10.65,3.95){文件 $F$};\node[right] at (11.16,3.17){服务器};
+\draw[->,line width=1pt] (10.24,3.32)--(8.72,3.32) node[midway,above]{$u_{\mathrm{s}}$};
+\end{tikzpicture}\par}

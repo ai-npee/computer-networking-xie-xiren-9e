@@ -1,0 +1,16 @@
+\resizebox{.79\linewidth}{!}{\begin{tikzpicture}[x=.80cm,y=1cm,font=\fontsize{8.0bp}{9.5bp}\selectfont]
+\foreach\i in{0,2,4,6,8}{\fill[CNLight!80](\i,-.33)rectangle(\i+1,3.16);\draw[CNBlue,dashed,thin](\i,-.33)--(\i,3.16) (\i+1,-.33)--(\i+1,3.16);}
+\foreach\y/\ttl in{2.93/比特流,2.25/不归零制,1.46/归零制,.68/曼彻斯特,-.12/差分曼彻斯特}{\node[anchor=east]at(-.4,\y){\ttl};}
+\foreach\i/\v in{0/1,1/0,2/0,3/0,4/1,5/0,6/0,7/1,8/1,9/1}{
+\node at(\i+.5,2.93){\v};
+\pgfmathsetmacro{\h}{.26*(2*\v-1)}
+\draw[CNBlue,thick](\i,2.25+\h)--(\i+1,2.25+\h);
+\draw[CNBlue,thick](\i,1.46)--(\i+.25,1.46)--(\i+.25,1.46+\h)--(\i+.66,1.46+\h)--(\i+.66,1.46)--(\i+1,1.46);
+\draw[CNBlue,thick](\i,.68+\h)--(\i+.5,.68+\h)--(\i+.5,.68-\h)--(\i+1,.68-\h);
+}
+\foreach\i in{1,4,5,7}{\draw[CNBlue,thick](\i,1.99)--(\i,2.51);}
+\foreach\i in{2,3,6,8,9}{\draw[CNBlue,thick](\i,.42)--(\i,.94);}
+\foreach\i/\v in{0/1,1/1,2/1,3/1,4/0,5/0,6/0,7/1,8/0,9/1}{\pgfmathsetmacro{\h}{.26*(2*\v-1)}\draw[CNBlue,thick](\i,-.12+\h)--(\i+.5,-.12+\h)--(\i+.5,-.12-\h)--(\i+1,-.12-\h);}
+\foreach\i in{1,2,3,5,6}{\draw[CNBlue,thick](\i,-.38)--(\i,.14);}
+\draw[CNBlue,thick](-.40,.14)--(0,.14);
+\end{tikzpicture}}

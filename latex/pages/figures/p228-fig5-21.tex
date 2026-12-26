@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=8.7mm,y=4.6mm,>=Stealth,font=\small]
+\foreach \x/\t in {0/发送方,9/接收方}{\draw[->,CNBlue](\x,7.32)--(\x,-.52)node[below right]{$t$};\node[above]at(\x,7.32){\t};}
+\foreach \y/\n in{6.95/1,5.12/2,3.29/4,1.46/8}{\draw[->,CNBlue](-1.7,\y)--(-.05,\y);\node[left,draw=CNBlue,fill=CNLight]at(-1.7,\y){$\mathrm{cwnd}=\n\ \mathrm{MSS}$};}
+\foreach \y in{6.95,5.12,3.29}{\draw[CNBlue,<->](-.25,\y)--(-.25,\y-1.81)node[midway,left]{RTT};}
+\foreach \y/\n/\s/\e in{6.95/1/1/1,5.12/2/2/3,3.29/4/4/7}{\foreach \a in{1,...,\n}{\draw[thin,CNBlue,->](0,\y-.10*\a+.1)--(9,\y-.88-.10*\a+.1);\draw[thin,CNBlue,->](9,\y-.92-.10*\a+.1)--(0,\y-1.78-.10*\a+.1);}
+\ifnum\n=1\node[above,font=\scriptsize]at(5.65,\y-.54){发送$\mathrm M_1$};\node[right,font=\scriptsize]at(9,\y-.88){确认$\mathrm M_1$};\else\node[above,font=\scriptsize]at(5.65,\y-.54){发送$\mathrm M_\s\sim\mathrm M_\e$};\node[right,font=\scriptsize]at(9,\y-.96){确认$\mathrm M_\s\sim\mathrm M_\e$};\fi}
+\foreach \i in{0,...,7}{\draw[thin,CNBlue,->](0,1.46-.105*\i)--(4.7,.64-.105*\i);}\node[right,font=\scriptsize]at(4.75,.84){发送$\mathrm M_8\sim\mathrm M_{15}$};
+\end{tikzpicture}

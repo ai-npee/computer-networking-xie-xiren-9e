@@ -1,0 +1,7 @@
+% Local, editable vector pictograms for textbook exercises 3-12 and 3-15.
+\tikzset{cnq/link/.style={draw=CNBlue,line width=.65pt},cnq/icon/.style={draw=CNBlue,fill=CNLight,line width=.5pt},
+pics/cnqpc/.style={code={\draw[cnq/icon](-.22,-.08)rectangle(.22,.22);\draw[CNBlue,fill=white](-.165,-.035)rectangle(.165,.17);\draw[cnq/icon](-.23,-.1)--(.25,-.1)--(.17,-.18)--(-.3,-.18)--cycle;}},
+pics/cnqserver/.style={code={\draw[cnq/icon](-.19,-.34)rectangle(.15,.31);\draw[cnq/icon](.15,-.34)--(.29,-.23)--(.29,.42)--(.15,.31)--cycle;\draw[cnq/icon](-.19,.31)--(-.05,.42)--(.29,.42)--(.15,.31)--cycle;\draw[CNBlue](-.14,.13)--(.1,.13)(-.14,.07)--(.1,.07)(-.14,-.19)--(.1,-.19);}},
+pics/cnqswitch/.style={code={\draw[cnq/icon](-.33,-.09)--(.29,-.09)--(.35,.12)--(-.25,.12)--cycle;\draw[CNBlue](-.33,-.09)--(-.33,-.15)--(.29,-.15)--(.29,-.09); \foreach \x in {-.22,-.12,-.02,.08,.18}{\draw[CNBlue] (\x,-.11)--++(.045,0);}}},
+pics/cnqrouter/.style={code={\filldraw[cnq/icon](-.32,0)arc(180:360:.32 and .10)--(.32,.12)arc(0:180:.32 and .10)--cycle;\draw[cnq/icon](0,.12)ellipse(.32 and .10);\draw[CNBlue,line width=.65pt](-.18,.15)--(.15,.08)(-.14,.08)--(.17,.15);}},
+pics/cnqcore/.style={code={\draw[cnq/icon](-.52,-.35)rectangle(.48,.32);\draw[cnq/icon](.48,-.35)--(.67,-.16)--(.67,.52)--(.48,.32)--cycle;\draw[cnq/icon](-.52,.32)--(-.33,.52)--(.67,.52)--(.48,.32)--cycle;\node[align=center,font=\fontsize{7bp}{7.5bp}\selectfont,inner sep=0pt] at(0,-.015){以太网\\交换机};}}}

@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,draw=CNBlue,>=Stealth]
+\foreach \y in {-1.65,-.825,0,.825,1.65}{
+ \draw[thick,fill=white](-.26,\y-.2)rectangle(.25,\y+.22);
+ \draw[thick,fill=CNNode](-.38,\y-.31)rectangle(.38,\y-.22);
+ \draw[CNBlue](.26,\y)--(6.65,{.85*\y/1.65});
+}
+\draw[fill=CNNode,fill opacity=.8,thick](3.1,0)ellipse(.85 and 2.15);
+\node at(3.1,0){接入网};
+\draw[fill=CNNode,thick](6.65,-1.85)rectangle(10.45,1.85);
+\node[align=center]at(8.55,1.0){已从互联网管理机构\\申请到一批 IP 地址};
+\node[fill=white]at(8.55,-.15){ISP};
+\node[align=center]at(-.85,0){用\\[.4em]户};
+\draw[very thick](10.45,0)--(11.5,0)--(11.3,-.25)--(13.1,-.25);
+\node[above]at(12.2,0){至互联网};
+\draw[<->](.28,-2.42)--node[fill=white]{PPP 协议}(6.6,-2.42);
+\end{tikzpicture}

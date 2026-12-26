@@ -1,0 +1,23 @@
+\CNPage{391}
+{\centering\def\CNreroute{1}\input{pages/figures/p401-fig9-14-15.tex}\CNFigCaption{9-15}{部分链路中断后路由更新示意}\par}
+
+\CNBlueText{{\fontspec{Segoe UI Symbol}①}} 交换机$\mathrm S_1$发现链路中断后，主动上报该事件。
+
+\CNBlueText{{\fontspec{Segoe UI Symbol}②}} OpenFlow协议模块解析该事件，获取事件对应的详细信息，随后将该信息发送至链路状态信息模块。
+
+\CNBlueText{{\fontspec{Segoe UI Symbol}③}} 链路状态信息模块收到链路中断信息，更新所维护的链路状态数据库，并通知路由计算应用计算新的路由。
+
+\CNBlueText{{\fontspec{Segoe UI Symbol}④}} 路由计算应用通过北向接口获取当前网络视图信息，并计算获得当前情况下的最优转发路径$\mathrm S_1\to\mathrm S_3\to\mathrm S_4$。
+
+\CNBlueText{{\fontspec{Segoe UI Symbol}⑤}} 路由计算应用将该路径发送至流表管理模块。
+
+\CNBlueText{{\fontspec{Segoe UI Symbol}⑥}} 流表管理模块根据路径信息生成流表项，并调用OpenFlow协议模块下发流表项。
+
+\CNBlueText{{\fontspec{Segoe UI Symbol}⑦}} OpenFlow协议模块将流表项下发至对应的OpenFlow交换机。交换机随后即可根据流表项正常转发分组。
+
+在上述链路故障处理过程中，当控制器发现故障后，能够迅速计算获得新的转发路径，并下发流表项完成路由切换，因此故障处理效率远远高于传统分布式路由算法，这也是SDN集中式路由决策带来的优势之一。
+
+\CNSubsection{9.1.5}{可编程数据平面}
+\par\noindent\hspace{2em}\CNMark{3}{cn.s.9.1.5.1}{9.1.5.1　OpenFlow局限性分析}\CNBlueText{9.1.5.1\quad OpenFlow局限性分析}\par
+
+OpenFlow将“匹配 $+$ 动作”的范式引入了SDN数据平面。通过这一通用、开放、与厂商无关的接口，控制平面能够控制来自不同厂商的网络设备，获取网络全局信息，并以可编程的方式定义网络处理分组的行为。然而，尽管OpenFlow为网络带来了一定的灵活性，但控制

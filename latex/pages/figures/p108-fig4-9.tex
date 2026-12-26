@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=.82cm,y=.60cm,font=\fontsize{8.4bp}{10bp}\selectfont,>=Stealth]
+\draw[CNBlue,fill=CNLight](0,0)rectangle(4.7,.57); \draw[CNBlue](4.7,0)rectangle(8.2,.57);
+\node[left]at(0,.28){IP地址};\node at(2.35,.285){网络前缀};\node at(6.45,.285){主机号（后缀）};
+\foreach \x in {0,8.2}\draw[CNBlue](\x,.61)--(\x,1.05);
+\draw[CNBlue,<->](0,.93)--(8.2,.93)node[midway,fill=white,inner sep=.5pt]{32位};
+\foreach \x in {0,4.7,8.2}\draw[CNBlue](\x,-.05)--(\x,-.69);
+\draw[CNBlue,<->](0,-.55)--(4.7,-.55)node[midway,fill=white,inner sep=.5pt]{$n$位};
+\draw[CNBlue,<->](4.7,-.55)--(8.2,-.55)node[midway,fill=white,inner sep=.5pt]{$(32-n)$位};
+\end{tikzpicture}

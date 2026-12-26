@@ -1,0 +1,16 @@
+\CNPage{81}
+\noindent 4字节的 VLAN \CNBlueText{标签(tag)}（如\CNFigRef{3-25}所示），用来指明发送该帧的计算机属于哪一个虚拟局域网。插入 VLAN 标签的帧称为802.1Q帧。
+\par\noindent{\centering\resizebox{.72\linewidth}{!}{\input{pages/figures/p092-fig3-25}}\par}
+\CNFigCaption{3-25}{插入 VLAN 标签后变成了802.1Q帧}
+\begingroup\emergencystretch=1em VLAN 标签的第0～15位是\CNBlueText{标签协议标识符 TPID (Tag Protocol IDentifier)}，设置为0x8100。收到的以太网帧在检查到源地址字段后面的16位是0x8100时，就知道这是 VLAN 标签，而不是通常的类型字段。VLAN 标签的第16～18位是\CNBlueText{优先级码点 PCP (Priority Code Point)}，可标志8种优先级，用于区分不同类型的网络流量。第19位是\CNBlueText{可丢弃指示 DEI (Drop Eligible Indicator)}，指示在网络拥塞时是否可丢弃该帧；0表示不可丢弃，1表示在必要时可丢弃。第20～31位是\CNBlueText{VLAN 标识符 VID (VLAN ID)}，它唯一地标志了802.1Q帧属于哪一个 VLAN。12位的 VID 可标志4094个不同的 VLAN（VID 为0或4095一般不使用）。插入 VLAN 标签后，802.1Q帧最后的帧校验序列 FCS 必须重新计算。\par\endgroup
+
+我们现在用\CNFigRef{3-26}的简单例子来说明802.1Q帧在什么地方出现。假定交换机\#1连接了7台计算机，组成了一个局域网（一个广播域）。现在把局域网划分为两个虚拟局域网 VLAN-10 和 VLAN-20。这里的10和20是虚拟局域网的编号，由交换机管理人员设定。这个编号就是\CNFigRef{3-25}中的 VID 字段的值。
+\par\noindent{\centering\resizebox{.78\linewidth}{!}{\input{pages/figures/p092-fig3-26}}\par}
+\CNFigCaption{3-26}{利用以太网交换机构成虚拟局域网}
+现在我们有了两个较小的广播域。每台计算机都是通过\CNBlueText{接入链路(access link)}连接到以太网交换机的。管理人员划分虚拟局域网的方法有多种。例如，按交换机的端口划分，或按 MAC 地址划分。每台主机并不知道自己的 VID 值（但交换机必须知道这些信息）。这些主机通过接入链路发送到交换机的帧都是标准的以太网帧。
+
+在一个用多台交换机连接起来的较大的局域网中，可以灵活地划分虚拟局域网，不受地理位置的限制。一个虚拟局域网的范围可以跨越不同的交换机。当然，所使用的交换机必须要能够识别和处理虚拟局域网。在\CNFigRef{3-26}中，假定在另外一层楼的交换机\#2连接了5台计算机，并与交换机\#1相连接。交换机\#2中的两台计算机加入 VLAN-10，而另外3台加入 VLAN-20。这两个虚拟局域网虽然都跨越了两台交换机，但各自是一个广播域。
+
+连接两个交换机端口之间的链路称为\CNBlueText{汇聚链路(trunk link)}或\CNBlueText{干线链路}。
+
+现在假定 A 向 B 发送帧。由于交换机\#1能够根据帧首部的目的 MAC 地址，识别 B 属于本交换机管理的 VLAN-10，因此就像在普通以太网中那样直接进行帧的转发，不需要使用

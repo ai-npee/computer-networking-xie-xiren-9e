@@ -1,0 +1,16 @@
+\par{\centering\begin{tikzpicture}[x=.88cm,y=.77cm,draw=CNBlue,font=\fontsize{8bp}{9bp}\selectfont,every node/.style={inner sep=1pt,align=center}]
+\draw (0,0) rectangle (11.7,5.95);\node at (5.88,5.62){操作系统};
+\node at (2.62,5.05){套接字描述符表\\（每一个进程一个描述符表）};
+\draw (.72,.90) rectangle (4.50,4.50);
+\foreach \i in {0,...,4}{\pgfmathsetmacro{\yy}{4.23-.49*\i}
+\node[left] at (.65,\yy){\i:};\draw (.72,\yy-.245)--(4.50,\yy-.245);
+\fill[CNBlue] (2.58,\yy) circle (2pt);
+\ifnum\i<4\draw[->] (2.58,\yy)--(5.12,\yy);\else\draw[->,line width=.8pt] (2.58,\yy)--(4.48,\yy) .. controls (6,\yy-.12) and (5.82,\yy+.2) .. (6.03,3.36) .. controls (6.13,4.27) and (6.35,4.23) .. (7.43,4.23);\fi}
+\node at (2.58,1.45){$\vdots$};
+\node at (9.32,4.74){套接字的数据结构};\draw (7.46,.30) rectangle (11.17,4.50);
+\foreach \i/\txt in {0/{协议族：PF\_INET},1/{服务：SOCK\_STREAM},2/{本地 IP 地址：},3/{远地 IP 地址：},4/{本地端口：},5/{远地端口：}}{
+\pgfmathsetmacro{\yy}{4.50-.50*\i}
+\ifnum\i>1\draw[fill=CNLight] (7.46,\yy-.50) rectangle (11.17,\yy);\else\draw (7.46,\yy-.50)--(11.17,\yy-.50);\fi
+\node[right] at (7.51,\yy-.25){\txt};}
+\node at (9.30,.90){$\vdots$};
+\end{tikzpicture}\par}

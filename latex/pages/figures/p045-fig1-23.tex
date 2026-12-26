@@ -1,0 +1,15 @@
+\resizebox{.67\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{8.5bp}{10.0bp}\selectfont,>=Stealth]
+\foreach\x/\w/\lbl in {0/1.65/A,2.48/3.85/C,7.16/1.65/B}{
+\draw[CNBlue,thick] (\x,0) rectangle(\x+\w,2.78);
+\node[above]at(\x+\w/2,2.78){主机\lbl};
+\foreach\y/\txt in {.0/物理层,.42/数据链路层,.84/网络层,1.26/传输层}{\draw[CNBlue](\x,\y+.42)--(\x+\w,\y+.42);\node at(\x+\w/2,\y+.21){\txt};}
+\node at(\x+\w/2,2.55){应用层};
+}
+\node[draw=CNBlue,ellipse,minimum width=1.20cm,minimum height=.48cm](a)at(.825,2.14){客户1};
+\node[draw=CNBlue,ellipse,minimum width=1.35cm,minimum height=.48cm](c1)at(3.40,2.14){服务器1};
+\node[draw=CNBlue,ellipse,minimum width=1.35cm,minimum height=.48cm](c2)at(5.41,2.14){服务器2};
+\node[draw=CNBlue,ellipse,minimum width=1.20cm,minimum height=.48cm](b)at(7.985,2.14){客户2};
+\draw[dashed,CNBlue,->](a)--(c1);\draw[dashed,CNBlue,->](b)--(c2);
+\node[cloud,draw=CNBlue,cloud puffs=13,cloud puff arc=105,minimum height=.95cm,minimum width=2.45cm](net)at(4.405,-.98){互联网};
+\draw[CNBlue,thick,rounded corners=6bp](.825,0)|-(net.west) (7.985,0)|-(net.east) (4.405,0)--(net.north);
+\end{tikzpicture}}

@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=1.36cm,y=.72cm,font=\fontsize{8bp}{9.5bp}\selectfont,>=Stealth]
+\foreach \i/\label in {0/{源主机 H$_1$},1/R$_1$,2/R$_2$,3/R$_3$,4/R$_4$,5/R$_5$,6/{H$_2$ 目的主机}}{\node[inner sep=1.5pt,fill=white](n\i)at(\i,0){\label};}
+\foreach \i in {0,...,5}{\pgfmathtruncatemacro{\j}{\i+1}\draw[CNBlue,->,line width=.7bp](n\i.east)--(n\j.west);\draw[CNBlue,->](\i,.32)to[bend left=31]node[above]{跳}(\j,.32);}
+\node at(2.5,-.9){间接交付};\node at(5.5,-.9){直接交付};
+\foreach \i in {.5,1.5,2.5,3.5,4.5}{\draw[CNBlue,->](2.5,-.68)--(\i,-.15);}
+\draw[CNBlue,->](5.5,-.68)--(5.5,-.15);
+\end{tikzpicture}

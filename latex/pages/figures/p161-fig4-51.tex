@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=.96cm,y=.65cm,font=\fontsize{8bp}{9bp}\selectfont,>=stealth,as/.style={draw=CNBlue,fill=CNLight,cloud,cloud puffs=9,cloud puff arc=105,minimum width=1.8cm,minimum height=.68cm,aspect=2.15,inner sep=1pt},r/.style={draw=CNBlue,fill=CNNode,text=white,ellipse,minimum width=.48cm,minimum height=.22cm,inner sep=0pt}]
+\node[as](a1)at(0,0){AS$_1$};\node[as,minimum width=1.2cm](a2)at(2.75,1.2){AS$_2$};
+\node[as,minimum width=1.2cm](a3)at(5.1,1.2){AS$_3$};\node[as](a5)at(7.65,0){AS$_5$};
+\node[as,minimum width=5.1cm,minimum height=1.7cm] (a4) at(3.88,-.83){\phantom{AS$_4$}};\node at(3.88,-1.30){AS$_4$};
+\foreach \x/\y/\n in {.85/.12/r0,1.95/-.87/r1,2.77/-.23/r2,3.48/-1.17/r3,4.12/-.1/r4,4.95/-1.10/r5,5.64/.0/r6,6.54/-.94/r7,7.0/-.01/r8}{\node[r] (\n) at(\x,\y){\tiny$\leftrightarrow$};}
+\foreach \s/\t in {r0/a2,a2/a3,a3/r8,r0/r1,r1/r2,r2/r3,r3/r4,r4/r5,r5/r6,r6/r7,r7/r8}{\draw[CNBlue](\s)--(\t);}
+\draw[CNSectionBlue,thick,->] (.55,.86) to[out=28,in=156] (7.12,.75);
+\draw[CNSectionBlue,thick,->] (.4,-.81) to[out=-35,in=-146] (7.12,-1.0);
+\node[draw=CNBlue,inner sep=2pt]at(4,2.38){经过AS$_2$和AS$_3$共2个AS的BGP路由};\node at(4,-3.03){优先选择只经过1个AS（AS$_4$）的BGP路由};
+\end{tikzpicture}

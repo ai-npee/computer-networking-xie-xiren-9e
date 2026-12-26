@@ -1,0 +1,20 @@
+\CNPage{361}
+\noindent 重复的。若采用适当的压缩算法对首部进行压缩，就可在传输时节省大量的无线信道资源。基站eNB的PDCP子层收到已压缩首部的IP分组后，就进行解压缩。
+
+下一个子层是\CNBlueText{无线链路控制 RLC (Radio Link Control)}子层。RLC子层可提供三种不同可靠性等级的运行方式。例如，对于\CNBlueText{确认方式 AM (Acknowledged Mode)}，在发送数据时，对PDCP子层传下来的PDCP协议数据单元进行分段或拼接，使其长度适合无线信道的传输。在接收数据时，则进行协议数据单元的重组，再上传到PDCP子层。RLC子层还具有分组重新排序、重复数据检测以及使用差错检测协议ARQ进行数据重传的功能。
+
+L2最下面的是\CNBlueText{媒体接入控制 MAC}子层，它在RLC子层的逻辑信道和下面物理层的传输信道之间，完成复用和分用的功能。在无线信道质量较差的环境下，MAC子层采用\CNBlueText{混合自动重传请求 HARQ (Hybrid ARQ)}协议，可以有效地减少重传次数\footnote[1]{注：HARQ在传统的ARQ协议的基础上，增加了称为软合并(soft combining)的纠错技术。HARQ把收到的差错帧不是丢弃而是缓存起来，并请求发送方进行重传。如仍有差错，则继续缓存和重传。HARQ把每次缓存的帧合并起来进行解码，提高了成功解码的概率，因而减少了重传次数。}。此外，MAC子层还按照eNB调度程序的安排，把无线资源动态分配给UE，从而保证了服务质量QoS。
+
+在发送时，物理层对MAC子层传送来的数据进行编码和调制，把比特插入每一帧中适当的时隙中，发送出去。在接收时，物理层要进行解调和解码，把收到的比特上传给MAC子层。物理层还采用一种\CNBlueText{自适应调制编码 AMC (Adaptive Modulation and Coding)}技术。基站eNB根据用户终端反馈的信道状况，动态地调整物理层采用的调制方式（QPSK, 16-QAM或64-QAM）和编码速率。当无线信道质量较差时，物理信道的传输速率可能会远小于其峰值速率，以保证无线链路的传输质量。
+
+在\CNFigRef{8-21}中，UE发送的IP分组\CNBlueText{\textcircled{\scriptsize 1}}的目的地址是BD的IP地址，记为$\mathrm{IP_D=BD}$；IP分组\CNBlueText{\textcircled{\scriptsize 1}}的源地址是UE的IP地址，记为$\mathrm{IP_S=UE}$（后面也都用这样的简单记法）。
+
+当基站eNB的PDCP把收到的数据解封后，要用协议GTP对其进行封装，并把一个GTP\CNBlueText{隧道端点标识符 TEID (Tunnel Endpoint IDentifier)}写入GTP首部中，如\CNFigRef{8-21}中所示的$\mathrm{TEID}_1$。这时，UE发送的IP分组已经被封装在一个新的IP分组\CNBlueText{\textcircled{\scriptsize 2}}里面，在隧道中传输（$\mathrm{eNB}\to\mathrm{S\!-\!GW}$）。IP分组\CNBlueText{\textcircled{\scriptsize 2}}的目的地址$\mathrm{IP_D=S\!-\!GW}$，源地址$\mathrm{IP_S=eNB}$。
+
+S-GW收到IP分组后，用同样的方法解封，并将其再次封装成在GTP隧道中传送的另一个新的IP分组\CNBlueText{\textcircled{\scriptsize 3}}（$\mathrm{S\!-\!GW}\to\mathrm{P\!-\!GW}$），把另一个GTP隧道端点标识符$\mathrm{TEID}_2$写入GTP首部。IP分组\CNBlueText{\textcircled{\scriptsize 3}}的目的地址$\mathrm{IP_D=P\!-\!GW}$，源地址$\mathrm{IP_S=S\!-\!GW}$。
+
+我们知道，eNB和S-GW之间以及S-GW和P-GW之间都会有很多IP分组封装在各自的GTP隧道中传输。因此，为了标识不同的隧道，对应每一个UE发往某个目的地址的隧道，必须分配一个GTP隧道端点标识符TEID。这也就是说，给每一个UE分配一个不同的隧道。接着，这个UE发往同一目的地址的所有IP分组，都封装在这个隧道中传输。不同的UE发送的IP分组会分配到不同的GTP隧道端点标识符TEID，因而在各自不同的隧道中传送。
+
+最后，P-GW把从GTP隧道收到的IP分组解封，得到UE发送的IP分组，转发到互联网的百度网站。
+
+为什么LTE要使用协议GTP把UE的IP分组再封装到GTP隧道中传输呢？这是因为在LTE蜂窝移动通信系统中，用户设备UE所关联的基站eNB在UE漫游时会经常改变。这就是说，同一个UE在不同时间可能使用不同的eNB或不同的S-GW。这就使得核心网中的P-GW和S-GW无法根据UE的IP地址，用传统的路由协议把IP分组转发到UE。但我们知道，在

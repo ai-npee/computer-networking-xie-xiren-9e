@@ -1,0 +1,31 @@
+\CNPage{62}\fontsize{10.3bp}{14.2bp}\selectfont
+{\centering\resizebox{.74\linewidth}{!}{\input{pages/figures/p073-fig3-9}}\par}
+\CNFigCaption{3-9}{用户到 ISP 的链路使用 PPP 协议}
+PPP 协议现在是互联网的正式标准[RFC 1661, STD51]。
+\CNMinor{1}{PPP 协议应满足的需求}
+IETF 认为，在设计 PPP 协议时必须考虑以下多方面的需求[RFC 1547]：
+
+（1）\CNBlueText{简单}\quad IETF 在设计互联网体系结构时把其中最复杂的部分放在 TCP 协议中，而网际协议 IP 则相对比较简单，它提供的是不可靠的数据报服务。在这种情况下，数据链路层没有必要提供比 IP 协议更多的功能。因此，接收方每收到一个帧，只进行 CRC 校验。如 CRC 校验正确，就接受这个帧；反之，就丢弃这个帧，\CNBlueText{其他什么也不做}。
+
+（2）\CNBlueText{封装成帧}\quad PPP 协议必须规定特殊的字符作为\CNBlueText{帧定界符}（即标志一个帧的开始和结束的字符），以便使接收端能从收到的比特流中准确地找出帧的开始和结束位置。
+
+（3）\CNBlueText{透明性}\quad PPP 协议必须保证数据传输的透明性。这就是说，如果数据中碰巧出现了和帧定界符一样的比特组合，就要采取有效的措施来解决这个问题（见 3.2.2 节）。
+
+（4）\CNBlueText{多种网络层协议}\quad PPP 协议必须能够\CNBlueText{在同一条物理链路上同时支持多种网络层协议}的运行。
+
+（5）\CNBlueText{多种类型链路}\quad PPP 协议必须能够在多种类型的链路上运行。
+
+（6）\CNBlueText{差错检测(error detection)}\quad PPP 协议必须能够对接收端收到的帧进行检测，并\CNBlueText{立即丢弃有差错的帧}。继续向前传送无用的错误帧，必然会白白浪费许多网络资源。
+
+（7）\CNBlueText{检测连接状态}\quad PPP 协议必须具有一种机制，能够及时（不超过几分钟）自动检测出链路是否处于正常工作状态。
+
+（8）\CNBlueText{最大传输单元}\quad PPP 协议必须设置\CNBlueText{最大传输单元 MTU}\footnotemark[1]。若发送的分组长度超过 MTU 的数值，PPP 就要丢弃这样的帧，并返回差错。需要强调的是，MTU 是数据链路层的帧可以载荷的\CNBlueText{数据部分}的最大长度，而\CNBlueText{不是帧的总长度}。
+
+（9）\CNBlueText{网络层地址协商}\quad PPP 协议必须提供一种机制使通信的两个网络层的实体能够通过协商知道或配置彼此的网络层地址。
+
+（10）\CNBlueText{数据压缩协商}\quad PPP 协议必须提供一种方法来协商使用数据压缩算法。但 PPP 协议并不要求对数据压缩算法进行标准化。
+\CNMinor{2}{PPP 协议的组成}
+PPP 协议由三个部分组成：
+
+（1）\CNBlueText{封装成帧}\quad PPP 协议能封装多种网络层协议的数据分组，使得这些数据分组能够在 PPP 链路上传输。
+\footnotetext[1]{\normalfont\fontsize{8bp}{10.5bp}\selectfont 注：MTU 的默认值是 1500 字节。在 RFC 1661 中，MTU 叫作最大接收单元 MRU (Maximum Receive Unit)。}

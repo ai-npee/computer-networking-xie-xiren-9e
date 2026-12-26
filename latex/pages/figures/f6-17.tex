@@ -1,0 +1,42 @@
+\begin{center}
+\begin{tikzpicture}[x=0.82cm,y=0.67cm,line width=.5pt,draw=CNBlue,font=\fontsize{7bp}{8bp}\selectfont,
+dev/.style={fill=CNBlue!12},key/.style={ellipse,draw=CNBlue,fill=white,inner xsep=2pt,inner ysep=0pt,font=\rmfamily\scriptsize},lbl/.style={align=center,inner sep=1pt}]
+\draw[line width=1pt] (2.8,2.85)--(11.3,2.85);
+\foreach \x in {2.8,11.3}\fill[CNBlue] (\x-.05,2.8) rectangle (\x+.05,2.9);
+\draw[dev,rounded corners=6pt] (.32,4.02) .. controls (-.35,4.13) and (-.1,4.75) .. (.26,4.76) .. controls (.32,5.16) and (1.02,5.13) .. (1.16,5.01) .. controls (1.55,5.42) and (2.1,5.17) .. (2.19,4.98) .. controls (2.87,5.13) and (3.05,4.76) .. (2.79,4.55) .. controls (3.25,4.05) and (2.72,3.85) .. (2.32,3.87) .. controls (1.77,3.57) and (.97,3.58) .. (.72,3.94) -- cycle;
+\node at (1.4,4.46){互联网};
+\draw (2.87,4.32)--(4.23,3.94);
+\foreach \x in {4.6,9.1}{
+\draw (\x,2.85)--(\x,3.86);
+\draw[dev] (\x-.52,3.86) arc (180:360:.52 and .15)--(\x+.52,4.08) arc (0:180:.52 and .15)--cycle;
+\draw[dev] (\x,4.08) ellipse (.52 and .15);
+\draw[->] (\x-.22,4.02)--(\x+.23,4.14);
+\draw[->] (\x-.22,4.15)--(\x+.23,4.03);
+\node[key] at (\x+.13,3.82){A};
+\node[lbl] at (\x,4.56){被管设备};}
+\foreach \x/\yy in {6.9/3.73,11.2/3.91}{
+\draw (\x,2.85)--(\x,\yy);
+\draw[dev] (\x-.36,\yy+.15) rectangle (\x+.36,\yy+.83);
+\draw[fill=white] (\x-.28,\yy+.26) rectangle (\x+.28,\yy+.74);
+\draw[dev] (\x-.36,\yy+.15)--(\x-.49,\yy-.03)--(\x+.49,\yy-.03)--(\x+.36,\yy+.15)--cycle;
+\node[key] at (\x,\yy+.06){A};\node[lbl] at (\x,\yy+1.10){被管设备};}
+\draw (3.6,2.85)--(3.6,2.38);
+\draw[dev] (3.26,1.00) rectangle (3.94,2.38);
+\draw (3.36,1.19)--(3.82,1.19) (3.36,1.30)--(3.82,1.30);
+\node[key] at (3.74,1.50){A};\node[lbl,left] at (3.19,1.86){被管设备};
+\draw (7.97,2.85)--(7.97,2.24);
+\draw[dev] (7.53,1.52) rectangle (8.37,2.28);
+\draw (7.59,1.63) rectangle (8.30,2.19);
+\node[key] (m) at (7.97,2.03){M};
+\foreach \x/\yy in {4.73/3.82,6.9/3.79,9.23/3.82,11.2/3.97,3.74/1.50}{\draw[CNBlue,densely dashed,<->] (m)--(\x,\yy);}
+\draw[dev] (7.18,1.43)--(8.65,1.43)--(9.0,1.14)--(7.42,1.14)--cycle;
+\draw (7.39,1.14)--(7.18,.08)--(7.95,.05)--(7.81,1.14) (8.75,1.14)--(8.88,.29);
+\draw[dev] (9.03,1.32).. controls (8.90,1.82) and (8.73,1.99) ..(8.96,2.16) .. controls (9.43,2.43) and (9.64,1.63) .. (9.55,1.24)--(9.51,.96)--(8.78,.88)--(8.66,.17)--(8.39,.15)--(8.44,1.05)--cycle;
+\draw[dev] (8.96,2.35) circle(.16);
+\draw[dev] (9.04,1.93)--(8.84,1.54)--(8.36,1.54)--(8.34,1.66)--(8.72,1.71)--(8.90,2.02);
+\node[lbl] at (10.30,1.60){网络\\管理员};\node[lbl,left] at (7.49,1.68){管理站};
+\node[fill=white,inner sep=0.5pt,rotate=8] at (5.55,1.99){网管协议};
+\node[key] at (.19,.64){M};\node[anchor=west] at (.50,.64){—— 管理程序（运行 SNMP 客户程序）};
+\node[key] at (.19,.14){A};\node[anchor=west] at (.50,.14){—— 代理程序（运行 SNMP 服务器程序）};
+\end{tikzpicture}
+\end{center}

@@ -1,0 +1,14 @@
+\resizebox{.73\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{6.9bp}{8.6bp}\selectfont]
+\tikzset{cnnet/.style={draw=CNBlue,fill=white,cloud,cloud puffs=8,cloud puff arc=95,minimum width=.9cm,minimum height=.62cm,inner sep=0.5pt},cnrouter/.style={draw=CNBlue,fill=CNNode,ellipse,minimum width=.52cm,minimum height=.27cm,inner sep=.3pt}}
+\fill[CNLight] (0,0) ellipse (4.1 and 1.72);
+\filldraw[draw=CNBlue,dashed,fill=white] (0,0) ellipse (2.98 and 1.02);
+\node[draw=CNBlue,fill=white,inner sep=2pt]at(.45,1.51){互联网的边缘部分};
+\node[draw=CNBlue,fill=white,inner sep=2pt]at(.05,.12){互联网的核心部分};
+\foreach\x/\y/\k in {-2.62/.22/n1,.05/.73/n2,2.42/.20/n3,-.72/-.65/n4,1.28/-.52/n5}{\node[cnnet](\k)at(\x,\y){网络};}
+\foreach\x/\y/\k in {-1.4/.77/r1,1.14/.77/r2,-1.77/-.52/r3,.05/-.96/r4}{\node[cnrouter](\k)at(\x,\y){\tiny\color{white}$\leftrightarrow$};\node[above=1pt,font=\fontsize{6.2bp}{7.5bp}\selectfont]at(\k.north){路由器};}
+\foreach\a/\b in {n1/r1,r1/n2,n2/r2,r2/n3,n1/r3,r3/n4,n4/r4,r4/n5,n5/r2}{\draw[CNBlue](\a)--(\b);}
+\newcommand\pcnine[4]{\draw[CNBlue](#4)--(#1,#2);\begin{scope}[shift={(#1,#2)}]\filldraw[fill=CNLight,draw=CNBlue](-.16,-.08)rectangle(.16,.16);\fill[white](-.125,-.045)rectangle(.125,.125);\filldraw[fill=CNNode,draw=CNBlue](-.21,-.17)--(.21,-.17)--(.14,-.08)--(-.14,-.08)--cycle;\def\dir{#3}\def\east{east}\ifx\dir\east\node[anchor=east]at(-.26,0){主机};\else\node[anchor=west]at(.26,0){主机};\fi\end{scope}}
+\pcnine{-2.25}{1.16}{east}{n1}\pcnine{-3.58}{.13}{east}{n1}\pcnine{-3.06}{-1.03}{east}{n1}
+\pcnine{3.24}{.91}{east}{n3}\pcnine{3.58}{-.04}{west}{n3}
+\pcnine{-1.03}{-1.46}{west}{n4}\pcnine{2.15}{-1.25}{west}{n5}
+\end{tikzpicture}}

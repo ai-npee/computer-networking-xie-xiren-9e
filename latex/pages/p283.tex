@@ -1,0 +1,25 @@
+\CNPage{283}
+\noindent 请求 ID，可使管理进程识别返回的响应对应于哪一个请求报文。
+
+(2) \CNBlueText{差错状态(error status)}\quad 在请求报文中，这个字段是 0。当代理进程响应时，就填入 0～18 中的一个数字。例如，0 表示 noError（一切正常），1 表示 tooBig（代理无法把回答装入一个 SNMP 报文之中），2 表示 noSuchName（操作指明了一个不存在的变量），3 表示 badValue（无效值或无效语法），等等[RFC 3416, STD62]。
+
+(3) \CNBlueText{差错索引(error index)}\quad 在请求报文中，这个字段是 0。当代理进程响应时，若出现 noSuchName, badValue 或 readOnly 差错，代理进程就设置一个整数，指明有差错的变量在变量列表中的偏移。
+
+(4) \CNBlueText{变量绑定(variable-bindings)}\quad 指明一个或多个变量的名和对应的值。在请求报文中，变量的值应忽略（类型是 NULL）。
+
+为了大致了解 ASN.1 给出的定义的形式，下面给出定义 GetRequest-PDU 的例子。
+\par{\centering\fontsize{8.3bp}{11bp}\selectfont\setlength{\tabcolsep}{0pt}
+\begin{tabular*}{.94\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+\texttt{GetRequest-PDU ::= [0]}&\texttt{\{}\texttt{[0]} 表示上下文类，编号为 0\texttt{\}}\\
+\texttt{\hspace{1em}IMPLICIT SEQUENCE\quad \{}&\texttt{\{}类型是 \texttt{SEQUENCE\}}\\
+\texttt{\hspace{2em}request-id\hspace{4em}integer32,}&\texttt{\{}类型是 \texttt{integer32\}}\\
+\texttt{\hspace{2em}error-status\hspace{3em}INTEGER \{0..18\},}&\texttt{\{}取值为 \texttt{0}～\texttt{18} 的整数\texttt{\}}\\
+\texttt{\hspace{2em}error-index\hspace{3.5em}INTEGER \{0..max-bindings\},}&\texttt{\{}取值为 \texttt{0}～\texttt{max-bindings} 的整数\texttt{\}}\\
+\texttt{\hspace{2em}variable-bindings\hspace{.5em}VarBindList\}}&\texttt{\{}类型是 \texttt{VarBindList\}}\\
+\end{tabular*}\par}\smallskip
+但变量 VarBindList 是什么类型呢？还需要继续定义（这里从略）。前面 ASN.1 定义的第二行中的 IMPLICIT 叫作隐式标记，是为了在进行编码时可省去对 IMPLICIT 后面的类型(SEQUENCE)的编码，使最后得出的编码更加简洁。
+
+下面我们假定管理者发送 GetRequest-PDU，为的是从某路由器的代理进程获得“收到 UDP 数据报的数目”的信息。从\CNLink{cn.fig.6-18}{图 6-18} 可以查出，mib-2 下面的第 7 个节点是 udp，而 udp 节点下面的第 1 个节点就是 udpInDatagrams。由于这个节点已经是叶节点（即没有连接在它下面的子节点了），读取这个节点的数值时应在节点标识符后面加上 0，即 1.3.6.1.2.1.7.1.0。这样，可得出 GetRequest-PDU 的 ASN.1 编码，如\CNLink{cn.fig.6-22}{图 6-22} 所示。
+\input{pages/figures/f6-22.tex}
+\CNFigCaption{6-22}{GetRequest-PDU 的 ASN.1 编码}
+可以把\CNLink{cn.fig.6-22}{图 6-22} 中各字段的十六进制编码表示如下。

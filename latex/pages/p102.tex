@@ -1,0 +1,20 @@
+\CNPage{102}
+我们应当注意到：
+\begin{itemize}[leftmargin=3em,label={\color{CNNode}\textbullet},itemsep=0pt,parsep=0pt,topsep=0pt]
+\item 在同一个局域网上的主机或路由器的IP地址中的\CNBlueText{网络前缀必须是同样的}，即必须具有\CNBlueText{同样的网络号}。
+\item \CNFigRef{4-12}中的网络地址（用粗体字加下划线表示）上的主机号必定是全0。例如，LAN$_3$的网络地址是1.1.1.16/29 = \underline{00000001 00000001 00000001 00010}000。在二进制表示的IP地址中，前29位有下划线的数字是网络前缀，最后3位为主机号，是全0。
+\item \CNFigRef{4-12}中的所有设备都有自己的MAC地址（都未画出）。请注意，\CNFigRef{4-12}中以太网交换机连线上画出的小圆圈是主机或路由器的IP地址，并不是以太网交换机的IP地址。以太网交换机是链路层设备，通常只使用MAC地址。用以太网交换机连接的几个网段合起来仍然是一个局域网，只使用同样的网络前缀，例如LAN$_2$。
+\item 路由器总是具有两个或两个以上的IP地址，即路由器每个接口的IP地址的\CNBlueText{网络前缀都不同}。
+\item 当两台路由器直接相连时（例如通过一条租用线路），在连线两端的接口处，可以分配也可以不分配IP地址。如分配了IP地址，则这一段连线就构成了只包含一段线路的特殊“网络”（如图中的N$_1$, N$_2$和N$_3$）。之所以叫作“网络”是因为它有IP地址。这种网络仅需两个IP地址，因此这里就使用了/31地址块。这种地址块专门为\CNBlueText{点到点}连接\CNNote{注：请注意，\CNBlueText{点到点 P2P(Point-to-Point)}与\CNBlueText{点对点 P2P(Peer-to-Peer)}的英文缩写相同，但意思完全不同。}链路的两端使用[RFC 3021，建议标准]，只有1位的主机号只能是0或1。为了节省IP地址资源，对于点到点连接链路构成的这种特殊“网络”，现在也可不分配IP地址。这种特殊网络就叫作\CNBlueText{无编号网络(unnumbered network)}或\CNBlueText{匿名网络(anonymous network)} [COME14]。
+\end{itemize}
+
+\CNSubsection{4.1.5}{IP地址与MAC地址}
+
+在学习IP地址时，一定要弄懂IP地址与\CNBlueText{MAC地址}的区别。在局域网中，由于MAC地址已固化在网络适配器的ROM中，因此MAC地址又称为\CNBlueText{硬件地址}或\CNBlueText{物理地址}。物理地址的反义词就是虚拟地址、软件地址或逻辑地址，IP地址就属于这类地址。
+
+\CNFigRef{4-13}说明了这两种地址的区别。从层次的角度看，\CNBlueText{MAC地址是数据链路层使用的地址}，而\CNBlueText{IP地址是网络层和以上各层使用的地址，是一种逻辑地址}（称IP地址为逻辑地址是因为IP地址是用软件实现的）。
+
+{\centering\input{pages/figures/p113-fig4-13.tex}\par}
+\CNFigCaption{4-13}{IP地址与MAC地址的区别}
+
+在发送数据时，数据从高层下到低层，然后才到通信链路上传输。使用IP地址的IP数据报一旦交给了数据链路层，就被封装成MAC帧了。MAC帧在传送时使用的源地址和目的地址都是MAC地址，这两个MAC地址都写在MAC帧的首部中。

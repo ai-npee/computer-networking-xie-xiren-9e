@@ -1,0 +1,12 @@
+\begin{center}\begin{tikzpicture}[font=\scriptsize,>=Stealth,x=.9cm,y=.6cm]
+\usetikzlibrary{decorations.pathreplacing}
+\draw[CNBlue] (0,0) rectangle (10,.65);
+\foreach \x/\s in {0/SOH,2.8/EOT,9.28/EOT}{\filldraw[fill=CNLight,draw=CNBlue](\x,0)rectangle(\x+.72,.65);\node at (\x+.36,.325){\s};}
+\draw[CNBlue,<->] (0,1.4)--node[fill=white]{完整的帧}(10,1.4);
+\draw[CNBlue,<->] (.72,.95)--node[fill=white]{数据部分}(9.28,.95);
+\draw[CNBlue] (0,.72)--(0,1.56) (10,.72)--(10,1.56);
+\draw[CNBlue,->] (2.75,1.92)--(3.16,.65);\node[above] at (2.75,1.92){出现了“EOT”};
+\draw[CNBlue,decorate,decoration={brace,mirror,amplitude=4pt}] (0,-.03)--(3.52,-.03) node[midway,below=5pt,align=center]{被接收端\\误认为是一个帧};
+\draw[CNBlue,decorate,decoration={brace,mirror,amplitude=4pt}] (3.55,-.03)--(10,-.03)node[midway,below=5pt]{被接收端当作无效帧而丢弃};
+\draw[CNBlue,->] (0,-.58)--(0,0);\node[below] at (0,-.58){发送在前};
+\end{tikzpicture}\end{center}

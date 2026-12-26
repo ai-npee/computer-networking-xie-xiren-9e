@@ -1,0 +1,28 @@
+\resizebox{.75\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{7.2bp}{8.5bp}\selectfont,>=Stealth]
+\filldraw[fill=CNNode,draw=CNBlue] (1.25,1.0)--(1.25,.06)arc[start angle=180,end angle=360,x radius=.57,y radius=.17]--(2.39,1.0);
+\filldraw[fill=CNNode!80,draw=CNBlue](1.82,1.0)ellipse(.57 and .17);
+\draw[white,->,line width=.7pt](1.49,1.08)--(2.16,.94);
+\draw[white,->,line width=.7pt](1.49,.91)--(2.16,1.06);
+\node[above]at(1.82,1.2){路由器};
+\filldraw[fill=CNNode,draw=CNBlue](7.7,1.03)--(7.7,.65)arc[start angle=180,end angle=360,x radius=.59,y radius=.17]--(8.88,1.03);
+\filldraw[fill=CNNode!80,draw=CNBlue](8.29,1.03)ellipse(.59 and .17);
+\draw[white,->,line width=.7pt](7.94,1.12)--(8.61,.95);
+\draw[white,->,line width=.7pt](7.94,.94)--(8.61,1.09);
+\node[above]at(8.29,1.24){路由器};
+\fill[CNLight](2.38,.70)rectangle(7.71,1.03);
+\draw[CNBlue,thin](2.38,.70)--(7.71,.70) (2.38,1.03)--(7.71,1.03);
+\draw[CNBlue,->](2.65,.87)--(4.25,.87);
+\draw[CNBlue,->](6.56,.87)--(7.65,.87);
+\foreach\j in{0,...,6}{\draw[CNBlue,thin](4.45+.16*\j,.86)--++(.08,0)--++(0,.10)--++(.08,0)--++(0,-.10);}
+\node at(6.0,.87){$\cdots$};
+\node[above]at(5.2,1.03){传输信道};
+\draw[CNBlue,->](2.61,.49)--(7.45,.49);
+\node[below]at(5.1,.49){传输信道上产生传播时延};
+\draw[CNBlue,fill=CNLight](-.02,.79)rectangle(.98,.92);
+\draw[CNBlue,->](.98,.855)--(1.25,.855);
+\foreach\x in{.42,.73,1.02,1.30,1.55,1.80,2.04,2.30,2.54}{\filldraw[draw=CNBlue,fill=CNLight] (\x,.27)--++(.18,-.09)--++(0,-.19)--++(-.18,.09)--cycle;}
+\draw[CNBlue,->](.48,.13)--(1.22,.13);\draw[CNBlue,->](2.38,.13)--(3.18,.13);
+\node[above]at(.79,.34){分组};\node[below]at(1.82,.04){队列};\node at(1.82,.44){\scriptsize 排队时延};
+\node[align=center]at(.80,1.80){路由器产生\\处理时延};\draw[CNBlue](.96,1.55)--(1.47,.89);
+\node[align=center]at(3.18,1.79){发送器产生\\发送时延};\draw[CNBlue](3.09,1.54)--(2.31,.83);
+\end{tikzpicture}}

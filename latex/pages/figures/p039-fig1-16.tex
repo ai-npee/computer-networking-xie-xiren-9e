@@ -1,0 +1,20 @@
+\resizebox{.84\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{8.2bp}{10bp}\selectfont]
+\newcommand{\CNStackLayer}[5]{\filldraw[fill=white,draw=CNBlue] ({#1},{#2})rectangle({#1+#3},{#2+#4});\filldraw[fill=CNLight,draw=CNBlue]({#1+#3},{#2})--({#1+#3+.22},{#2+.20})--({#1+#3+.22},{#2+#4+.20})--({#1+#3},{#2+#4})--cycle;\node[align=center]at({#1+#3*.54},{#2+#4/2}){#5};}
+\newcommand{\CNStackTop}[3]{\filldraw[fill=CNLight!25,draw=CNBlue]({#1},{#2})--({#1+.22},{#2+.20})--({#1+#3+.22},{#2+.20})--({#1+#3},{#2})--cycle;}
+\node at(1.38,4.40){OSI 的体系结构};
+\foreach\i/\lab in{1/物理层,2/数据链路层,3/网络层,4/传输层,5/会话层,6/表示层,7/应用层}{\CNStackLayer{0}{.54*(\i-1)}{2.6}{.54}{\lab}\node at(.28,{.54*(\i-.5)}){\i};}
+\CNStackTop{0}{3.78}{2.6}
+\node[below]at(1.30,0){(a) OSI 的七层协议};
+\node at(5.20,4.40){TCP/IP 的体系结构};
+\CNStackLayer{3.34}{0}{3.45}{1.04}{链路层（网络接口层）\\物理硬件}
+\CNStackLayer{3.34}{1.04}{3.45}{.54}{互联网层 (IP)}
+\CNStackLayer{3.34}{1.58}{3.45}{.54}{传输层（TCP 或 UDP）}
+\CNStackLayer{3.34}{2.12}{3.45}{1.66}{应用层\\（各种应用层协议如\\DNS, HTTP, SMTP 等）}
+\CNStackTop{3.34}{3.78}{3.45}
+\node[below]at(5.10,0){(b) TCP/IP 的四层协议};
+\node at(8.92,4.40){五层协议的体系结构};
+\foreach\i/\lab in{1/物理层,2/数据链路层,3/网络层,4/传输层}{\CNStackLayer{7.62}{.54*(\i-1)}{2.62}{.54}{\lab}\node at(7.89,{.54*(\i-.5)}){\i};}
+\CNStackLayer{7.62}{2.16}{2.62}{1.62}{应用层}\node at(7.89,2.97){5};
+\CNStackTop{7.62}{3.78}{2.62}
+\node[below]at(8.93,0){(c) 讲述原理的五层协议};
+\end{tikzpicture}}

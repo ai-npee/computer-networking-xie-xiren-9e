@@ -1,0 +1,34 @@
+\CNPage{44}
+\CNTabCaption{2-1}{常用绞合线的类别、带宽、特点和典型应用}
+{\centering\fontsize{8bp}{10.4bp}\selectfont\setlength{\tabcolsep}{2.8bp}\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{|p{.13\linewidth}|p{.11\linewidth}|p{.30\linewidth}|X|}
+\hline
+\rowcolor{CNLight} 绞合线类别&带宽&\centering 特点&\centering\arraybackslash 典型应用\\\hline
+3&16 MHz&2对4芯双绞线&模拟电话；传统以太网（10 Mbit/s）\\\hline
+5&100 MHz&与3类相比增加了绞合度&传输速率100 Mbit/s（距离100 m）\\\hline
+5E（超5类）&125 MHz&与5类相比衰减更小&传输速率1 Gbit/s（距离100 m）\\\hline
+6&250 MHz&改善了串扰等性能，可使用屏蔽双绞线&传输速率10 Gbit/s（距离35～55 m）\\\hline
+6A&500 MHz&改善了串扰等性能，可使用屏蔽双绞线&传输速率10 Gbit/s（距离100 m）\\\hline
+7&600 MHz&必须使用屏蔽双绞线&传输速率超过10 Gbit/s，距离100 m\\\hline
+8&2000 MHz&必须使用屏蔽双绞线&传输速率25 Gbit/s或40 Gbit/s，距离30 m\\\hline
+\end{tabularx}\par}
+
+无论是哪种类别的双绞线，衰减都随频率的升高而增大。使用更粗的导线可以降低衰减，但却增加了导线的重量和价格。信号应当有足够大的振幅，以便在噪声干扰下能够在接收端正确地被检测出来。双绞线的最高速率还与数字信号的编码方法有很大的关系。
+
+\CNMinor{2}{同轴电缆}
+\noindent\begin{minipage}[t]{.58\linewidth}\setlength{\parindent}{2em}
+同轴电缆由内导体铜质芯线（单股实心线或多股绞合线）、绝缘层、网状编织的外导体屏蔽层（也可以是单股的）以及绝缘保护套层所组成（如\CNFigRef{2-7}所示）。由于外导体屏蔽层的作用，同轴电缆具有很好的抗干扰特性，被广泛用于传输较高速率的数据。
+\end{minipage}\hfill
+\begin{minipage}[t]{.40\linewidth}\vspace{0pt}\centering
+\input{pages/figures/p055-fig2-7.tex}\CNFigCaption{2-7}{同轴电缆的结构}
+\end{minipage}\par
+目前同轴电缆主要用在有线电视网的居民小区中。同轴电缆的带宽取决于电缆的质量。同轴电缆的带宽通常在1 GHz以下，但特殊的同轴电缆带宽可达4 GHz甚至更高。
+
+\CNMinor{3}{光缆}
+光纤通信就是利用光导纤维（以下简称为光纤）传递光脉冲来进行通信的。有光脉冲相当于1，而没有光脉冲相当于0。由于可见光的频率非常高，约为$10^8$ MHz的量级，因此一个光纤通信系统的传输带宽远远大于目前其他各种传输媒体的带宽。
+
+光纤是光纤通信的传输媒体。在发送端有光源，可以采用发光二极管或半导体激光器，它们在电脉冲的作用下能产生光脉冲。在接收端利用光电二极管做成光检测器，在检测到光脉冲时可还原出电脉冲。由激光器产生的光就叫作\CNBlueText{激光}。
+
+光纤通常由非常透明的石英玻璃拉成细丝，主要由纤芯和包层构成双层同心圆柱体。纤芯很细，其直径只有8～100 $\mu$m（$1\,\mu\mathrm{m}=10^{-6}\,\mathrm{m}$）。光波正是通过纤芯进行传导的。包层较纤芯有较低的折射率。当光线从高折射率的媒体射向低折射率的媒体时，其折射角将大于入射角（如\CNFigRef{2-8}所示）。因此，如果入射角足够大，就会出现全反射，即光线碰到包层时就会折射回纤芯。这个过程不断重复，光也就沿着光纤传输下去。
+
+{\centering\input{pages/figures/p055-fig2-8.tex}\CNFigCaption{2-8}{光线在光纤中的折射}\par}

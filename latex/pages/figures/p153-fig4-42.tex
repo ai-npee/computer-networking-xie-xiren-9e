@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,font=\fontsize{8bp}{9.5bp}\selectfont,line width=.45pt]
+\draw[draw=CNBlue,fill=CNLight!30] (19,16) rectangle(91,23);\draw[CNBlue](42,16)--(42,23);\node at(30.5,19.5){OSPF分组首部};\node at(66.5,19.5){类型1至类型5的OSPF分组};
+\draw[draw=CNBlue,fill=CNLight!20] (0,4.2) rectangle(91,11.5);\draw[CNBlue](19,4.2)--(19,11.5);
+\draw[->,CNBlue,thick] (56,16)--(56,11.7);
+\node at(9.5,7.8){IP数据报首部};\draw[<->,CNBlue] (19.4,7.8)--(90.5,7.8) node[midway,fill=CNLight!20,inner sep=.6mm]{OSPF分组};
+\draw[->,CNBlue,thick](0,8)--(-7,8);
+\draw[CNBlue] (0,3.8)--(0,-.8) (91,3.8)--(91,-.8);
+\draw[<->,CNBlue](0,1)--(91,1) node[midway,fill=white,inner sep=.4mm]{IP数据报};
+\end{tikzpicture}

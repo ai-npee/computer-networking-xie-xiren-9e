@@ -1,0 +1,8 @@
+\par{\centering\begin{tikzpicture}[x=.87cm,y=.77cm,draw=CNBlue,font=\fontsize{8bp}{10bp}\selectfont,every node/.style={align=left,inner sep=1pt}]
+\draw (0,0) rectangle (8.0,3.8);\draw[fill=CNLight] (0,1.42) rectangle (8,1.90);
+\foreach \x/\t in {1.35/1,3.72/2,6.68/{$n$}}{\node [ellipse,draw=CNBlue,minimum height=.54cm,minimum width=1.65cm] at (\x,3.12){应用程序 \t};}
+\node at (5.18,3.12){$\cdots$};
+\foreach \x/\z in {1.35/1.35,1.53/3.72,3.72/3.72,3.94/5.28,6.68/6.68,6.41/3.72,6.25/1.35}{\draw[->] (\x,2.86)--(\z,1.92);}
+\node at (4,1.66){由应用程序调用的系统函数};\node at (4,.75){包括 TCP/IP 协议软件的操作系统内核};
+\foreach \y/\t in {3.13/{在用户地址空间中\\的应用程序},1.68/{系统调用接口},.75/{系统地址空间中\\的协议软件}}{\draw[<-] (8.02,\y)--(9.03,\y);\node[right] at (9.10,\y){\t};}
+\end{tikzpicture}\par}

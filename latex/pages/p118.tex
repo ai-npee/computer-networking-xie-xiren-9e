@@ -1,0 +1,23 @@
+\CNPage{118}
+\providecommand{\CNnetfourbadge}[1]{\tikz[baseline=(m.base)]\node[circle,fill=CNBlue,text=white,inner sep=.12ex,font=\bfseries\scriptsize](m){#1};}
+{\centering\input{pages/figures/p129-fig4-29.tex}\par}
+\CNFigCaption{4-29}{DHCP协议的四报文交换过程}
+
+(1) 所有主机在连网后都要设法在网上找到一个DHCP服务器。作为DHCP客户的主机A并不知道本网络上DHCP服务器的IP地址。因此主机A只能用广播方式发送一个\CNBlueText{发现报文\CNnetfourbadge{1}DHCPDISCOVER}，试图发现在本网络上的DHCP服务器。实际上，A发送的是UDP报文，封装成IP数据报后，在本网络上广播发送出去。这时A发送的IP数据报的目的IP地址是全1，即255.255.255.255。主机A目前还没有自己的IP地址，因此A发送的IP数据报的源IP地址必须设为全0。为简单起见，下面的讨论我们可以略过UDP（UDP将在第5章\CNSectionRef{5.2}中学习）。
+
+(2) 在本网络上的所有主机都能够收到这个广播分组，但只有DHCP服务器才对此广播分组进行回答。DHCP服务器从其IP\CNBlueText{地址池(address pool)}中取一个地址分配给A。DHCP服务器向A发送\CNBlueText{提供报文\CNnetfourbadge{2}DHCPOFFER}，表示“提供”了IP地址等配置信息。
+
+这时我们要注意以下几点。
+
+首先，DHCP服务器向主机A提供的并不仅仅是一个IP地址，因为主机A仅有一个IP地址并不能在互联网上正常工作。DHCP服务器还必须给主机A配置以下的几个项目：
+\begin{itemize}[leftmargin=3em,label={\color{CNBlue}\small$\bullet$},nosep]
+\item \CNBlueText{子网掩码}\quad 有了IP地址和子网掩码，主机才能知道所连接的网络前缀。
+\item \CNBlueText{默认路由器地址（或默认网关地址）}\quad 主机A要和互联网上的其他主机通信，必须知道在什么地方有路由器可以转发A发送的IP数据报。
+\item \CNBlueText{域名服务器DNS地址}\quad 我们将在第6章\CNSectionRef{6.1}讨论DNS的重要作用。现在只需知道没有DNS地址是不能上网的。
+\end{itemize}
+
+其次，DHCP服务器还必须给出IP地址的\CNBlueText{租用期}。设定IP地址的租用期是必要的（这就是说，分配给A的IP地址只能暂时使用一段时间，并非永久使用），否则DHCP服务器的IP地址池以后就会逐渐枯竭，没有IP地址分配给需要地址的主机了。租用期没有固定的标准默认值。不同的DHCP服务器软件、网络设备或操作系统可能会有不同的默认租用期设置。常见的默认租用期有8小时、24小时或1周。但网络管理员可以根据网络需求自定义DHCP租用期。对于相对稳定的办公网络，可设置较长的租用期（如几天或一周）。对于人员流动频繁的公共网络（如咖啡店Wi-Fi），可设置较短的租用期（如几小时）。
+
+但IP地址的动态配置并未全部完成。这是因为本网络上可能有不止一个DHCP服务器。如果本网络上的多个DHCP服务器同时给主机A发送了提供报文，那么主机A必须只选择其中的一个IP地址。即使只有一个DHCP服务器向主机A发送了提供报文，主机A也必须向DHCP服务器确认所分配的IP地址以及其他的一些配置项目。因此主机A必须对DHCP服务器发来的提供报文发送确认。
+
+(3) 主机A广播发送\CNBlueText{请求报文\CNnetfourbadge{3}DHCPREQUEST}，此报文表明，主机A选择了一个提供IP地址的DHCP服务器，并向该服务器表示确认：“我选择这个IP地址，请为我保留它。”主机A发送的请求报文\CNBlueText{\CNnetfourbadge{3}}，还用于通知其他DHCP服务器，主机A只选择了一个DHCP服务器的IP

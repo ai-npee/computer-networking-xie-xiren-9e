@@ -1,0 +1,28 @@
+\CNPage{364}\begingroup\emergencystretch=3em\relax
+我们在前面8.1.1节中曾简单地介绍了物联网IoT。物联网发展很快，在4G时代就已经有了一些应用，但5G明确地把物联网作为一个非常重要的应用领域。
+
+现在5G标准的制定机构3GPP把5G的传输业务划分为以下三大应用场景[3GPP R15\string~R17]：
+
+\CNBlueText{$\bullet$\quad 增强型移动宽带 eMBB (enhanced Mobile BroadBand)}
+
+\CNBlueText{$\bullet$\quad 大规模机器类型通信 mMTC (massive Machine Type Communication)}
+
+\CNBlueText{$\bullet$\quad 超高可靠超低时延通信 uRLLC (ultra Reliable and Low Latency Communication)}
+
+为了应对上述的三大应用场景，5G必须具有极高的速率、极大的容量、极低的时延。下面简单介绍这三大应用场景的特点。
+
+第一种应用场景eMBB实际上就是4G LTE的升级版本，它仍然属于人联网。在这种应用场景中，理论峰值速率的最低要求是：下行速率20 Gbit/s，上行速率10 Gbit/s。5G要传输的新型业务主要是三维（即3D）视频和4K/8K超高清视频等大流量移动宽带业务。3D视频包括\CNBlueText{虚拟现实 VR (Virtual Reality)}和\CNBlueText{增强现实 AR (Augmented Reality)}。
+
+后两种应用场景mMTC和uRLLC都属于物联网。
+
+应用场景mMTC又称为\CNBlueText{海量物联网}，这种应用场景的数据率较低（例如，低于1 Mbit/s），且对时延并不敏感（例如，超过10 s量级的时延也可接受），但其连接的终端种类却非常广泛，不仅要求网络具有超千亿连接的支持能力（例如，每平方公里有百万级的连接），而且终端成本必须很低，电池寿命却要求很长，例如10年以上。这类应用场景包括智慧城市、智能家居、智能电网、物流跟踪、环境监测等。因此，mMTC追求的是“多而省”，连接最多、功耗最小、成本最低。
+
+应用场景uRLLC的特点是要有超高可靠性（例如，提供99.999\%以上的传输可靠性），确保分组丢失率极低（例如，分组丢失率不超过$10^{-5}$），同时也要求低时延（例如，空口时延不超过1 ms，而端到端时延小于5 ms）。数据率为中低速率即可，但必须使用短分组，以便快速送达。这类应用场景包括工业控制、交通安全和控制、远程制造、远程手术以及无人驾驶等。因此，uRLLC追求的是“快而稳”，时延最小、可靠性最高、确定性最强。
+
+为了适应上述三种应用场景，5G还制定了新的空口标准5G NR (5G New Radio)，使用户面无线信道的单向时延大大缩短（可小到毫秒级），这就保证了5G的整个端到端时延均可满足各种应用场景的需求。5G的用户设备仍然记为UE，但5G的无线接入设备（即基站）则记为gNB (next generation Node B)，这里表示“代”的generation使用了小写字母g。5G的核心网记为5GC，C代表Core（核心）。
+\CNMinor{2}{5G网络的特点}
+5G进行了一次彻底的架构革命，这就是把核心网拆解为一个个独立的、细粒度的、可灵活组合的网络功能\CNBlueText{微服务(microservice)}，每个微服务负责特定的网络功能。这里的“微”是指服务粒度极小，功能单一，每个微服务可独立开发、部署和升级。因此5G的核心网架构又称为\CNBlueText{服务化架构 SBA (Service-Based Architecture)}。这种架构改变了传统4G网络中网元之间点对点紧耦合的通信方式，采用类似“服务总线”的松耦合、按需调用模式，通过\CNBlueText{服务化接口 SBI (Service-Based Interface)}实现网络功能之间的通信。
+
+下面简单介绍5G核心网中最重要的一些服务功能。
+
+\CNBlueText{$\bullet$\quad 接入与移动性管理功能 AMF (Access and Mobility Management Function)}\quad 类似于4G中MME的功能。负责用户设备UE的注册、连接管理、寻呼、切换、空闲/连接态移动性\par\endgroup

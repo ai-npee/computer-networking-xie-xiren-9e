@@ -1,0 +1,28 @@
+\CNPage{96}
+\noindent 所连接的网络号，而IP地址中后面的$(32-n)$位是主机号。现在的问题是，当我们看到一个IP地址时，怎样知道它的网络号的位数$n$是多少？下面我们就来讨论这个问题。
+\par{\centering\input{pages/figures/p107-fig4-7.tex}\par}
+\CNFigCaption{4-7}{IP地址中的网络号和主机号字段}
+\CNMinor{2}{分类的IP地址}
+
+早期互联网采用的是分类的IP地址，也就是在\CNFigRef{4-7}中的$n$是固定的几个数之一。分类的方法如\CNFigRef{4-8}(a)所示。这里A类（8位网络号）、B类（16位网络号）和C类（24位网络号）地址都是\CNBlueText{单播地址}（一对一通信），是最常用的。D类是多播地址（一对多通信，我们将在4.7节讨论IP多播），而E类是保留地址。
+
+\par{\centering\input{pages/figures/p107-fig4-8.tex}\par}
+\CNFigCaption{4-8}{分类的IP地址(a)以及各类地址所占的比例(b)}
+
+32位的IP地址空间共有$2^{32}$（即4294967296，接近43亿）个地址。A类地址占整个IP地址的50\%。B类地址占整个IP地址的25\%。C类地址占整个IP地址的12.5\%。D类和E类地址各占整个IP地址的6.25\%。\CNFigRef{4-8}(b)给出了各类地址占IP地址总数的比例。
+
+从\CNFigRef{4-8}(a)可以看出，只要给出一个二进制的IP单播地址，就可以很容易知道是哪类地址，并且也能看出这个IP地址表示的网络号和主机号。
+
+\CNTabRef{4-2}给出了一般不指派的特殊IP地址，这些地址只能在特定的情况下使用。
+\CNTabCaption{4-2}{一般不使用的特殊IP地址}
+{\fontsize{9bp}{12bp}\selectfont\renewcommand\arraystretch{1.12}\setlength\tabcolsep{3pt}
+\noindent\begin{tabularx}{\linewidth}{|l|p{24mm}|l|l|X|}
+\hline\rowcolor{CNLight}\centering 网络号&\centering 主机号&\centering 源地址使用&\centering 目的地址使用&\centering\arraybackslash 代表的意思\\\hline
+0&0&可以&不可&在本网络上的本主机（见4.4节DHCP协议）\\\hline
+0&$X$&可以&不可&在本网络上主机号为$X$的主机\\\hline
+全1&全1&不可&可以&只在本网络上进行广播（各路由器均不转发）\textsuperscript{1}\\\hline
+$Y$&全1&不可&可以&对特定网络$Y$上的所有主机进行广播\textsuperscript{2}\\\hline
+127&通常设置为1&可以&可以&仅用于本机软件环回测试，不发送到网络\\\hline
+\end{tabularx}\par}
+\footnotetext[1]{\color{black}\normalfont\fontsize{8bp}{10.5bp}\selectfont 注：这种广播又称为有限的广播(limited broadcast)。}
+\footnotetext[2]{\color{black}\normalfont\fontsize{8bp}{10.5bp}\selectfont 注：这种广播又称为定向广播(directed broadcast)。}

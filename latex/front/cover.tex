@@ -1,0 +1,31 @@
+\CNAdvance\thispagestyle{empty}\CNMark{0}{cn.cover}{封面}
+\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.south west)},x=1mm,y=1mm]
+\clip (0,0) rectangle(185,260);
+\shade[top color=green!65!black,bottom color=black!88!green] (0,0)rectangle(185,260);
+\fill[green!50!black] (0,229)rectangle(185,260);
+\shade[left color=green!78!black,right color=green!52!black] (0,127)rectangle(185,229);
+\fill[green!72!black] (0,204)rectangle(185,229);
+\shade[top color=white!75!gray,bottom color=gray!68!black] (0,204) rectangle(185,207);
+\shade[top color=white!75!gray,bottom color=gray!68!black] (0,127) rectangle(185,130);
+\foreach \i in {0,...,32}{\draw[green!80!yellow,opacity=.44,line width=.15bp] (0,5+\i*1.8)..controls(42,25+\i*2.4)and(115,\i*2.5-5)..(185,15+\i*2.3);}
+\foreach \i in {0,...,67}{\draw[green!72!yellow,opacity=.32,line width=.12bp] (\i*3,0)..controls(\i*3+11,17)and(\i*3-15,53)..(\i*3+9,82);}
+\pgfmathsetseed{9278}
+\foreach \i in {1,...,170}{\pgfmathsetmacro{\x}{max(1.5,min(183.5,rnd*185))}\pgfmathsetmacro{\y}{rnd*72+5}\pgfmathtruncatemacro{\o}{rnd>.50?1:0}\pgfmathsetmacro{\op}{.36+rnd*.60}\node[font=\sffamily\fontsize{6.5bp}{7.5bp}\selectfont,text=yellow!75!green,opacity=\op] at(\x,\y){\o};}
+\node[anchor=west,text=white,font=\sffamily\fontsize{12.5bp}{15bp}\selectfont] at(21,245){计算机网络经典教材系列};
+\draw[white,line width=1bp] (166,244) circle(10);
+\fill[white] (159.6,246)--(165.7,249.6)--(172.5,246)--(166.0,242.5)--cycle;
+\draw[white,line width=.8bp] (159.5,245)--(159.5,241)--(166,237.7)--(172.5,241)--(172.5,245);
+\draw[white,line width=.8bp] (166,242.5)--(166,237.7);
+\node[text=white,font=\sffamily\fontsize{5.0bp}{6bp}\selectfont] at(166,231){工信学术出版基金};
+\node[text=black!65!green,font=\heiti\bfseries\fontsize{76bp}{82bp}\selectfont] at(94,183.4){计算机网络};
+\node[text=white,font=\heiti\bfseries\fontsize{76bp}{82bp}\selectfont] at(92.5,184.8){计算机网络};
+\node[text=white,font=\heiti\bfseries\fontsize{44bp}{51bp}\selectfont] at(93,154){（第9版）};
+\node[text=white,font=\heiti\bfseries\fontsize{21.5bp}{25bp}\selectfont] at(93,111){谢希仁\quad 谢钧\quad 邢长友\quad 编著};
+% 营销资源、累计销售与广告不重复印入。
+\draw[white,line width=.7bp] (43,16)--(47,20)--(51,16)--(47,12)--cycle;
+\node[anchor=west,text=white,font=\sffamily\fontsize{9bp}{11bp}\selectfont] at(51.9,17){中国工信出版集团};
+\draw[white,line width=.8bp] (106,19)rectangle(112,14); \draw[white,line width=.6bp] (107,18)--(111,15) (107,15)--(111,18);
+\node[anchor=west,text=white,font=\sffamily\fontsize{9bp}{11bp}\selectfont] at(113.5,17){电子工业出版社};
+\node[anchor=west,text=white,font=\sffamily\fontsize{4.8bp}{6bp}\selectfont] at(113.5,13){PUBLISHING HOUSE OF ELECTRONICS INDUSTRY};
+\end{scope}\end{tikzpicture}\null

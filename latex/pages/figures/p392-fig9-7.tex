@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=1.28cm,y=.88cm,draw=CNBlue,font=\fontsize{7.9bp}{9bp}\selectfont,>=Stealth,b/.style={draw=CNBlue,fill=white,align=center,minimum height=1.25cm,minimum width=.85cm,inner sep=2pt}]
+\filldraw[fill=CNLight!65](0,0)rectangle(9.6,2.72);\node[anchor=north east]at(9.53,2.64){OpenFlow交换机};
+\node[b](t0)at(1.64,1.12){流表0};\node[b](t1)at(3.49,1.12){流表1};\node[b](tn)at(6.82,1.12){流表$n$};\node[b,dashed](act)at(8.77,1.12){执行动\\作集};
+\draw[->](-.80,1.12)--(t0);\node[align=center,above]at(-.39,1.12){分组\\到达};\node[above]at(.48,1.23){入端口};\node[below,align=center]at(.48,1.00){动作\\集$=\{\}$};
+\draw[->](t0)--(t1);\draw[->](t1.east)--(4.67,1.12);\node at(5.03,1.12){$\cdots$};\draw[->](5.43,1.12)--(tn.west);
+\node[above]at(5.16,1.25){分组$+$入端口$+$元数据};\node[below]at(5.90,1.04){动作集};\draw[->](tn)--(act);\node[above]at(7.76,1.22){分组};\node[below]at(7.76,1.04){动作集};
+\draw[->](act.east)--(10.44,1.12);\node[above,align=center]at(9.99,1.15){分组\\输出};
+\end{tikzpicture}

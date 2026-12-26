@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=8mm,y=7.5mm,>=Stealth,font=\small,box/.style={draw=CNBlue,fill=white,inner sep=2pt},state/.style={draw=CNBlue,rounded corners=3.5mm,thick,fill=white,align=center,inner sep=4pt},edge/.style={CNBlue,->}]
+\node[state](slow)at(5.6,5.95){\colorbox{CNLight}{慢启动}\\拥塞窗口 $\mathrm{cwnd}=1\ \mathrm{MSS}$\\每收到1个新的ACK\\cwnd增加1 MSS};
+\node[state](avoid)at(5.6,.55){\colorbox{CNLight}{拥塞避免}\\每经过1个RTT\\cwnd至多增加1 MSS};
+\node[state](fast)at(14.2,3.9){\colorbox{CNLight}{快恢复}\\$\mathrm{ssthresh}=\mathrm{cwnd}/2$\\$\mathrm{cwnd}=\mathrm{ssthresh}+3$\\收到重复的ACK\\cwnd增加1 MSS};
+\node[box](half)at(.1,8.5){$\mathrm{ssthresh}=\mathrm{cwnd}/2$};\node[above]at(5.6,8.45){TCP连接建立};\draw[edge](5.6,8.45)--(slow.north);\draw[edge](half.east)-|(slow.north west);
+\draw[edge](slow.south west) -- node[pos=.45,left]{$\mathrm{cwnd}\geq\mathrm{ssthresh}$}(avoid.north west);
+\node[box](fr1)at(14.2,6.67){快重传};\draw[edge](slow.east) -- ++(0,.55) -| (fr1.north)node[pos=.28,above,align=center]{收到3个\\重复的ACK};\draw[edge](fr1.south)--(fast.north);
+\node[box](fr2)at(13.35,1.25){快重传};\draw[edge](avoid.east)-|(fr2.south)node[pos=.29,above,align=center]{收到3个\\重复的ACK};\draw[edge](fr2.north)--(13.35,2.57);
+\node[box](set)at(6.23,2.65){$\mathrm{cwnd}=\mathrm{ssthresh}$};\draw[edge](fast.west)-|(set.north)node[pos=.29,above]{收到新的ACK};\draw[edge](set.south)--(6.23,1.57);
+\foreach \s/\p/\a/\b in{slow/1.18/5.95/6.95,avoid/.28/.55/1.59}{\node[box](rtx)at(\p,\b){重传};\draw[edge](\s.west)-|(rtx.south)node[pos=.26,above]{超时};\draw[edge](rtx.north)--(\p,8.09);}
+\node[box](rt)at(15.5,.66){重传};\draw[edge](fast.south east)--(rt.north)node[midway,right]{超时};\draw[edge](rt.south)--(15.5,-1.0)--(-.83,-1.0)--(-.83,8.1);
+\end{tikzpicture}

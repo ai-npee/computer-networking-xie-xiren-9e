@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,font=\fontsize{7.8bp}{9.2bp}\selectfont,line width=.45pt]
+\draw[CNBlue,thick] (0,0) rectangle(93,66);\foreach \y in {20,29,38,47,55,61.5}\draw[CNBlue] (0,\y)--(93,\y);
+\foreach \x in {11.6,34.9}\draw[CNBlue] (\x,61.5)--(\x,66);
+\draw[CNBlue,fill=CNLight] (46.5,55) rectangle(69.75,61.5);
+\foreach \x/\val in {0/{位0},11.6/4,34.9/12,46.5/16,69.75/24,92/31}\node[above] at(\x,66){\val};
+\node at(5.8,63.7){版本};\node at(23.25,63.7){通信量类};\node at(63.95,63.7){流标号};
+\node at(23.25,58.25){有效载荷长度};\node at(58.1,58.25){下一个首部};\node at(81.4,58.25){跳数限制};
+\node at(46.5,51){源地址（128位）};\node at(46.5,42.5){目的地址（128位）};
+\foreach \y in {51,42.5}{\foreach \x in {0,93}{\draw[white,line width=1.2mm] (\x,\y-.25)--(\x,\y+.25);\foreach \dy in {-.5,.5}\draw[CNBlue,thick] (\x-1,\y+\dy)--(\x+1,\y+\dy);}}
+\foreach \y/\i in {33/1,24/2}{
+\draw[draw=CNBlue,fill=CNLight] (0,\y) rectangle(22.7,\y+5); \draw[CNBlue] (22.7,\y) rectangle(46.5,\y+5);
+\node at(11.35,\y+2.5){下一个首部};\node at(34.6,\y+2.5){首部长度};\node[anchor=west] at(93,\y+.4){扩展首部\i};}
+\draw[->,CNBlue] (55.7,57.2)--(-3.5,36.8)--(-3.5,35.5)--(2,35.5);
+\draw[->,CNBlue] (8,34)--(-3.5,28)--(-3.5,26.5)--(2,26.5);
+\draw[CNBlue,fill=CNLight!65] (0,0) rectangle(93,20); \node at(46.5,10){数据部分};
+\foreach \y in {0,38,66}\draw[CNBlue] (-14.5,\y)--(0,\y);
+\draw[<->,CNBlue] (-10,38)--(-10,66) node[midway,fill=white,align=center,text=black]{IPv6的\\基本首部\\(40B)};
+\draw[<->,CNBlue] (-10,0)--(-10,38) node[midway,fill=white,align=center,text=black]{IPv6的\\有效载荷};
+\end{tikzpicture}

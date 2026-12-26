@@ -1,0 +1,16 @@
+\CNPage{33}
+\noindent 小：应用层和网络接口层都有多种协议，而中间的互联网络层很小，上层的各种协议都向下汇聚到IP协议中。这种很像沙漏计时器形状的TCP/IP协议族表明：互联网络层可以支持多种传输层协议（虽然这里只画出了最主要的两种），而不同的传输层协议上面又可以有多种应用层协议，也就是说，\CNBlueText{所有的通信服务和应用都运行在IP协议之上}（所谓的everything over IP）。同时IP协议也可以\CNBlueText{运行在各种不同的底层传输媒体和技术之上}（所谓的IP over everything）。这正是现代互联网的主导理念。\CNFigRef{1-21}显示出IP协议在互联网中的核心作用。
+
+{\centering\input{pages/figures/p044-fig1-21.tex}\CNFigCaption{1-21}{沙漏计时器形状的TCP/IP 协议族示意}\par}
+
+虽然互联网络层在\CNFigRef{1-21}中处在沙漏的最窄部位，但在本书中，第4章“网络层”的篇幅却是最长的。
+
+实际上，\CNFigRef{1-21}还反映出互联网的一个十分重要的设计理念，这就是网络的核心部分越简单越好，把一切复杂的部分让网络的边缘部分去实现。
+
+\noindent\hspace{2em}\CNBlueText{【例1-2】}\quad 利用协议栈的概念，说明在互联网中常用的客户-服务器工作方式。
+
+\noindent\hspace{2em}\CNBlueText{【解】}\quad \CNFigRef{1-22}中的主机A和主机B都各有自己的协议栈。主机A中的应用进程（即客户进程）的位置在最高的应用层。这个客户进程向主机B应用层的服务器进程发出请求，请求建立连接（图中的\tikz[baseline=-.23ex]{\node[fill=CNBlue,circle,text=white,inner sep=.5pt,minimum size=1em,font=\fontsize{7.2bp}{8bp}\selectfont]{1};}）。然后，主机B中的服务器进程接受A的客户进程发来的请求（图中的\tikz[baseline=-.23ex]{\node[fill=CNBlue,circle,text=white,inner sep=.5pt,minimum size=1em,font=\fontsize{7.2bp}{8bp}\selectfont]{2};}）。所有这些通信，实际上都需要使用下面各层所提供的服务。但若仅仅考虑客户进程和服务器进程的交互，则可把它们之间的交互看成是\CNFigRef{1-22}中的水平虚线所示的那样。
+
+{\centering\input{pages/figures/p044-fig1-22.tex}\CNFigCaption{1-22}{在应用层的客户进程和服务器进程的交互}\par}
+
+\CNFigRef{1-23}画出了三台主机的协议栈。主机C的应用层中同时有两个服务器进程在通信。服务器1在和主机A中的客户1通信，而服务器2在和主机B中的客户2通信。有的服务器进程可以同时向几百个或更多的客户进程提供服务。

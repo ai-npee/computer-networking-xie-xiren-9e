@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1cm,y=.53cm,font=\fontsize{7.5bp}{8bp}\selectfont,>=Stealth]
+\foreach \y/\v in {3/A,1.5/B,0/C}{\draw[->,CNDark](0,\y)--(11.3,\y)node[above left]{$t$};\node[anchor=east]at(0,\y+.08){\v};}
+\foreach \a/\b/\c/\e in {.9/3.25/3.65/4.25,4.91/6.85/7.26/7.85,8.51/10.85/11/11}{%
+\filldraw[draw=CNBlue,fill=CNLight!45](\a,3)rectangle(\b,3.85);\node at({(\a+\b)/2},3.42){DATA};
+\ifdim\b pt<10pt
+\draw[CNBlue](\c,1.5)rectangle(\e,2.33);\node at({(\c+\e)/2},1.91){ACK};
+\draw[<->,CNDark](\b,3.7)--(\c,3.7);\node[above]at({(\b+\c)/2},3.7){SIFS};
+\draw[<->,CNDark](\e,3.7)--++(.65,0);\node[above]at({\e+.33},3.7){DIFS};\draw[dashed,CNBlue](\c,3.55)--(\c,2.31) (\e,3.55)--(\e,2.31);
+\fi}
+\draw[CNBlue,->,line width=.8pt](.27,3)--(.27,3.85);\draw[<->,CNBlue](.27,3.68)--(.9,3.68);\node[above]at(.58,3.67){DIFS};
+\foreach \a/\b in {.90/4.25,4.91/7.85,8.51/10.85}{\draw[fill=CNLight!18,CNBlue,fill=CNLight!18](\a,0)rectangle(\b,.8);\begin{scope}\clip(\a,0)rectangle(\b,.8);\foreach \i in {0,...,55}{\draw[CNNode!75,thin]({\a+.071*\i},0)--++(0,.8);}\end{scope}\node[fill=white,inner sep=.5pt] at({(\a+\b)/2},.4){C得知信道忙};}
+\draw[CNBlue,->,line width=.8pt](.48,0)--(.48,.8);
+\foreach \x/\n in {.48/1,4.91/2,8.51/3}{\node[below]at(\x,0){$t_{\n}$};}
+\foreach \x in {4.91,8.51}{\draw[dashed,CNBlue](\x,.8)--(\x,3);}
+\end{tikzpicture}

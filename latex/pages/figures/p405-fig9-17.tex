@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1.03cm,y=.84cm,draw=CNBlue,font=\fontsize{7.2bp}{8.2bp}\selectfont,b/.style={draw=CNBlue,fill=CNLight!60,align=center,inner sep=1.5pt},site/.style={ellipse,draw=CNBlue,fill=CNLight!65,inner sep=3.2pt}]
+\foreach \y in {0,3.01,6.45}{\draw[CNBlue,dashed](-.46,\y)--(9.28,\y);}
+\node[b,minimum width=1.5cm](gw)at(2.94,7.1){网关};\node[b,minimum width=1.5cm](te)at(5.88,7.1){中心TE\\服务器};\draw(gw)--(te);\node at(8.15,7.05){全局层};
+\node at(8.02,6.12){站点控制器层};\draw[fill=CNLight!40,dashed](-.25,4.06)rectangle(4,5.48);\node[above]at(1.05,5.50){站点A控制器};
+\node[b](q)at(.44,5.15){Quagga};\node[b](r)at(1.45,5.15){RAP};\node[b](t)at(2.37,5.15){TE代理};\node[b](pa)at(3.43,5.15){Paxos};\node[b](of)at(1.82,4.49){OpenFlow\\控制器};
+\node[b,dashed,minimum height=.65cm](bc)at(5.62,4.72){站点B\\控制器};\node[b,dashed,minimum height=.65cm](cc)at(8.16,4.72){站点C\\控制器};\draw(gw.south)--(1.86,5.52);\draw(gw.south)--(bc.north);\draw(gw.south)--(cc.north);
+\foreach \x/\y/\n in {.46/3.44/3,1.45/3.53/2,2.46/3.62/1}{\node[b,minimum width=1cm](ncs\n)at(\x,\y){NCS \n};}
+\foreach \x in {5.62,8.16}{\foreach \d in {0,.10,.20}{\draw[fill=CNLight](\x-.42+\d,3.29+\d)rectangle++(.84,.35);}}
+\node at(8.10,2.65){交换机硬件层};
+\node[site,minimum width=3.4cm,minimum height=1.57cm](sa)at(1.68,1.48){};\node[left]at(.70,1.49){站点A};
+\foreach \x/\y/\nm in {1.12/1.99/a,2.31/1.99/b,1.12/.96/c,2.31/.96/d}{\node[b,align=center,inner sep=.4pt](\nm)at(\x,\y){OFA\\交换机};}
+\draw[CNBlue](a)--(c)--(d)--(b)--(a)--(d);\draw[CNBlue](b)--(c);\draw[densely dotted](a.north)--(ncs2.south);\draw[densely dotted](b.north)--(ncs1.south);\draw[densely dotted](ncs2.north)--(of.south west);\draw[densely dotted](ncs1.north)--(of.south east);
+\node[site](sb)at(5.72,2.12){站点B};\node[site](sc)at(8.13,1.24){站点C};\draw(sb)--(sc);\draw(sa.north east)--(sb.west);\draw(sa.east)--(sb.south west)node[midway,above]{iBGP};\draw[dotted](sb)--(5.66,3.3);\draw[dotted](sc)--(8.2,3.32);
+\node at(5.6,.52){B4广域网};\foreach \x in {1.16,2.30}{\draw(\x,.65)--++(.66,-1.1);}\node at(2.13,-.34){集群};
+\draw(sc.south west)--(7.74,-.46);\draw(sc.south east)--(8.7,-.46);\node at(8.22,.35){eBGP};\node at(8.19,-.37){集群};
+\end{tikzpicture}

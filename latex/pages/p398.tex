@@ -1,0 +1,13 @@
+\CNPage{398}
+\noindent 化商用存储设备、标准化商用网络交换机分别提供了计算、存储和网络资源，NFV技术在此基础上以软件实例方式构建不同的虚拟化设备，实现特定的网络功能，并支持统一编排和自动远程部署到标准化的硬件基础设施中。
+
+{\centering\input{pages/figures/p409-fig9-19.tex}\CNFigCaption{9-19}{NFV愿景}\par}
+
+\CNSubsection{9.2.2}{NFV架构}
+\par\noindent\hspace{2em}\CNMark{3}{cn.s.9.2.2.1}{9.2.2.1　ETSI高层NFV框架}\CNBlueText{9.2.2.1\quad ETSI高层NFV框架}\par
+
+NFV的核心目标是通过软件化、虚拟化等技术，将传统基于硬件的网络功能重构为可在通用服务器上动态部署的软件模块。为此，ETSI提出了高层NFV框架的概念。如\CNFigRef{9-20}所示，高层NFV框架主要包括\CNBlueText{虚拟化网络功能VNF (Virtualized Network Function)、NFV基础设施NFVI (NFV Infrastructure)}以及\CNBlueText{NFV管理与编排MANO (Management and Orchestration)}三部分内容。其中，VNF是网络功能的软件化实现，这些网络功能需要运行于NFVI提供的虚拟化资源之上。MANO主要负责虚拟化相关的管理任务，包括虚拟化基础设施管理、VNF管理以及NFV编排等。
+
+{\centering\input{pages/figures/p409-fig9-20.tex}\CNFigCaption{9-20}{ETSI的高层NFV框架}\par}
+
+(1) \CNBlueText{虚拟化网络功能VNF}　以软件方式实现的网络功能，例如虚拟化的防火墙或路由器等。

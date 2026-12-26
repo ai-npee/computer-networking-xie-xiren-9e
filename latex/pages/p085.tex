@@ -1,0 +1,29 @@
+\CNPage{85}
+\noindent 和100吉比特以太网）的标准 IEEE 802.3ba-2010 和802.3bm-2015。\CNTabRef{3-4}是40GbE 和100GbE 的物理层名称及传输距离，其中有两项带*号的是802.3bm提出的。
+\CNTabCaption{3-4}{40GbE/100GbE 的物理层标准}
+{\centering\fontsize{8.5bp}{10.7bp}\selectfont\setlength{\tabcolsep}{3bp}\renewcommand{\arraystretch}{1.10}\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{.35\linewidth}|>{\raggedright\arraybackslash}p{.205\linewidth}|>{\raggedright\arraybackslash}X|}\hline
+\rowcolor{CNLight}\multicolumn{1}{|c|}{物理层}&\multicolumn{1}{c|}{\textbf{40GbE}}&\multicolumn{1}{c|}{\textbf{100GbE}}\\\hline
+在背板上传输至少超过1 m&40GBASE-KR4&\\\hline
+在铜缆上传输至少超过7 m&40GBASE-CR4&100GBASE-CR10\\\hline
+在多模光纤上传输至少100 m&40GBASE-SR4&100GBASE-SR10, *100GBASE-SR4\\\hline
+在单模光纤上传输至少10 km&40GBASE-LR4&100GBASE-LR4\\\hline
+在单模光纤上传输至少40 km&*40GBASE-ER4&100GBASE-ER4\\\hline
+\end{tabularx}\par\vspace{2bp}}
+\begingroup\fontsize{10.45bp}{14.6bp}\selectfont\emergencystretch=1em 需要指出的是，40GbE/100GbE 以太网只工作在全双工的传输方式（因而不使用 CSMA/CD 协议），并且仍然保持了以太网的帧格式以及802.3标准规定的以太网最小和最大帧长。100GbE 在使用单模光纤传输时，仍然可以达到40 km 的传输距离，但这需要波分复用（使用4个波长复用一根光纤，每一个波长的有效传输速率是25 Gbit/s）。\par\endgroup
+
+由于大型数据中心迫切需要非常高速的数据传输，在2017年颁布了 IEEE 802.3bs 标准，这就是针对200GbE 和400GbE 的以太网标准，全部用光纤传输（单模和多模），传输距离为100 m 至10 km 不等。2018年颁布的802.3cd 是针对多模光纤、传输距离为50～200 m 的400GbE 标准。2020年颁布的802.3cu 是针对铜缆的400GbE 标准，主要用于相近大型服务器之间的连接，传输距离仅有数米。
+
+现在以太网的工作范围已经从局域网（校园网、企业网）扩大到城域网和广域网，从而实现了端到端的以太网传输。这种工作方式的好处是：
+
+（1）以太网是一种经过实践证明的成熟技术，无论是互联网服务提供者 ISP 还是端用户都很愿意使用以太网。
+
+（2）以太网的互操作性很好，不同厂商生产的以太网都能可靠地进行互操作。
+
+（3）在广域网中使用以太网时，其价格大约只有同步光纤网 SONET 的五分之一。以太网还能够适应多种传输媒体，如铜缆、双绞线以及各种光缆。这就使具有不同传输媒体的用户在进行通信时不必重新布线。
+
+（4）端到端的以太网连接使帧的格式全部是以太网的格式，而不需要再进行帧的格式转换，这就简化了操作和管理。
+
+以太网从10 Mbit/s 到10 Gbit/s 甚至到400 Gbit/s 的演进，证明了以太网：（1）可扩展（速率从10 Mbit/s 到400 Gbit/s）。（2）灵活（多种媒体、全/半双工、共享/交换）。（3）易于安装。（4）稳健性好。
+\CNSubsection{3.5.4}{使用以太网进行宽带接入}
+现在人们也在使用以太网进行宽带接入互联网。为此，IEEE 在2001年初成立了802.3EFM工作组\footnotemark[1]，专门研究高速以太网的宽带接入技术问题。2004年完成802.3ah标准（铜缆或光纤与以太网的接口标准）后，该工作组就停止工作了。
+\footnotetext[1]{\normalfont\fontsize{8bp}{10.5bp}\selectfont 注：通信网的数字化是从主干网开始的，最后剩下的一段模拟线路是用户线，因此这一段用户线常被称为通信线路数字化过程中的“最后一英里”。IEEE 802.3EFM 中的“EFM”表示“Ethernet in the First Mile”，意思是从用户端开始算，“第一英里采用以太网”，也就是说，EFM 表示“采用以太网接入”。}

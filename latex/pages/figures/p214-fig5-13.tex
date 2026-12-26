@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=8.8mm,y=5.5mm,>=Stealth,font=\small]
+\foreach \x/\name/\letter in{0/客户/A,10/服务器/B}{\node at(\x,7.05){\name};\draw[CNBlue,fill=CNLight,rounded corners=.7pt](\x-.29,6.27) rectangle(\x+.29,6.74);\fill[CNBlue](\x-.4,6.20) rectangle(\x+.4,6.30);\node[right]at(\x+.35,6.46){\letter};}
+\foreach \x/\a/\b/\t in{0/5/6/CLOSED,10/5/6/CLOSED}{\draw[CNBlue,fill=CNBlue](\x-.82,\a) rectangle(\x+.82,\b);\node[white,font=\scriptsize]at(\x,{(\a+\b)/2}){\t};}
+\foreach \x/\a/\b/\t in {0/2.1/5/{SYN-\\SENT},0/-1.4/2.03/{ESTAB-\\LISHED},10/3.58/5/LISTEN,10/.56/3.52/{SYN-\\RCVD},10/-1.4/.5/{ESTAB-\\LISHED}}{\draw[CNBlue,fill=CNLight](\x-.82,\a) rectangle(\x+.82,\b);\node[align=center,font=\scriptsize]at(\x,{(\a+\b)/2}){\t};}
+\foreach \a/\b/\t in{.82/9.18/{\CNARQstep{1} $\mathrm{SYN}=1,\,\mathrm{seq}=x$}}{\draw[CNBlue,thick,->](\a,4.9)--node[sloped,above,font=\scriptsize]{\t}(\b,3.62);}
+\draw[CNBlue,thick,->](9.18,3.49)--node[sloped,above,font=\scriptsize]{\CNARQstep{2} $\mathrm{SYN}=1,\,\mathrm{ACK}=1,\,\mathrm{seq}=y,\,\mathrm{ack}=x+1$}(.82,2.17);
+\draw[CNBlue,thick,->](.82,1.99)--node[sloped,above,font=\scriptsize]{\CNARQstep{3} $\mathrm{ACK}=1,\,\mathrm{seq}=x+1,\,\mathrm{ack}=y+1$}(9.18,.61);
+\draw[CNBlue,->](-.39,6.47)--(-2.75,6.47)--(-2.75,5.04)--(-.89,5.04)node[midway,above,font=\scriptsize]{主动打开};
+\draw[CNBlue,->](10.38,6.47)--(12.72,6.47)--(12.72,5.04)--(10.87,5.04)node[midway,above,font=\scriptsize]{被动打开};
+\node[draw=CNBlue,double]at(5,-.18){数据传送};\draw[CNBlue,<-](3.25,-.18)--(4.17,-.18);\draw[CNBlue,->](5.83,-.18)--(6.75,-.18);
+\draw[CNBlue,dashed](.06,-1.48)--(10.5,-1.48) (.06,-1.58)--(10.5,-1.58);
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+\resizebox{.43\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\fontsize{8.5bp}{10bp}\selectfont]
+\fill[CNLight!70](1.85,0)rectangle(3.05,2.58);
+\draw[CNBlue,->](0,0)--(3.82,0);
+\draw[CNBlue,->](0,0)--(0,2.70);
+\node[anchor=south east,inner sep=1pt]at(0,2.56){时延 $D$};
+\node[anchor=west,inner sep=1pt]at(3.45,-.19){利用率 $U$};
+\node[below=1pt]at(0,0){0};
+\node[below=1pt]at(3.05,0){1};
+\node[left=1pt]at(0,.20){$D_0$};
+\draw[CNBlue,densely dashed](3.05,0)--(3.05,2.68);
+\draw[CNBlue,thick] plot[smooth,domain=0:2.819,samples=100](\x,{.20/(1-\x/3.05)});
+\node[align=center]at(2.27,1.90){时延\\急剧\\增大};
+\end{tikzpicture}}

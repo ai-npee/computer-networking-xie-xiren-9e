@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1cm,y=.92cm,draw=CNBlue,font=\fontsize{8bp}{9.5bp}\selectfont,>=stealth]
+\node[draw=CNBlue,fill=CNLight,ellipse,text=CNBlue,minimum width=.6cm,minimum height=.33cm,inner sep=.4pt](nat)at(0,0){$\leftrightarrow$};
+\draw[dashed] (-5.35,.42)ellipse(1.40 and 1.02);\node[above]at(-5.35,1.48){专用网192.168.0.0/16};
+\node[cloud,cloud puffs=9,cloud puff arc=105,draw=CNBlue,minimum width=2.05cm,minimum height=1.50cm,inner sep=.4pt](net)at(5.28,.08){\phantom{x}};\node[above]at(5.24,1.48){互联网};
+\newcommand\pcnat[2]{\begin{scope}[shift={(#1,#2)}]\draw[fill=CNLight](-.16,-.07)rectangle(.16,.2);\draw[fill=CNNode](-.20,-.13)rectangle(.20,-.07);\end{scope}}
+\pcnat{-5.83}{.55}\pcnat{-5.83}{-.40}\pcnat{6.37}{1.02}\pcnat{6.50}{-.10}\pcnat{6.03}{-.92}
+\node[left]at(-6.06,.55){A};\node[above]at(-5.83,.75){192.168.0.3};\node[left]at(-6.02,-.40){192.168.0.4};\node[right]at(6.57,1.02){B};\node[above]at(6.37,1.22){213.18.2.4};
+\node[draw,fill=CNNode,minimum width=.65cm,minimum height=.20cm,inner sep=.2pt](s)at(-4.63,0){};
+\draw[thick](-5.65,.55)--(s) (-5.65,-.40)--(s) (s)--(nat)--(net)--(6.20,1.02) (net)--(6.30,-.1) (net)--(5.83,-.92);
+\fill[CNLight!60!white] (-1.95,1.75)--(1.95,1.75)--(.42,.15)--(-.42,.15)--cycle;
+\node[above,fill=white,align=center,inner sep=.6pt]at(0,.22){NAT\\路由器};
+\node[draw=CNBlue,fill=white,inner sep=1pt]at(0,2.44){\renewcommand{\arraystretch}{1.13}\begin{tabular}{c|c}\multicolumn{2}{c}{NAT转换表}\\\hline 专用地址、端口&全球地址、端口\\\hline192.168.0.3, 1234&172.30.0.5, 5678\\$\cdots$&$\cdots$\end{tabular}};
+\foreach \x/\y/\n/\pd in {-3.49/.21/1/r,3.40/.21/2/r,4.10/-.23/3/l,-3.45/-.21/4/l}{\draw[fill=white](\x-.32,\y-.075)rectangle(\x+.32,\y+.075);\if r\pd\fill[CNNode](\x+.14,\y-.075)rectangle(\x+.32,\y+.075);\draw[->](\x+.32,\y)--(\x+.59,\y);\node[circle,fill=CNBlue,text=white,inner sep=.75pt]at(\x-.55,\y){\n};\else\fill[CNNode](\x-.32,\y-.075)rectangle(\x-.14,\y+.075);\draw[->](\x-.32,\y)--(\x-.59,\y);\node[circle,fill=CNBlue,text=white,inner sep=.75pt]at(\x+.55,\y){\n};\fi}
+\node[draw,fill=white,align=center] (a1)at(-2.55,1.02){$S=192.168.0.3$\\$D=213.18.2.4$};
+\node[draw,fill=CNLight!50!white,align=center] (po1)at(-4.28,1.05){1234\\80};
+\draw(a1.south)--(-3.2,.28)(po1.south)--(-3.5,.28);
+\node[draw,fill=white,align=center] (a2)at(4.08,1.03){$S=172.30.0.5$\\$D=213.18.2.4$};
+\node[draw,fill=CNLight!50!white,align=center] (po2)at(2.36,1.05){5678\\80};
+\draw(a2.south)--(3.7,.28)(po2.south)--(3.30,.28);
+\node[draw,fill=white,align=center] (a3)at(3.05,-1.04){$S=213.18.2.4$\\$D=172.30.0.5$};
+\node[draw,fill=CNLight!50!white,align=center] (po3)at(4.80,-1.04){80\\5678};
+\draw(a3.north)--(3.8,-.29)(po3.north)--(4.1,-.29);
+\node[draw,fill=white,align=center] (a4)at(-4.62,-1.26){$S=213.18.2.4$\\$D=192.168.0.3$};
+\node[draw,fill=CNLight!50!white,align=center] (po4)at(-2.86,-1.26){80\\1234};
+\draw(a4.north)--(-3.77,-.28)(po4.north)--(-3.38,-.28);
+\node[draw,rounded corners=3mm,fill=white,align=center] (loc)at(-.96,-.80){本地地址\\192.168.0.1};\node[draw,rounded corners=3mm,fill=white,align=center](glob)at(.90,-.80){全球地址\\172.30.0.5};
+\draw[CNNode,->,line width=1.5pt] (3.83,.21) to[out=0,in=-150](6.16,.97);\draw[CNNode,->,line width=1.5pt](6.18,.86) to[out=-135,in=0](4.47,-.21);
+\draw[->](loc.north)--(-.58,0);\draw[->](glob.north)--(.58,0);
+\end{tikzpicture}

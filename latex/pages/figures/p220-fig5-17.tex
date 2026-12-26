@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=7.7mm,y=4.5mm,font=\small,>=Stealth]
+\foreach \row/\y/\L/\W/\E in{a/8.8/2.2/4.55/11.9,b/4.5/2.2/8.24/11.9,c/.20/6.16/9.35/16.13}{\begin{scope}[yshift=\y*4.5mm]
+\fill[CNNode!70](\L,0)rectangle(\W,.87);\foreach \v in{\L,\W,\E}{\draw[CNBlue](\v,0)--(\v,.87);}
+\draw[CNBlue,thick](.17,0)--(16.71,0) (0,.87)--(16.71,.87);\foreach \a in {0,16.7}{\draw[CNBlue](\a,0)--++(.12,.15)--++(-.12,.15)--++(.12,.15)--++(-.12,.15)--++(.12,.14)--++(-.12,.13);}
+\node[left]at(-.25,.44){(\row)};\node at({\L/2},.44){已读取的};\node at({(\L+\W)/2},.44){尚未读取的};
+\draw[CNBlue](\L,.9)--(\L,2.08) (\E,.9)--(\E,2.08) (\W,.9)--(\W,1.44);
+\node[left,font=\scriptsize]at(\L,1.97){后};\node[right,font=\scriptsize]at(\E,1.97){前};\draw[CNBlue,<->](\L,1.97)--(\E,1.97)node[midway,fill=white,inner sep=1pt]{接收缓冲区};
+\draw[CNBlue,<->](\W,1.31)--(\E,1.31)node[midway,fill=white,inner sep=1pt]{接收窗口};
+\foreach \x/\t in{\L/{下一个读取\\的字节},\W/{下一个期望\\收到的字节}}{\draw[CNBlue,<-](\x,-.03)--(\x,-.53);\node[below,align=center,font=\scriptsize,inner sep=.5pt]at(\x,-.53){\t};}
+\if a\row \filldraw[fill=CNLight,draw=CNBlue](6.65,0)rectangle(7.42,.87);\draw[CNBlue,<-](7.035,-.03)--(7.035,-.53);\node[below,align=center,font=\scriptsize,inner sep=.5pt]at(7.035,-.53){未按序\\收到的};\fi
+\draw[CNBlue,->](15.3,-.22)--(16.8,-.22)node[pos=.52,below,font=\scriptsize]{序号增大};
+\end{scope}}
+\end{tikzpicture}

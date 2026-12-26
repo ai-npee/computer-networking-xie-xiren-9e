@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=.88cm,y=.70cm,>=Stealth,font=\fontsize{7bp}{8bp}\selectfont,cl/.style={cloud,cloud puffs=15,cloud puff arc=105,aspect=2.25,fill=CNLight,draw=CNLight,inner sep=2pt},flow/.style={draw=CNBlue!82,line width=1.25pt,-{Stealth[length=3pt]}},tag/.style={fill=white,text=CNBlue,inner sep=.5pt,font=\scriptsize}]
+\def\pc#1#2{\begin{scope}[shift={(#1,#2)}]\path[draw=CNBlue,fill=CNNode](-.15,.04)--(-.19,.34)--(.09,.34)--(.13,.04)--cycle;\draw[CNBlue,thick](-.16,0)--(.23,0);\draw[CNBlue](0,.39)arc(30:150:.10);\end{scope}}
+\def\rt#1#2{\begin{scope}[shift={(#1,#2)}]\draw[draw=CNBlue,fill=CNNode](-.33,-.08)rectangle(.33,.07);\draw[CNBlue,fill=CNLight](0,.07)ellipse[x radius=.33,y radius=.075];\end{scope}}
+\node[cl,minimum width=31mm,minimum height=15mm]at(.9,1.7){};\node[cl,minimum width=31mm,minimum height=15mm]at(7.85,1.7){};\node[cl,minimum width=32mm,minimum height=16mm]at(4.39,1.15){\ifnum\CNipfig=23 互联网\else 广域网\fi};
+\foreach \x/\y in {.75/2.13,8.10/2.13}{\pc{\x}{\y}}
+\foreach \x in {1.10,7.52}{\rt{\x}{1.12}\draw[CNBlue](\x,1.24)--(\x,1.79)++(-.86,0)--++(1.75,0);}
+\draw[CNBlue](.75,2.12)--(.75,1.79) (8.1,2.12)--(8.1,1.79);
+\ifnum\CNipfig=23
+\node at(1.16,3.10){归属网络 $\mathrm{N}_1$　131.8.0.0/16};\node at(8.01,3.10){被访网络 $\mathrm{N}_2$　15.0.0.0/8};
+\node[left]at(.63,2.35){移动站A};\node[right]at(.88,2.56){永久地址 131.8.6.7/16};\node[right]at(8.20,2.55){永久地址 131.8.6.7/16};\node[left]at(8.01,2.46){A};
+\draw[->,CNBlue,densely dotted,thick](.99,2.17)--node[above,fill=white]{A移动到网络 $\mathrm{N}_2$}(7.90,2.17);
+\node[left]at(.81,1.11){归属代理};\node[below]at(7.52,1.04){外地代理};
+\node[draw=CNBlue,fill=white,rounded corners,align=center]at(9.15,1.08){转交地址\\15.5.6.7/8};
+\pc{8.97}{-.30}\node[left]at(8.78,-.22){通信者B};
+\draw[flow](8.76,-.19)--node[tag,above]{1}(1.35,1.00);
+\draw[flow](1.31,1.23)to[bend left=14]node[tag,above left]{2}(7.29,1.25);
+\draw[flow](7.58,1.27)--node[tag,right]{3}(8.03,2.07);
+\draw[flow](8.32,2.13)..controls(10.50,2.30)and(10.46,1.10)..(10.35,.59)to[out=-104,in=34]node[tag,right]{4}(9.14,-.13);
+\else
+\node at(.93,3.13){归属网络};\node at(7.92,3.13){被访网络 $\mathrm{N}_1$};\node[left]at(.60,2.36){移动站A};\node[right]at(8.24,2.35){A};
+\draw[densely dotted,->,thick,CNBlue](1.00,2.18)--node[above,fill=white]{A先移动到 $\mathrm{N}_1$}(7.90,2.18);
+\node[left]at(.81,1.11){归属代理};\node[above left]at(7.45,1.12){锚外地代理};
+\node[cl,minimum width=32mm,minimum height=14mm]at(9.78,-.94){};
+\node[anchor=east,inner sep=0pt] at(9.90,-.21){被访网络 $\mathrm{N}_2$};\pc{10.54}{-.68}\node[right]at(10.74,-.56){A};
+\rt{8.92}{-1.53}\node[below]at(8.92,-1.56){新外地代理};\draw[CNBlue](8.92,-1.39)--(8.92,-1.04)++(-.50,0)--++(2.65,0) (10.54,-.68)--(10.54,-1.04);
+\pc{2.64}{-.71}\node[left]at(2.44,-.63){通信者B};\rt{3.75}{-.67}\node[below,align=center]at(3.75,-.73){通信者\\代理};\draw[CNBlue](2.82,-.66)--(3.40,-.66);
+\draw[CNBlue,<->](1.41,1.05)--node[tag,above right]{1}(3.49,-.55);
+\draw[flow](4.05,-.57)--node[tag,below right]{2}(7.21,1.04);
+\draw[flow](7.62,1.27)--node[tag,right]{3}(8.02,2.05);
+\draw[densely dotted,->,CNBlue,thick](8.33,2.13)--node[pos=.68,tag,above right]{A又移动到$\mathrm{N}_2$　4}(10.39,-.42);
+\draw[flow](10.32,-.71)--node[tag,above]{5}(9.15,-1.39);
+\draw[flow](8.82,-1.37)--node[tag,right]{6}(7.66,.92);
+\draw[flow](7.39,.96)to[out=-80,in=138]node[tag,left]{7}(8.72,-1.40);
+\draw[flow](9.22,-1.54)to[out=0,in=-130](10.46,-.79);
+\fi
+\end{tikzpicture}

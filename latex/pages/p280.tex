@@ -1,0 +1,33 @@
+\CNPage{280}
+(3) V 字段又叫作\CNBlueText{值字段}，用于定义数据元素的值。
+
+根据以上所述，我们给出两个用十六进制表示的编码例子。例如，INTEGER 15，根据\CNLink{cn.tab.6-6}{表 6-6}，其 T 字段是 02；再根据\CNLink{cn.tab.6-5}{表 6-5}，INTEGER 类型要用 4 字节编码；最后得出 TLV 编码为 02 04 00 00 00 0F。
+
+TLV 方法中的 V 字段还可嵌套其他数据元素的 TLV 字段，并可多重嵌套。
+
+\CNSubsection{6.5.3}{管理信息库 MIB}
+所谓\CNBlueText{“管理信息”}就是指在互联网的网管框架中\CNBlueText{被管对象的集合}。被管对象必须维持可供管理程序读写的若干控制和状态信息。这些被管对象构成了一个\CNBlueText{虚拟的}信息存储器。MIB 实际上并不存储任何数据。所有实际的数据都分散存储在网络中的各个设备中，由每个设备负责维护自己的管理信息。MIB 本质上是一个信息结构的定义，它规定了可以查询什么数据，以及数据的组织方式。MIB 提供统一的数据访问方式，定义了标准的数据结构和属性，允许不同厂商的设备实现相同的管理接口。这种“虚拟”特性使得 MIB 能够灵活地适应网络管理的需求，同时保持统一的管理接口，这也是 SNMP 框架成功的关键因素之一。
+
+我们再看一下\CNLink{cn.fig.6-18}{图 6-18}，节点 mib-2 下面的部分是 MIB 子树。\CNLink{cn.tab.6-7}{表 6-7} 给出了节点 mib-2 所包含的前 8 个信息类别代表的意思（在后面还有好几个类别）。
+\CNTabCaption{6-7}{节点 mib-2 所包含的信息类别举例}
+{\centering\fontsize{8.65bp}{11bp}\selectfont\setlength{\tabcolsep}{5bp}\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{|l|c|l|}\hline
+\rowcolor{CNLight}\multicolumn{1}{|c|}{类别}&标签&\multicolumn{1}{c|}{所包含的信息}\\\hline
+system&1&主机或路由器的操作系统\\\hline
+interfaces&2&各种网络接口\\\hline
+at (address translation)&3&地址转换（例如，ARP 映射）\\\hline
+ip&4&IP 软件\\\hline
+icmp&5&ICMP 软件\\\hline
+tcp&6&TCP 软件\\\hline
+udp&7&UDP 软件\\\hline
+egp&8&EGP 软件\\\hline
+\end{tabular}\par}\smallskip
+我们可以用个简单例子进一步说明 MIB 的意义。例如，从\CNLink{cn.fig.6-18}{图 6-18} 可以看出，对象 ip 的标签是 4。因此，所有与 ip 有关的对象都从前缀 1.3.6.1.2.1.4 开始。
+
+(1) 在节点 ip 下面有个名为 ipInReceives 的 MIB 变量（见\CNLink{cn.fig.6-18}{图 6-18}），表示收到的 IP 数据报数目。这个变量的标签是 3，变量的名字是：iso.org.dod.internet.mgmt.mib-2.ip.ipInReceives，而相应的数值表示是：1.3.6.1.2.1.4.3。
+
+(2) 当 SNMP 在报文中使用 MIB 变量时，对于简单类型的变量，后缀 0 指具有该名字的变量的实例。因此，当这个变量出现在发送给路由器的报文中时，ipInReceives 的数值表示（即变量的一个实例）就是：1.3.6.1.2.1.4.3.0。
+
+(3) 请注意，对于分配给一个 MIB 变量的数值或后缀是完全没有办法进行推算的，必须查找已发布的标准。
+
+上面所说的 MIB 对象命名树的大小并没有限制。下面给出若干 MIB 变量的例子（见\CNLink{cn.tab.6-8}{表 6-8}），以便更好地理解 MIB 的意义。这里的“变量”是指特定对象的一个实例。

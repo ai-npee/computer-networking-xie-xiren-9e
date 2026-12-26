@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=.92cm,y=.73cm,draw=CNBlue,font=\fontsize{8bp}{9.5bp}\selectfont,>=stealth,r/.style={draw=CNBlue,fill=CNNode,ellipse,text=white,minimum width=.62cm,minimum height=.27cm,inner sep=.6pt},pack/.style={fill=CNNode,draw=CNBlue,minimum width=.32cm,minimum height=.16cm,inner sep=.3pt}]
+\fill[CNLight](6.48,.08)ellipse[rotate=-32,x radius=1.16,y radius=.45];\draw[dashed] (6.48,.08)ellipse[rotate=-32,x radius=1.16,y radius=.45];
+\foreach \x/\y/\n in {3.15/3.0/1,1.4/2.10/2,4.9/2.10/3,1.4/.8/4,4.9/.8/5,0.0/-.25/6,3.15/-.35/7,6.5/-.05/8}{\node[r] (r\n)at(\x,\y){\tiny$\leftrightarrow$};\node[above left,inner sep=1pt]at(\x,\y+.12){R$_\n$};}
+\draw[fill=CNLight](2.95,3.86)rectangle(3.35,4.15);\draw[fill=CNNode](2.91,3.77)rectangle(3.39,3.85);\node[right]at(3.45,4.05){源点};
+\draw[very thick](3.15,3.77)--(r1);
+\foreach \a/\b in {r1/r2,r1/r3,r2/r4,r3/r5,r4/r6,r4/r7,r5/r8}{\draw[CNNode,line width=2.35pt](\a)--(\b);}
+\foreach\a/\b in{r2/r3,r4/r5,r5/r7}{\draw(\a)--(\b);}
+\foreach \a/\b/\rot in {r1/r2/29,r1/r3/-28,r2/r4/90,r3/r5/90,r4/r6/38,r4/r7/-38,r5/r8/-32}{\begin{scope}[shift={($(\a.center)!.46!(\b.center)$)}]\node[pack,rotate=\rot] (p)at(0,.15){};\end{scope}
+\draw[CNNode,->,line width=.8pt] ($(\a.center)!.54!(\b.center)+(0,.12)$)--($(\a.center)!.72!(\b.center)+(0,.12)$);}
+\foreach \a/\b/\d in {r2/r3/.16,r3/r2/-.16,r4/r5/-.16,r5/r4/.16,r5/r7/-.17}{
+\coordinate (u) at($(\a.center)!.44!(\b.center)+(0,\d)$);\coordinate (v) at($(\a.center)!.68!(\b.center)+(0,\d)$);
+\node[pack] at(u){};\draw[CNSectionBlue,->,line width=.8pt](u)--(v);\node[font=\bfseries,text=CNSectionBlue,inner sep=.1pt]at(v){$\times$};}
+\node[align=center,right]at(7.13,.45){剪除没有\\组成员的树枝};
+\draw[double,thick] (6.15,2.55)rectangle(10.05,4.17);
+\foreach\y/\n in{3.90/转发多播数据报,3.43/收到后即丢弃}{\node[pack]at(6.65,\y){};\draw[->](6.83,\y)--(7.12,\y);\node[anchor=west]at(7.37,\y){\n};}
+\node[font=\bfseries,text=CNSectionBlue,inner sep=.1pt]at(7.14,3.43){$\times$};\draw[CNNode,line width=2.35pt](6.4,2.91)--(7.16,2.91);\node[anchor=west]at(7.37,2.91){粗线条构成多播树};
+\end{tikzpicture}

@@ -1,0 +1,34 @@
+\CNPage{123}
+\noindent 出的IPv6地址就是\CNBlueText{隐私地址}。
+
+现在的许多操作系统（例如Windows, macOS, Linux, Android, iOS）都支持并能够生成隐私地址。操作系统会生成随机的MAC地址，而不使用固定的MAC地址来生成IID。生成临时隐私地址已成为当前趋势，尤其是在个人和公共网络环境中。这样就可避免固定MAC地址带来的追踪风险。
+
+随机生成的隐私MAC地址通常有使用期限，以增强安全性和隐私性。具体的时间限制可以因操作系统和配置而异，但通常为数小时到数天。操作系统可能会定期更换隐私MAC地址，尤其是在设备重新连接到网络或在预定的时间间隔后。
+
+\CNInline{2}{多播(multicast)地址}
+
+一点对多点的通信。IPv6\CNBlueText{取消了广播地址}，而是把广播看作多播的一个特例。IPv6多播地址的前8位是11111111，其前缀是ff00::/8，占IPv6地址总数的1/256。我们在后面的\CNSectionRef{4.8}还要讨论多播问题。
+
+\CNInline{3}{任播(anycast)地址}
+
+任播的终点通常是一组服务器，这些服务器可分布在互联网中的任何地点，且都能提供完全一样的服务。数据报只交付距离任播源点最近的一台服务器。任播地址与单播地址的格式相同，只是在分配和使用上有所不同。因此在IPv6的地址结构上没有为任播地址保留特殊的前缀。
+
+IPv6的常用地址分类可归纳如\CNTabRef{4-6}所示。请注意，\CNTabRef{4-6}中第3列斜线左边是\CNBlueText{十六进制数字}，而斜线右边是\CNBlueText{十进制数字}。
+
+\CNTabCaption{4-6}{IPv6的常用地址分类}
+{\centering\fontsize{8.9bp}{12.4bp}\selectfont\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{|p{32.5mm}|p{32mm}|p{30.5mm}|}\hline
+\rowcolor{CNLight!65}\multicolumn{1}{|c|}{地址类型}&\multicolumn{1}{c|}{二进制前缀}&\multicolumn{1}{c|}{IPv6记法}\\\hline
+全球单播地址&001&2000::/3\\\hline 唯一本地单播地址&1111110&fc00::/7\\\hline
+链路本地单播地址&1111111010&fe80::/10\\\hline 嵌入IPv4的IPv6地址&\multicolumn{2}{c|}{前缀有多种格式，见\CNFigRef{4-31}}\\\hline
+未指明地址&$00\cdots0$（128位）&::/128\\\hline 环回地址&$00\cdots1$（128位）&::1/128\\\hline
+多播地址&11111111&ff00::/8\\\hline
+\end{tabular}\par}
+
+\CNSubsection{4.5.2}{IPv6的基本首部}
+
+IPv6并不与IPv4相兼容，但仍保持无连接的传送模式，其协议数据单元PDU的正式名称是\CNBlueText{分组(packet)}，而不是数据报(datagram)。但本书仍采用数据报这一名词（[KURO26]和[TANE21]也是这样做的）。实际上，在本书中一直把分组和数据报看成是同义词。
+
+IPv6在首部上的最大变化就是使用\CNBlueText{固定长度的基本首部}。IPv4的首部在使用可选字段时，其长度是可变的。当可变长度首部的数据报通过路由器时，就增加了路由器的负担，因为路由器必须处理首部中的所有可选字段，而很多可选字段和本路由器并无关系。IPv6采用另外的方法，把这些可选字段的功能放在可选的扩展首部中，但把这些扩展首部放在有效载荷中。所有的路由器在转发数据报时，通常都\CNBlueText{只处理基本首部部分而不处理扩展首部}。这样就大大加快了路由器处理数据报的速度。
+
+\CNFigRef{4-32}显示了IPv6数据报的表示方法，由\CNBlueText{基本首部(base header)}和\CNBlueText{有效载荷(payload)}两大

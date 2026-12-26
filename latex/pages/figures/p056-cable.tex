@@ -1,0 +1,9 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,draw=CNBlue,font=\small]
+\draw[thick] (0,0) circle (1.30);\draw[thick] (0,0) circle (1.02);\draw (0,0) circle (.96);
+\foreach \a in {0,15,...,345}{\draw (\a:1.02)--(\a+3:.96);}
+\draw[fill=CNLight] (0,0) circle (.32);\foreach \a in {0,60,...,300}{\draw[fill=CNBlue] (\a:.16) circle (.042);}
+\foreach \a in {45,135,225,315}{\draw[thick] (\a:.53) circle(.17);\fill[CNBlue] (\a:.53) circle (.093);}
+\foreach \a in {90,270}{\draw (\a:.65) circle(.28);\draw[fill=CNLight,thick] (\a:.65) circle(.16);}
+\foreach \a in {0,180}{\draw (\a:.64) circle(.30);\begin{scope}[shift={(\a:.64)}]\foreach \x/\y in {0/0,.1/.1,-.13/.1,-.05/-.12,.1/-.11,0/.19}{\fill[CNBlue] (\x,\y) circle(.015);}\end{scope}}
+\foreach \s/\t/\text in {{(.65,1.08)}/{(1.47,1.24)}/外护套,{(.2,.69)}/{(1.62,.79)}/远供电源线,{(.5,.40)}/{(1.72,.32)}/光纤及其包层,{(.73,.0)}/{(1.81,-.13)}/填充物,{(.08,-.08)}/{(1.72,-.54)}/加强芯,{(.5,-.88)}/{(1.55,-1.04)}/包带层}{\draw \s--\t node[anchor=west,inner sep=1pt]{\text};}
+\end{tikzpicture}}

@@ -1,0 +1,11 @@
+\par{\centering
+\begin{tikzpicture}[x=.73cm,y=.63cm,font=\fontsize{7}{8.2}\selectfont,device/.style={draw=CNBlue,fill=white,rounded corners=1.5pt,inner sep=1.5pt}]
+\draw[CNBlue,fill=CNBlue!13,thick] (0,0)rectangle(4.46,2.60);
+\node[device,circle] at (.69,2.00){电池};
+\node[device,minimum width=10mm,minimum height=5mm] at (1.98,2.0){CPU};
+\draw[CNBlue,fill=white] (2.83,1.87)--(2.83,2.14)--(3.1,2.32)--(3.1,1.68)--cycle;
+\node[align=center] at (3.8,2.0){无线\\收发器};
+\node[device,minimum height=8mm] at (.74,.79){存储器};
+\foreach \x in {1.65,2.1,2.55}{\draw[CNBlue,fill=white,rounded corners=1pt] (\x,.19) rectangle ++(.27,1.14);}
+\node[align=center] at (3.69,.8){传感器\\硬件};
+\end{tikzpicture}\par}

@@ -1,0 +1,23 @@
+\resizebox{.80\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{6.5bp}{7.8bp}\selectfont]
+\tikzset{isp/.style={ellipse,draw=CNBlue,thick,fill=white,minimum width=1.30cm,minimum height=.48cm,inner sep=1pt},local/.style={ellipse,draw=CNBlue,fill=CNLight!70!white,minimum height=.35cm,inner sep=.35pt},net/.style={cloud,draw=CNBlue,fill=CNLight!50,cloud puffs=7,cloud puff arc=95,minimum width=.64cm,minimum height=.34cm,inner sep=.2pt},ixp/.style={diamond,draw=CNBlue,fill=white,inner sep=1pt,aspect=1.55}}
+\node[isp,align=center](cdn)at(.8,3.72){内容分发网\\CDN};
+\node[isp](t1)at(4.28,3.9){主干ISP};
+\node[isp](t2)at(2.55,2.97){主干ISP};
+\node[isp,fill=CNLight](t3)at(6.42,3.07){主干ISP};
+\node[isp](d1)at(.45,2.04){地区ISP};\node[ixp](i1)at(1.9,2.05){IXP};\node[isp](d2)at(3.20,2.04){地区ISP};
+\node at(4.38,2.04){$\cdots$};
+\node[isp](d3)at(5.50,2.04){地区ISP};\node[ixp](i2)at(6.7,2.05){IXP};\node[isp](d4)at(8.0,2.04){地区ISP};
+\foreach\x/\k in {.65/l1,1.95/l2,3.50/l3,4.83/l4,6.00/l5,7.27/l6,8.55/l7}{\node[local](\k)at(\x,1.03){本地ISP};}
+\node at(1.37,1.03){$\cdots$};
+\node[isp](big)at(.15,.20){大公司};\node[net](u1)at(1.7,.20){校园网};\node[net](u2)at(2.6,.20){校园网};\node[isp](firm)at(3.65,.20){公司};
+\foreach\a/\b in {cdn/t1,cdn/t2,cdn/t3,t1/t2,t1/t3,t2/t3,cdn/d1,cdn/i1,t2/d1,t2/i1,t2/d2,d1/i1,i1/d2,t3/d3,t3/d4,d3/i2,i2/d4,d1/l1,d1/l2,d2/l2,d2/l3,d3/l4,d3/l5,d4/l6,d4/l7,l1/big,l2/u1,l2/u2,l3/firm}{\draw[CNBlue](\a)--(\b);}
+\draw[CNBlue,opacity=.55] (l4)--(4.58,.2) (l5)--(5.72,.2) (l5)--(6.32,.2) (l6)--(6.96,.2) (l6)--(7.52,.2) (l7)--(8.78,.2);
+\foreach\x in{5.15,6.12,7.35}{\node at(\x,.18){$\cdots$};}
+\newcommand\cnPCAt[2]{\begin{scope}[shift={(#1,#2)}]\filldraw[fill=CNLight,draw=CNBlue](-.15,-.07)rectangle(.15,.15);\fill[white](-.12,-.04)rectangle(.12,.12);\filldraw[fill=CNNode,draw=CNBlue](-.20,-.15)--(.20,-.15)--(.14,-.07)--(-.14,-.07)--cycle;\end{scope}}
+\cnPCAt{4.83}{.15}\node[left]at(4.57,.15){A};
+\cnPCAt{8.8}{.15}\node[left]at(8.56,.15){B};
+\begin{scope}[on background layer]\draw[CNNode,opacity=.72,line width=3pt](4.83,.30)--(l4)--(d3)--(t3)--(d4)--(l7)--(8.80,.30);\end{scope}
+\draw[CNNode,line width=2pt,dash pattern=on 2.7pt off 1.7pt,opacity=.9] ([yshift=-2.1pt]d3.east)--([yshift=-2.1pt]i2.west) ([yshift=-2.1pt]i2.east)--([yshift=-2.1pt]d4.west);
+\draw[CNBlue,thick] (.12,-.65)rectangle(9.08,-1.12);
+\node[font=\fontsize{6.1bp}{7.4bp}\selectfont] at(4.60,-.89){举例：主机A$\to$本地ISP$\to$地区ISP$\to$主干ISP$\to$地区ISP$\to$本地ISP$\to$主机B};
+\end{tikzpicture}}

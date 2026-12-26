@@ -1,0 +1,32 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,font=\fontsize{7.15bp}{8.4bp}\selectfont,line width=.35pt]
+\draw[CNBlue,dashed,rounded corners=3mm] (0,0) rectangle (67,53);
+\draw[CNBlue,dashed,rounded corners=3mm] (92,0) rectangle (140,53);
+\node at(34,55){发送方};\node at(116,55){接收方};
+\foreach \x/\z in {0/全0,92/16位}{
+ \foreach \y/\w/\val in {49/{字1}/{16位},44/{字2}/{16位},36/{校验和}/{\z},29/{字$n$}/{16位}}{
+   \node[anchor=east] at(\x+16,\y){\w};
+   \draw[CNBlue,fill=white] (\x+17,\y-1.7) rectangle ++(17,3.4);
+   \ifnum\y=36\relax\ifnum\x=92\relax\fill[CNLight] (\x+17.1,\y-1.6) rectangle ++(16.8,3.2);\fi\fi
+   \node at(\x+25.5,\y){\val};}
+ \node at(\x+25.5,40){$\vdots$};\node at(\x+25.5,32.4){$\vdots$};
+ \draw[CNBlue] (\x+3,25.5)--(\x+39,25.5);
+ \node[anchor=east,align=center] at(\x+16.5,21){反码算术\\运算求和};
+ \draw[CNBlue] (\x+17,19.3) rectangle ++(17,3.4); \node at(\x+25.5,21){16位};}
+\draw[CNBlue] (7.5,51) ..controls(6,51) and(6,50).. (6,49) -- (6,41) ..controls(6,39) and(5.5,39).. (5,39) ..controls(5.5,39) and(6,39)..(6,37)--(6,30) ..controls(6,28) and(6.5,27.5).. (7.5,27.5);
+\node[align=center] at(2.8,39){数\\据\\报\\首\\部};
+\node[anchor=east] at(24,15){取反码};\draw[->,CNBlue,thick] (25.5,18)--(25.5,12.5);
+\node[anchor=east] at(16,10.5){校验和};\draw[CNBlue,fill=CNLight] (17,8.8) rectangle ++(17,3.4);
+\node at(25.5,10.5){16位};
+\draw[CNBlue,thick] (42,3) rectangle(64,15); \node at(53,17){IP数据报};
+\foreach \y in {7.2,8.8,10.4,12,13.5} \draw[CNBlue] (42,\y)--(64,\y);
+\foreach \x/\y in {45/13.5,47/13.5,53/13.5,53/12,48/10.4,54/10.4,59/8.8,58/7.2} \draw[CNBlue] (\x,\y)--++(0,1.5);
+\node at(53,5){数据部分};
+\node[anchor=east] at(40,5.2){数据部分不参与校验和的计算};\draw[->,CNBlue] (40.3,5.2)--(45.6,5.2);
+\draw[->,CNBlue,thick] (34,10.5)--(58,10.5)node[pos=.18,above,text=black]{写入};
+\node[cloud,cloud puffs=13,cloud ignores aspect,draw=CNBlue,fill=CNLight!15,minimum width=18mm,minimum height=10mm] at(80,39){互联网};
+\draw[CNBlue,thick] (64,10.5)--(69,10.5)--(69,39)--(71,39);
+\draw[->,CNBlue,thick] (89,39)--(93,39);
+\node[font=\fontsize{6bp}{7bp}\selectfont] at(132.5,21){无差错为全1};
+\draw[->,CNBlue,thick] (117.5,18)--(117.5,13);
+\node[draw=CNBlue,line width=.7pt,align=left,inner sep=1.1mm] at(117,8){若结果为全1，则保留；\\否则，丢弃该数据报。};
+\end{tikzpicture}

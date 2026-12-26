@@ -1,0 +1,32 @@
+\begin{tikzpicture}[x=.87cm,y=.72cm,font=\fontsize{8bp}{9.5bp}\selectfont,>=Stealth,line join=round,align=center]
+\tikzset{pc/.style={draw=CNBlue,fill=CNLight,minimum width=.43cm,minimum height=.45cm,rounded corners=1pt},frame/.style={draw=CNBlue,fill=white,minimum width=1.3cm,minimum height=.45cm,inner sep=2pt},call/.style={draw=CNBlue,rounded corners=3pt,fill=white,inner sep=3pt,align=left}}
+\foreach \y in {0,-4.6}{
+ \begin{scope}[shift={(0,\y)}]
+ \draw[CNBlue](0,0)--(12,0);
+ \foreach \x/\lab in {1.15/X,3.32/A,6.4/Y,8.47/B,10.62/Z}{
+  \node[pc,label=left:\lab](h\lab)at(\x,-.88){};
+  \draw[CNBlue,fill=CNNode]($(h\lab.south)+(-.31,0)$)rectangle++(.62,.17);
+  \draw[CNBlue](\x,0)--(h\lab.north);
+ }
+ \ifdim\y pt=0pt
+ \draw[CNNode,->,line width=1.8bp,rounded corners=8pt](hA.north)--(3.32,0)--(.1,0);
+ \draw[CNNode,->,line width=1.8bp,rounded corners=8pt](hA.north)--(3.32,0)--(11.2,0);
+ \foreach \x/\lab in {1.15/X,6.4/Y,8.47/B,10.62/Z}{\draw[CNNode,line width=1.7bp,->,rounded corners=6pt](\x-1.15,0)--(\x,0)--(h\lab.north);}
+ \foreach \x in {1.95,4.6,7.15,9.8}{\node[frame](f)at(\x,.56){ARP请求};}
+ \draw[CNBlue,->](1.15,.56)--(.75,.56);
+ \foreach \x in {4.6,7.15,9.8}\draw[CNBlue,->](\x+.76,.56)--(\x+1.04,.56);
+ \node[call](sp)at(7.1,1.85){我的IP地址是209.0.0.5，MAC地址是00-00-C0-15-AD-18。\\我想知道IP地址为209.0.0.6的主机的MAC地址。};
+ \draw[CNBlue](sp.south west)--(4.6,.8)--([xshift=1.25cm]sp.south west);
+ \node[right]at(3.4,-.47){209.0.0.5};\node[right]at(8.54,-.47){209.0.0.6};
+ \node[below]at(3.32,-1.24){00-00-C0-15-AD-18};
+ \node at(6,-1.98){(a) 主机A广播发送ARP请求分组};
+ \else
+ \draw[CNNode,line width=1.8bp,->,rounded corners=10pt](hB.north)--(8.47,0)--(3.32,0)--(hA.north);
+ \node[frame](f)at(5.9,.54){ARP响应};\draw[CNBlue,->](f.west)--++(-.33,0);
+ \node[call](sp)at(6.75,1.51){我的IP地址是209.0.0.6，MAC地址是08-00-20-00-EE-0A。};
+ \draw[CNBlue]([xshift=-.5cm]sp.south)--(f.north)--([xshift=.7cm]sp.south);
+ \node[right]at(8.54,-.47){209.0.0.6};\node[below]at(8.47,-1.24){08-00-20-00-EE-0A};\node at(6,-1.98){(b) 主机B向A发送ARP响应分组};
+ \fi
+ \end{scope}
+}
+\end{tikzpicture}

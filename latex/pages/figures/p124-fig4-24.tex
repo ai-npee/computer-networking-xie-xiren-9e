@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{7.5bp}{8.7bp}\selectfont]
+\node[anchor=east,inner sep=0] at(65,16){
+\setlength{\tabcolsep}{1.6mm}\begin{tabular}{cc}
+32位的IP地址&唯一前缀\\\arrayrulecolor{CNBlue}\hline
+01000110 00000000 00000000 00000000&0100\\
+01010110 00000000 00000000 00000000&0101\\
+01100001 00000000 00000000 00000000&011\\
+10110000 00000010 00000000 00000000&10110\\
+10111011 00001010 00000000 00000000&10111
+\end{tabular}};
+\tikzset{vert/.style={circle,draw=CNBlue,fill=white,inner sep=.55mm},leaf/.style={rectangle,draw=CNBlue,fill=white,inner sep=.85mm}}
+\foreach \n/\x/\y in {r/94/31,a/79/25,b/111/25,c/88/19,d/102/19,e/83/13,f/106/13,g/109/7}\coordinate (\n) at(\x,\y);
+\foreach \n/\x/\y in {l1/80/7,l2/87/7,l3/92/13,l4/106/1,l5/112/1}\coordinate (\n) at(\x,\y);
+\foreach \a/\b/\v/\w in {r/a/0/1.2,r/b/1/.4,a/c/1/1.2,b/d/0/.4,c/e/0/1.2,c/l3/1/.4,e/l1/0/.4,e/l2/1/1.2,d/f/1/.4,f/g/1/.4,g/l4/0/.4,g/l5/1/.4}
+ \draw[CNBlue,line width=\w pt] (\a)--(\b) node[midway,above,inner sep=.2mm,text=black]{\v};
+\foreach \n in {r,a,b,c,d,e,f,g}\node[vert] at(\n){};
+\foreach \n in {l1,l2,l3,l4,l5}\node[leaf] at(\n){};
+\end{tikzpicture}

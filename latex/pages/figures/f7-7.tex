@@ -1,0 +1,14 @@
+\par{\centering\begin{tikzpicture}[x=.91cm,y=.68cm,font=\fontsize{7}{8}\selectfont,box/.style={draw=CNBlue,align=center,inner sep=2pt},a/.style={draw=CNBlue,->,>=latex}]
+\node[box] (msg) at (.70,2.13){报文 $X$};\node[above=1pt] at (msg.north){A};
+\node[box] (hash) at (.7,.54){哈希函数\\运算};\node[box,fill=CNLight] (tag) at (3.08,.54){$H(X,K)$};
+\node[draw=CNBlue,circle,inner sep=0pt] (cat) at (3.08,2.13){$+$};\node[above=1pt] at (cat.north){拼接};
+\node[box] (wiremsg) at (5.24,2.13){$H(X,K)$\;|\;报文 $X$};\node[above=1pt] at (wiremsg.north){扩展的报文};
+\node[box,rounded corners=4pt] (net) at (7.18,2.13){互联网\\发送};\coordinate (div) at (8.17,2.13);\node[above] at (div){分离};
+\node[box] (msgb) at (9.53,2.13){报文 $X$};\node[above=1pt] at (msgb.north){B};
+\node[box] (hashb) at (11.51,1.31){哈希函数\\运算};
+\node[box,fill=CNLight] (remote) at (8.18,.54){$H(X,K)$};\node[box,diamond,inner sep=1pt] (cmp) at (9.78,.53){$=$};\node[above=0pt] at (cmp.north){比较};\node[box] (fresh) at (11.51,.53){$H'(X,K)$};
+\draw[a](msg)--(cat);\draw[a](msg)--(hash);\draw[a](.99,1.24)node[right]{$K$}--(hash.north east);
+\draw[a](hash)--(tag);\draw[a](tag)--(cat);\draw[a](cat)--(wiremsg);\draw[a](wiremsg)--(net);\draw[a](net)--(msgb);
+\fill[CNBlue](div)circle(1.4pt);\draw[a](div)--(remote);\draw[a](msgb.east)-|(hashb.north);\draw[a](11.82,2.14)node[right]{$K$}--(hashb.north east);
+\draw[a](hashb)--(fresh);\draw[a](fresh)--(cmp);\draw[a](remote)--(cmp);
+\end{tikzpicture}\par}

@@ -1,0 +1,8 @@
+\CNPage{48}
+\noindent 占用\CNBlueText{固定序号}的时隙。为简单起见，在\CNFigRef{2-14}(b)中只画出了4路信号A, B, C和D。每一路信号所占用的时隙周期性地出现（其周期就是TDM帧的长度）。因此TDM信号也称为\CNBlueText{等时(isochronous)}信号。
+
+{\centering\input{pages/figures/p059-mux.tex}\CNFigCaption{2-13}{复用的原理示意图}\par}
+{\centering\input{pages/figures/p059-fdmtdm.tex}\CNFigCaption{2-14}{频分复用(a)和时分复用(b)}\par}
+FDM或TDM可以让多个用户共享信道资源。例如在\CNFigRef{2-14}(a)中的FDM，可让$N$个用户各使用一个频带，或让更多的用户轮流使用这$N$个频带。这种方式称为频分多址接入FDMA (Frequency Division Multiple Access)，简称为\CNBlueText{频分多址}。在\CNFigRef{2-14}(b)中的TDM，则可让4个用户各使用一个时隙，或让更多的用户轮流使用这4个时隙。这种方式称为时分多址接入TDMA (Time Division Multiple Access)，简称为\CNBlueText{时分多址}。可以看出，频分多址是各用户在同一时间占用不同的频段进行通信，而时分多址是各用户在不同时隙轮流占用整个的频带进行通信。
+
+\CNBlueText{正交频分复用OFDM (Orthogonal Frequency Division Multiplexing)}是目前使用得非常广泛的一种\CNBlueText{多载波数字调制技术}。OFDM把要传送的高速数字信号分割成很多个低速数字信号，并把这些低速数字信号同时调制在彼此相互\CNBlueText{正交(orthogonal)}的子载波上\CNBlueText{并行传输}。就是说，原来要用一个宽带高速信道串行传输，现在改用很多低速窄带信道（又称为子信道）并行传输。OFDM所使用的子载波数目可以从数十个到数千个，具体的子载波数量取决于所采用的系统和通信的

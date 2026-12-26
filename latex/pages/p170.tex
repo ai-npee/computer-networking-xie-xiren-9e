@@ -1,0 +1,27 @@
+\CNPage{170}
+\CNSubsection{4.10.4}{区分服务DiffServ}
+\CNMinor{1}{区分服务的基本概念}
+\CNBlueText{区分服务DiffServ (Differentiated Services)} [RFC 2474, 2475，建议标准]有时也简写为DS。具有区分服务功能的节点就称为DS节点。区分服务DiffServ的要点如下：
+
+区分服务力图不改变网络的基础结构，但在路由器中\CNBlueText{增加区分服务的功能}。区分服务遵循“边缘标记，核心转发”的原则。当分组进入网络边缘设备时，边缘路由器或交换机根据分组的来源、目的地、协议类型以及其他相关信息为其写入适当的DSCP标记。这一过程通常参考预先设定的网络策略，这些策略由网络管理员根据具体的应用需求和网络条件制定。
+
+一旦DSCP标记完成，分组便被传送至网络核心设备。核心网络设备在处理分组时，不需对其进行复杂的计算或重新标记。相反，它们简单地根据DSCP值对分组进行分类，从而决定其处理优先级和排队机制。这使得核心设备能够在高负载的情况下高效地转发分组，提供稳定的服务质量。这种设计理念保证了区分服务的高效率和适用性，特别适用于大型的IP网络环境，而不论其复杂度或数据流量如何。
+
+区分服务DiffServ把IP协议中IPv4的服务类型字段和IPv6的通信量类字段重新定义为区分服务DS字段。区分服务DS字段现在由两个字段组成，位0～5称为\CNBlueText{区分服务码点DSCP (Differentiated Services CodePoint)}字段，位6～7称为\CNBlueText{显式拥塞通知ECN (Explicit Congestion Notification)}字段，如\CNFigRef{4-70}所示。DSCP字段用不同数值表示不同等级的服务质量，路由器根据DSCP字段的值来处理分组的转发。本章讨论区分服务时只用到DSCP字段。后面的ECN字段放在下一章\CNSectionRef{5.9.3}讨论拥塞控制时介绍。
+
+{\centering\begin{tikzpicture}[draw=CNBlue,x=.42cm,y=.7cm,font=\fontsize{8.3bp}{9.8bp}\selectfont,>=stealth]
+\draw (0,0)rectangle(8,1);\draw[thick](6,0)rectangle(8,1);
+\foreach\x in {1,...,7}{\draw(\x,0)--(\x,.15)(\x,.85)--(\x,1);}
+\node at(3,.5){DSCP};\node at(7,.5){ECN};
+\node[above left,inner sep=.7pt]at(0,1){位};\foreach \x/\n in {.5/0,5.5/5,6.5/6,7.5/7}{\node[above,inner sep=.4pt]at(\x,1){\n};}
+\draw[<->](0,-.29)--(8,-.29)node[midway,fill=white,inner sep=1pt]{DS字段};
+\draw(0,-.50)--(0,-.16)(8,-.50)--(8,-.16);
+\end{tikzpicture}\CNFigCaption{4-70}{区分服务DS字段包括DSCP字段与ECN字段}\par}
+\CNMinor{2}{每跳行为PHB}
+DiffServ定义了在转发分组时体现服务水平的\CNBlueText{每跳行为PHB (Per-Hop Behavior)}。所谓“\CNBlueText{行为}”就是指在转发分组时路由器对分组是怎样处理的。“行为”的例子可以是：“首先转发这个分组”或“最后丢弃这个分组”。“每跳”是强调这里所说的行为只涉及本路由器转发的这一跳的行为，而下一台路由器再怎样处理则与本路由器的处理无关。
+
+现在已经定义了两种主要的PHB，即\CNBlueText{加速转发PHB}和\CNBlueText{确保转发PHB}。
+
+\CNBlueText{加速转发PHB (Expedited Forwarding PHB)}可记为EF PHB或EF [RFC 3246，建议标准]。EF指明离开一台路由器的通信量的数据率必须等于或大于某一数值。因此EF PHB用来构造通过DS域的一个低丢失率、低时延、低时延抖动、确保带宽的端到端服务（即不排队或很少排队）。这种服务对端点来说像点对点连接或“\CNBlueText{虚拟租用线}”，又称为Premium（优质）服务。对应于EF的区分服务码点DSCP的值是101110。
+
+\CNBlueText{确保转发PHB (Assured Forwarding PHB)}可记为AF PHB或AF [RFC 2597，建议标准]。AF用DSCP的第0～2位把通信量划分为4个等级，并给每一个等级提供最低数量的带宽和缓冲区。这4个等级分别为001, 010, 011和100，数值越大的AF分组可分配到越多的带宽和缓冲

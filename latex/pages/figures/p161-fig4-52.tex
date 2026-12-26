@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=.95cm,y=.70cm,font=\fontsize{8bp}{9bp}\selectfont,>=stealth,as/.style={draw=CNBlue,fill=CNLight,cloud,cloud puffs=9,cloud puff arc=105,minimum width=2.6cm,minimum height=1.15cm,aspect=2.1,inner sep=0pt},r/.style={draw=CNBlue,fill=CNNode,text=white,ellipse,minimum width=.52cm,minimum height=.24cm,inner sep=.1pt}]
+\node[as,minimum width=3.0cm] (as1) at(1.2,0){AS$_1$};
+\node[as] (as2) at(5.12,1.16){AS$_2$};
+\node[as] (as4) at(5.55,-1.42){AS$_4$};
+\node[as,minimum width=2.5cm] (as3)at(9.0,0){AS$_3$};
+\foreach \x/\y/\n/\l/\dir in {-.08/0/r1/R$_1$/north west,1.06/1.0/r2/R$_2$/north west,2.58/.48/r3/R$_3$/north west,1.39/-.82/r4/R$_4$/south,3.75/.82/r5//north,4.06/-1.38/r6//south}{\node[r](\n)at(\x,\y){\tiny$\leftrightarrow$};\node[anchor=\dir]at(\x,\y){\phantom{x}};\ifx\l\empty\else\node[anchor=south east,inner sep=1pt]at(\x,\y+.16){\l};\fi}
+\foreach \a/\b in {r1/r2,r2/r3,r1/r4,r3/r5,r4/r6,as2/as3,as4/as3}{\draw[CNBlue](\a)--(\b);}
+\draw[CNBlue,very thick,->](2.6,.78)to[out=24,in=155](8.30,.74);\node[above]at(3.08,1.40){\underline{BGP路由1}};
+\draw[CNBlue,very thick,->](1.63,-1.1)to[out=-22,in=-148](8.28,-.71);\node[below]at(2.46,-1.52){\underline{BGP路由2}};
+\end{tikzpicture}

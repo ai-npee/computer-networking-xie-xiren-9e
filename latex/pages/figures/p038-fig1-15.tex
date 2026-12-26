@@ -1,0 +1,19 @@
+\resizebox{.70\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{8bp}{9.5bp}\selectfont,>=Stealth]
+\foreach\s/\h in{0/1,6.4/2}{
+\begin{scope}[xshift=\s cm]
+\node[above]at(1.17,3.16){主机 \h};
+\filldraw[fill=CNLight!42,draw=CNBlue](0,3)--(.17,3.17)--(2.47,3.17)--(2.3,3)--cycle;
+\foreach\y/\t in{2/文件传送模块,1/通信服务模块,0/网络接入模块}{
+\filldraw[draw=CNBlue,fill=white](0,\y)rectangle(2.3,\y+1);
+\filldraw[draw=CNBlue,fill=CNLight](2.3,\y)--(2.47,\y+.17)--(2.47,\y+1.17)--(2.3,\y+1)--cycle;
+\node at(1.15,\y+.5){\t};}
+\end{scope}
+}
+\draw[CNBlue,dashed,<->](2.48,2.53)--(6.39,2.53)node[midway,above]{文件及文件传送命令};
+\draw[CNBlue,dashed,<->](2.48,1.53)--(6.39,1.53)node[midway,above]{与通信有关的报文};
+\node[cloud,cloud puffs=12,cloud puff arc=115,draw=CNBlue,fill=white,minimum width=2.2cm,minimum height=.9cm] (net) at(4.45,.60){通信网络};
+\draw[CNBlue,thick](2.47,.47)--(net.west);
+\draw[CNBlue,thick](net.east)--(6.40,.47);
+\node[align=center]at(2.84,.86){网络\\接口};
+\node[align=center]at(6.02,.86){网络\\接口};
+\end{tikzpicture}}

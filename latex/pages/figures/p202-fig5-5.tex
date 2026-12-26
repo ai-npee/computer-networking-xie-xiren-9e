@@ -1,0 +1,5 @@
+\begin{tikzpicture}[x=8mm,y=6mm,font=\small,>=Stealth]
+\draw[CNDark](0,0)rectangle(4.8,2); \draw[CNDark](0,1)--(4.8,1)(2.4,0)--(2.4,2);
+\node at(1.2,1.5){源端口};\node at(3.6,1.5){目的端口};\node at(1.2,.5){长度};\node at(3.6,.5){校验和};
+\draw[CNBlue,<->](0,2.4)--node[fill=white]{16位}(2.4,2.4);\draw[CNBlue,<->](2.4,2.4)--node[fill=white]{16位}(4.8,2.4);
+\end{tikzpicture}

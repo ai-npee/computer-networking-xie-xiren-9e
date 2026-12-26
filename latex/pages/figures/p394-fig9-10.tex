@@ -1,0 +1,5 @@
+\begin{tikzpicture}[x=1.13cm,y=1.01cm,font=\fontsize{6.5bp}{7.5bp}\selectfont,>=Stealth]
+\foreach \v[count=\i from 0] in {入端口,{源MAC\\地址},{目的MAC\\地址},{以太网\\类型},VLAN ID,{VLAN\\优先级},源IP地址,{目的IP\\地址},协议,服务类型,源端口,目的端口}{
+\filldraw[draw=CNBlue,fill=CNLight!55](\i,0)rectangle(\i+1,.65);\node[align=center,inner sep=.4pt]at(\i+.5,.325){\v};}
+\foreach \i in {1,6,10,12}{\draw[CNBlue,dashed](\i,0)--(\i,-.7);}
+\foreach \a/\b/\v in {1/6/链路层,6/10/网络层,10/12/传输层}{\draw[<->,CNBlue](\a,-.43)--(\b,-.43)node[midway,fill=white,inner sep=1pt]{\v};}\end{tikzpicture}

@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\footnotesize]
+\draw[CNBlue,fill=CNLight!12](0,0)rectangle(7.8,.62);\node at(3.9,.31){物理层};
+\draw[CNBlue,fill=CNLight!70](0,.62)rectangle(7.8,1.63);\node[align=center]at(3.9,1.12){分布协调功能 DCF\\(Distributed Coordination Function)\\(CSMA/CA)};
+\draw[CNBlue,fill=CNLight!70](0,1.63)rectangle(3.7,2.58);\node[align=center]at(1.85,2.09){点协调功能 PCF\\(Point Coordination Function)};
+\foreach \x/\a/\b in {1.80/2.53/3.04,5.9/1.58/2.56}{\path[draw=CNBlue,fill=white](\x-.18,\a)--(\x+.18,\a)--(\x+.18,\b-.13)--(\x+.34,\b-.13)--(\x,\b)--(\x-.34,\b-.13)--(\x-.18,\b-.13)--cycle;}
+\node at(1.85,3.25){无争用服务（选用）};\node at(6.0,2.79){争用服务（必须实现）};\node at(-.60,1.63){MAC层};
+\draw[->,CNBlue](-.60,1.89)--(-.60,2.56);\draw[->,CNBlue](-.60,1.40)--(-.60,.60);
+\end{tikzpicture}

@@ -1,0 +1,41 @@
+\CNPage{385}
+{\centering\small\renewcommand{\arraystretch}{1.15}\begin{tabular}{|l|c|c|}\hline
+\rowcolor{CNLight}\multicolumn{1}{|c|}{匹配字段}&优先级&指令\\\hline
+IP目的地址 $=$ 10.2.0.1&100&转发(4)\\
+IP目的地址 $=$ 10.2.0.2&80&转发(3)\\
+$\cdots$&$\cdots$&$\cdots$\\\hline\end{tabular}\par}
+
+这里$\mathrm{S}_4$的流表项的匹配字段仅包括IP目的地址1项，进一步说明了匹配字段定义的灵活性。
+
+\CNBlueText{负载均衡的例子}
+
+在\CNFigRef{9-11}中，为了均衡路径$\mathrm{S}_1\to\mathrm{S}_2\to\mathrm{S}_4$和$\mathrm{S}_1\to\mathrm{S}_3\to\mathrm{S}_4$的通信量，我们将10.1.0.0/16访问10.2.0.0/16的流量平均分配到这两条不同的路径上。为此，采用CIDR技术，将地址块10.1.0.0/16划分为两个相等的部分，并向$\mathrm{S}_1$下发流表项让这两部分流量沿不同的路径传输。
+
+根据这一思想，交换机$\mathrm{S}_1$的流表是：
+
+{\centering\small\renewcommand{\arraystretch}{1.15}\begin{tabular}{|l|c|c|}\hline
+\rowcolor{CNLight}\multicolumn{1}{|c|}{匹配字段}&优先级&指令\\\hline
+IP源地址 $=$ 10.1.0.0/17；IP目的地址 $=$ 10.2.0.0/16&100&转发(3)\\
+IP源地址 $=$ 10.1.128.0/17；IP目的地址 $=$ 10.2.0.0/16&100&转发(2)\\
+$\cdots$&$\cdots$&$\cdots$\\\hline\end{tabular}\par}
+
+这样，在访问10.2.0.0/16的流量中，所有源地址为10.1.0.0/17的分组均沿$\mathrm{S}_1\to\mathrm{S}_2\to\mathrm{S}_4$路径转发，而所有源地址为10.1.128.0/17的分组均沿$\mathrm{S}_1\to\mathrm{S}_3\to\mathrm{S}_4$路径转发。显然，采用基于IP目的地址的转发方法，是不能实现这种负载均衡的。但在本例中，只要在交换机$\mathrm{S}_1$的流表项中设置好合适的匹配字段即可。
+
+\CNBlueText{简单防火墙的例子}
+
+假定我们希望在交换机$\mathrm{S}_4$中增加简单防火墙功能，此防火墙的作用是仅允许10.1.0.0/16网段内的主机访问服务器$\mathrm{W}_1$的Web服务（TCP端口号为80）以及服务器$\mathrm{W}_2$的SMTP服务（TCP端口号为25），不允许所有其他访问。为此，交换机$\mathrm{S}_4$的流表可以设置如下：
+
+{\centering\fontsize{7.6bp}{10bp}\selectfont\begin{tabular}{|l|c|c|}\hline
+\rowcolor{CNLight}\multicolumn{1}{|c|}{匹配字段}&优先级&指令\\\hline
+IP源地址 $=$ 10.1.0.0/16；IP目的地址 $=$ 10.2.0.1；TCP目的端口 $=$ 80&100&转发(4)\\
+IP源地址 $=$ 10.2.0.1；IP目的地址 $=$ 10.1.0.0/16；TCP源端口 $=$ 80&100&转发(1)\\
+IP源地址 $=$ 10.1.0.0/16；IP目的地址 $=$ 10.2.0.2；TCP目的端口 $=$ 25&100&转发(3)\\
+IP源地址 $=$ 10.2.0.2；IP目的地址 $=$ 10.1.0.0/16；TCP源端口 $=$ 25&100&转发(2)\\
+$*$&0&丢弃\\\hline\end{tabular}\par}
+
+在交换机$\mathrm{S}_4$的流表中，第1个流表项允许从10.1.0.0/16发往10.2.0.1的TCP 80端口的分组通过，而第2个流表项则允许从服务器10.2.0.1的TCP 80端口返回给10.1.0.0/16的分组通过，两者一起实现了允许10.1.0.0/16网段内的主机访问服务器$\mathrm{W}_1$的Web服务这一目标。同理，第3个和第4个流表项实现了允许10.1.0.0/16网段内的主机访问服务器$\mathrm{W}_2$的SMTP服务这一目标。最后，我们又增加了一个流表项，其匹配字段为$*$，代表所有的分组都可以与该流表项匹配，但其优先级被设置为最小值0，因此仅那些不能与前面4个流表项相匹配的分组才会被执行本流表项的指令，即丢弃分组，实现了不允许所有其他访问这一目标。
+
+虽然上面举出的例子非常简单，但已经可以看出OpenFlow流表项设置的多样性和灵活性，而这种多样性和灵活性同样大大丰富了分组转发的功能。随着匹配字段项目的扩展，OpenFlow所带来的灵活性也在不断增加。
+
+\par\noindent\hspace{2em}\CNMark{3}{cn.s.9.1.3.3}{9.1.3.3　OpenFlow通道与OpenFlow协议}\CNBlueText{9.1.3.3\quad OpenFlow通道与OpenFlow协议}\par
+如\CNFigRef{9-12}所示，为了实现对OpenFlow交换机逻辑上的集中式控制，控制器需要向交换机

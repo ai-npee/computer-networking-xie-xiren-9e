@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=7mm,y=5mm,font=\small,>=Stealth]
+\foreach \dx/\lab in {0/{(a)确认丢失},10/{(b)确认迟到}} {
+\begin{scope}[xshift=\dx*7mm]
+\foreach \x/\n in {0/A,3/B}{\draw[CNBlue,->] (\x,6)--(\x,0) node[below right]{$t$};\node[above]at(\x,6){\n};}
+\foreach \y/\t in {5.6/{发送$\mathrm M_1$},3.6/{超时重传$\mathrm M_1$},1.7/{发送$\mathrm M_2$}}{\draw[->,thick,CNBlue](0,\y)--(3,\y-.76);\node[left]at(-.08,\y){\t};}
+\draw[CNBlue,<->](-.37,5.55)--(-.37,3.63);\draw[draw=CNBlue,fill=white](-.37,4.6)circle(.23);\draw[CNBlue](-.37,4.78)--(-.37,4.6)--(-.23,4.6);
+\node[right]at(3,4.82){确认$\mathrm M_1$};
+\draw[->,CNBlue](3,2.69)--(0,1.89);
+\node[align=left,right,fill=CNLight]at(3.15,2.66){丢弃重复的$\mathrm M_1$\\重传确认$\mathrm M_1$};
+\node[below]at(1.5,-.34){\lab};
+\end{scope}}
+\draw[CNBlue](3,4.72)--(1.5,4.32);\draw[->,CNBlue,dashed](1.5,4.32)--(0,3.95);\draw[CNBlue,line width=1.6pt](1.29,4.48)--(1.71,4.16) (1.71,4.48)--(1.29,4.16);\node[below,font=\footnotesize]at(1.62,4.12){确认丢失};
+\draw[CNBlue,->](13,4.7) .. controls (10.7,4.6) and (12.7,.95) .. (10,.75);
+\node[align=center,fill=CNLight,left]at(9.72,.12){收下迟到的确认\\但什么也不做};
+\end{tikzpicture}

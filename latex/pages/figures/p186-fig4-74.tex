@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=9mm,y=8mm,font=\small,>=Stealth,rt/.style={circle,draw=CNDark,fill=CNNode,inner sep=1.7pt,text=white,font=\scriptsize},pc/.style={draw=CNDark,fill=CNLight,rectangle,minimum width=5mm,minimum height=3.6mm,inner sep=0pt}]
+\foreach \s/\v in {0/0,10.65/1}{
+\begin{scope}[xshift=\s*9mm]
+\ifnum\v=1\fill[CNLight,rounded corners=5mm] (1.35,-1.05)rectangle(6.85,1.25);\fi
+\node[pc,label=left:$\mathrm H_1$](h1)at(.2,.76){};\node[pc,label=left:$\mathrm H_2$](h2)at(.2,-.67){};
+\node[pc,label=right:$\mathrm H_3$](h3)at(8.0,.76){};\node[pc,label=right:$\mathrm H_4$](h4)at(8.0,-.67){};
+\foreach \i/\x/\y/\pos in{1/1.6/0/above,2/4.1/.85/above,3/6.6/0/above,4/2.8/-.83/above,5/5.45/-.83/above}{\node[rt,label={\pos:$\mathrm R_{\i}$}](r\i)at(\x,\y){$\times$};}
+\draw[CNBlue] (h1)--(r1) (h2)--(r1) (r1)--(r2)--(r3) (r1)--(r4)--(r5)--(r3) (r3)--(h3) (r3)--(h4);
+\ifnum\v=0
+\draw[->,very thick,CNBlue] (r1.50)--(r2.180);\draw[->,very thick,CNBlue](r2.0)--(r3.140);\node at(2.55,1.26){过载};
+\node[below,align=center,font=\scriptsize]at(4.1,-1.17){(a) 传统路由协议使最短路径 $\mathrm R_1\to R_2\to R_3$ 过载};
+\else
+\draw[->,very thick,CNBlue](h1)--(r1)--(r2)--(r3)--(h3);
+\draw[->,very thick,CNDark](h2)--(r1)--(r4)--(r5)--(r3)--(h4);
+\node[fill=white]at(4.1,-.10){MPLS域};\node[font=\scriptsize]at(2.7,1.05){FEC-1};\node[font=\scriptsize]at(2.02,-.90){FEC-2};
+\node[below,align=center,font=\scriptsize]at(4.1,-1.17){(b) MPLS使用负载均衡使流量较为均衡};
+\fi
+\end{scope}}
+\end{tikzpicture}

@@ -1,0 +1,17 @@
+\par{\centering\resizebox{.88\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1.00cm,font=\fontsize{7.5}{8.5}\selectfont,draw=CNBlue]
+\def\seg#1#2#3#4#5{\draw[fill=#5](#1,#3)rectangle(#2,#3+.63);\node[align=center] at({(#1+#2)/2},#3+.315){#4};}
+\def\rng#1#2#3#4{\draw[<->,>=latex](#1,#3)--node[fill=white,inner sep=1pt]{#4}(#2,#3);}
+\rng{0}{11.06}{5.50}{IP 安全数据报}
+\seg{0}{1.45}{4.34}{\textcircled{\tiny 6} 新的\\IP 首部}{white}
+\seg{1.45}{11.06}{4.34}{IP 安全数据报的有效载荷}{CNLight}
+\node at(.73,4.01){协议 $=50$};\node[align=center] at(-.77,4.69){发送\\在前};\draw[->,>=latex](0,4.65)--(-.41,4.65);
+\rng{1.45}{8.57}{3.94}{\textcircled{\tiny 4} 鉴别的部分}\rng{3.08}{8.57}{3.44}{\textcircled{\tiny 2} 加密的部分（填充为 4 字节的倍数）}\rng{3.08}{7.30}{2.96}{ESP 的有效载荷}
+\seg{1.45}{3.08}{2.02}{\textcircled{\tiny 3} ESP\\首部}{CNLight}\seg{3.08}{4.41}{2.02}{原始的\\IP 首部}{white}\seg{4.41}{7.30}{2.02}{原始的 IP 数据报\\的有效载荷}{white}\seg{7.30}{8.57}{2.02}{\textcircled{\tiny 1} ESP\\尾部}{CNLight}\seg{8.57}{11.06}{2.02}{\textcircled{\tiny 5} 报文鉴别码\\MAC}{CNLight}
+\foreach \x in {1.45,11.06}{\draw[dashed](\x,4.34)--(\x,2.65);}
+\fill[CNLight] (1.45,2.02)--(.15,1.47)--(4.20,1.47)--(3.08,2.02)--cycle;
+\draw (.15,1.47)rectangle(4.20,.49) (.15,.98)--(4.20,.98);
+\node at(2.17,1.22){安全参数索引 SPI};\node at(2.17,.73){序号};\node at(2.17,.15){32 位};
+\fill[CNLight] (7.30,2.02)--(6.1,1.47)--(10.92,1.47)--(8.57,2.02)--cycle;
+\foreach \xl/\xr/\txt/\sub in {6.1/7.48/{00…00}/填充,7.48/9.13/填充长度/8 位,9.13/10.92/下一个首部/8 位}{\draw(\xl,1.47)rectangle(\xr,.98);\node at({(\xl+\xr)/2},1.22){\txt};\node at({(\xl+\xr)/2},.66){\sub};}
+\node at(10.03,.15){协议 $=4$};
+\end{tikzpicture}}\par}

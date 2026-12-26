@@ -1,0 +1,22 @@
+\CNPage{338}
+\noindent 适些。DS 的作用就是使多个基本服务集对上层的表现就像一个统一的扩展服务集。
+
+扩展服务集 ESS 还可为无线用户提供到 802.$x$ 局域网（也就是非 802.11 无线局域网）的接入。这种接入是通过叫作\CNBlueText{门户}(portal)的设备来实现的。门户是 802.11 定义的新名词，其实它的作用就相当于一个网桥。在一个扩展服务集内几个不同的基本服务集也可能有相交的部分。在\CNLink{cn.fig.8-1}{图 8-1} 中的移动站 A 如果要和另一个基本服务集中的移动站 B 通信，就必须经过两个接入点 AP$_1$ 和 AP$_2$，即 $\mathrm{A}\to\mathrm{AP}_1\to\mathrm{AP}_2\to\mathrm{B}$。
+
+我们还应注意到，\CNLink{cn.fig.8-1}{图 8-1} 所示的两个基本服务集的覆盖范围有重合的地方。为了避免在这种重合的地方出现不同信道的相互干扰，这两个接入点所选择的工作信道必须相隔 5 个或更多的信道。
+
+\CNLink{cn.fig.8-1}{图 8-1} 画出了移动站 A 漫游的情况。但移动站 A 漫游到图中的位置 A$_1$ 时，能够同时收到两个接入点的信号。这时，移动站 A 可以选择和信号较强的一个接入点联系。当移动站漫游到位置 A$_2$ 时，就只能和接入点 AP$_2$ 联系了。移动站只要能够和其中一个接入点联系上，就可一直保持与另一个移动站 B 的通信。基本服务集的服务范围是由移动站所发射的电磁波的辐射范围确定的。在\CNLink{cn.fig.8-1}{图 8-1} 中用一个虚线椭圆来表示基本服务区的范围。由于实际地形条件可能是多种多样的，因此基本服务区的覆盖范围很可能是不规则的几何形状。
+
+802.11 标准并没有定义如何实现漫游，但定义了一些基本的工具。例如，一个移动站若要加入一个基本服务集 BSS，就必须先与某个接入点 AP 建立\CNBlueText{关联(association)}。建立关联就表示这个移动站加入了选定的 AP 所属的子网，并和这个接入点 AP 创建了一个虚拟线路。只有已关联的 AP 才向这个移动站发送数据帧，而这个移动站也只有通过关联的 AP 才能向其他站点发送数据帧。这和手机开机后必须和附近的某个基站建立关联的概念是相似的。
+
+移动站与接入点 AP 建立关联的方法有两种。一种是\CNBlueText{被动扫描}（如\CNLink{cn.fig.8-2}{图 8-2(a)}所示），其过程如下：
+
+\tikz[baseline=(n.base)]\node[circle,fill=CNBlue,text=white,inner sep=.6pt,font=\fontsize{6bp}{6bp}\selectfont] (n){1}; 接入点 AP 周期性地发出（例如每秒 10 次）\CNBlueText{信标帧(beacon frame)}，其中包含若干系统参数（如服务集标识符 SSID 以及支持的速率等）。\CNLink{cn.fig.8-2}{图 8-2(a)}表示移动站 A 收到了两个接入点发出的信标帧。
+
+\tikz[baseline=(n.base)]\node[circle,fill=CNBlue,text=white,inner sep=.6pt,font=\fontsize{6bp}{6bp}\selectfont] (n){2}; 移动站 A 扫描 11 个信道，从收到的信标帧知道现在有哪些可用的接入点，接着就选择其中的一个（例如接入点 AP$_2$），并向其发出\CNBlueText{关联请求帧(association request frame)}，表示愿意加入 AP$_2$ 的基本服务集 BSS$_2$。
+
+\tikz[baseline=(n.base)]\node[circle,fill=CNBlue,text=white,inner sep=.6pt,font=\fontsize{6bp}{6bp}\selectfont] (n){3}; 接入点 AP$_2$ 同意移动站 A 发来的关联请求，向移动站 A 发送\CNBlueText{关联响应帧(association response frame)}。
+
+这样，移动站 A 和接入点 AP$_2$ 的关联就建立了。
+\input{pages/figures/f8-2.tex}
+\CNFigCaption{8-2}{被动扫描(a)与主动扫描(b)}

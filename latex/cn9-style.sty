@@ -1,0 +1,76 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cn9-style}[2026/12/25 Project CN 9e]
+\RequirePackage{geometry,fontspec,amsmath,amssymb,xcolor,graphicx,tikz,tabularx,array,booktabs,colortbl,multirow,enumitem,fancyhdr,fvextra,wrapfig}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric,shapes.symbols,backgrounds,patterns}
+\RequirePackage[unicode,hidelinks,pdfpagelabels=false,hypertexnames=false]{hyperref}
+\RequirePackage{bookmark}
+\geometry{paperwidth=185mm,paperheight=260mm,inner=16mm,outer=20mm,top=21mm,bottom=15mm,noheadfoot}
+\setmainfont{Times New Roman}
+\setCJKsansfont[BoldFont=SimHei,BoldFeatures={FakeBold=2.1}]{SimHei}
+\setCJKfamilyfont{hei}[BoldFont=SimHei,BoldFeatures={FakeBold=2.1}]{SimHei}
+\setCJKfamilyfont{zhhei}[BoldFont=SimHei,BoldFeatures={FakeBold=2.1}]{SimHei}
+\linespread{1}\selectfont
+\definecolor{CNBlue}{HTML}{1765AA}
+\definecolor{CNSectionBlue}{HTML}{0864B6}
+\definecolor{CNLight}{HTML}{C8E0F6}
+\definecolor{CNNode}{HTML}{5C9CD5}
+\definecolor{CNDark}{HTML}{105A9E}
+\definecolor{CNRule}{HTML}{6694BC}
+\newcommand\CNBodyFont{\fontsize{10.5bp}{14.6bp}\selectfont}
+\newcommand\CNFrontFont{\fontsize{10.5bp}{14.6bp}\selectfont}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\intextsep}{5bp plus 1bp minus 1bp}
+\setlength{\columnsep}{10bp}
+\setlength{\abovedisplayskip}{4bp plus 2bp minus 1bp}
+\setlength{\belowdisplayskip}{4bp plus 2bp minus 1bp}
+\setlength{\abovedisplayshortskip}{2bp}
+\setlength{\belowdisplayshortskip}{3bp}
+\raggedbottom
+\newif\ifCNProof\CNProoffalse
+\newif\ifCNOpened\CNOpenedfalse
+\newcommand\CNChapterRun{}
+\newcommand\CNBookName{计算机网络（第9版）}
+\newcommand\CNRunningArt{\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north west,inner sep=0] at(current page.north west){\includegraphics[width=\paperwidth,height=19.0mm]{assets/running.pdf}};
+\ifodd\value{page}\node[anchor=south east,text=CNBlue,font=\sffamily\bfseries\fontsize{9.5bp}{11bp}\selectfont] at([xshift=-20mm,yshift=-18.5mm]current page.north east){\CNChapterRun\hspace{1.2em}\thepage};
+\else\node[anchor=south west,text=CNBlue,font=\sffamily\bfseries\fontsize{9.5bp}{11bp}\selectfont] at([xshift=20mm,yshift=-18.5mm]current page.north west){\thepage\hspace{1.2em}\CNBookName};\fi
+\end{tikzpicture}}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{0pt}\setlength{\footskip}{12pt}\addtolength{\topmargin}{-11bp}
+\fancypagestyle{cnhead}{\fancyhf{}\fancyhead[C]{\CNRunningArt}\renewcommand{\headrulewidth}{0pt}}
+\newcommand\CNAdvance{\ifCNOpened\clearpage\fi\global\CNOpenedtrue}
+\newcommand\CNAnchor[1]{\ifvmode\vbox to0pt{\hypertarget{#1}{}\vss}\else\hypertarget{#1}{}\fi\protected@write\@auxout{}{\string\global\string\@namedef{#1}{1}}}
+\newcommand\CNLink[2]{\ifCNProof\ifcsname #1\endcsname\hyperlink{#1}{#2}\else#2\fi\else\hyperlink{#1}{#2}\fi}
+\newcommand\CNPage[1]{\CNAdvance\setcounter{page}{#1}\setcounter{footnote}{0}\renewcommand\thepage{\arabic{page}}\pagestyle{cnhead}\CNBodyFont\setlength{\parindent}{2em}\CNAnchor{cn.p.#1}\ignorespaces}
+\newcommand\CNFrontPage[2]{\CNAdvance\setcounter{page}{#1}\renewcommand\thepage{\Roman{page}}\gdef\CNChapterRun{#2}\pagestyle{cnhead}\CNFrontFont\setlength{\parindent}{2em}\CNAnchor{cn.front.#1}\ignorespaces}
+\newcommand\CNMark[3]{\CNAnchor{#2}\bookmark[level=#1,dest=#2]{#3}}
+\newcommand\CNHero[1]{\thispagestyle{empty}\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north west,inner sep=0] at(current page.north west){\includegraphics[width=\paperwidth,height=88mm]{assets/hero.pdf}};
+\node[anchor=east,fill=CNSectionBlue,rounded corners=6mm,text=white,font=\sffamily\bfseries\fontsize{18bp}{22bp}\selectfont,inner xsep=8mm,inner ysep=2.3mm] at([xshift=6mm,yshift=-70mm]current page.north east){\CNLink{cn.contents}{#1}\hspace*{14mm}};
+\end{tikzpicture}\par\vspace*{60mm}\fontsize{10.5bp}{15.7bp}\selectfont}
+\newcommand\CNChapter[2]{\gdef\CNChapterRun{第#1章\quad #2}\CNMark{0}{cn.ch.#1}{第#1章　#2}\CNHero{第#1章\quad #2}\ignorespaces}
+\newcommand\CNAppendix[2]{\gdef\CNChapterRun{附录#1\quad #2}\CNMark{0}{cn.app.#1}{附录#1　#2}\CNHero{附录#1\quad #2}\ignorespaces}
+\newcommand\CNBlueText[1]{{\color{CNBlue}\bfseries #1}}
+\newcommand\CNSection[2]{\par\addvspace{7bp}\noindent\CNMark{1}{cn.s.#1}{#1　#2}\colorbox{CNLight}{\strut\color{CNSectionBlue}\sffamily\bfseries\fontsize{12bp}{15bp}\selectfont\hspace{1.5mm}#1\hspace{3mm}#2\hspace{1.5mm}}\par\nobreak\smallskip}
+\newcommand\CNTriangles{\tikz[baseline=-.4ex,x=.72ex,y=.9ex]{\foreach \i/\c in {0/CNLight,1/CNNode,2/CNBlue}{\fill[\c] (\i,0)--(\i+1,.58)--(\i,1.16)--cycle;}}}
+\newcommand\CNSubsection[2]{\par\addvspace{5bp}\noindent\CNMark{2}{cn.s.#1}{#1　#2}\CNBlueText{\CNTriangles\ #1\quad #2}\par\nobreak\smallskip}
+\newcommand\CNMinor[2]{\par\noindent\hspace{2em}\CNBlueText{#1.\quad #2}\par\nobreak}
+\newcommand\CNInline[2]{\CNBlueText{(#1)\;#2}}
+\newcommand\CNExercises[2]{\par\addvspace{6bp}\noindent\CNMark{1}{cn.#1}{#2}\colorbox{CNLight}{\strut\color{CNBlue}\sffamily\bfseries\fontsize{12bp}{15bp}\selectfont\hspace{1.5mm}#2\hspace{1.5mm}}\par\nobreak\medskip}
+\newenvironment{CNQuestions}{\begin{description}[leftmargin=2.8em,labelindent=.8em,labelsep=.55em,font=\normalfont,itemsep=0pt,parsep=0pt,topsep=0pt]}{\end{description}}
+\newcommand\CNQ[1]{\item[#1]}
+\newcommand\CNFigCaption[2]{\par\nobreak\vspace{2bp}{\centering\noindent\CNAnchor{cn.fig.#1}\color{CNBlue}\fontsize{8.75bp}{11bp}\selectfont 图\,#1\quad #2\par}\vspace{2bp}}
+\newcommand\CNTabCaption[2]{\par\vspace{4bp}{\centering\noindent\CNAnchor{cn.tab.#1}\color{CNBlue}\fontsize{8.75bp}{11bp}\selectfont 表\,#1\quad #2\par}\nobreak\vspace{2bp}}
+\newcommand\CNFigRef[1]{\CNLink{cn.fig.#1}{图#1}}
+\newcommand\CNTabRef[1]{\CNLink{cn.tab.#1}{表#1}}
+\newcommand\CNSectionRef[1]{\CNLink{cn.s.#1}{#1节}}
+\newcommand\CNTableHead[1]{\colorbox{CNLight}{\strut #1}}
+\newcommand\CNNote[1]{\footnote{\color{black}\normalfont\fontsize{8bp}{10.5bp}\selectfont #1}}
+\newcommand\CNAbbr[2]{\par\noindent\CNBlueText{#1}\ #2\par}
+\DefineVerbatimEnvironment{CNCode}{Verbatim}{fontsize=\small,breaklines=true,tabsize=4}
+\newcommand\CNTocLine[4]{\par\noindent\hangindent=\dimexpr#1em\relax\hspace*{\dimexpr#1em\relax}\CNLink{#2}{#3\nobreak\leaders\hbox{\kern.12em.\kern.12em}\hfill\kern.5em#4}\par}
+\newcommand\CNTocChap[4]{\par\noindent{\color{CNBlue}\bfseries\CNLink{#2}{#3}}\nobreak\leaders\hbox{\kern.12em.\kern.12em}\hfill\kern.5em\CNLink{#2}{#4}\par}
+\newcommand\CNContentsStart{\thispagestyle{empty}\CNMark{0}{cn.contents}{目录}\vspace*{0mm}\begin{center}{\color{CNBlue}\sffamily\bfseries\fontsize{18bp}{21bp}\selectfont 目\hspace{2em}录}\end{center}\vspace{4mm}}
+\newcommand\CNTOCFont{\fontsize{9.6bp}{14.0bp}\selectfont\setlength{\parindent}{0pt}}
+\AtBeginDocument{\linespread{1}\selectfont\CNBodyFont\pagestyle{cnhead}}

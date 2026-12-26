@@ -1,0 +1,32 @@
+\begin{center}\begin{tikzpicture}[font=\fontsize{6.8bp}{7.8bp}\selectfont,x=8.1mm,y=8mm,>=stealth,sv/.style={draw=CNBlue,top color=CNLight,bottom color=CNBlue!55,minimum width=4.4mm,minimum height=6mm,inner sep=0pt},l/.style={draw=CNBlue,->,semithick},tag/.style={inner sep=.5pt,fill=white,text=CNBlue}]
+\begin{scope}
+\filldraw[fill=CNLight!35,draw=CNBlue,dashed](0,1.77) rectangle (7.17,3.95);
+\node[align=center] at(1.73,2.72){用户主机不关心查询过程，\\而只关心\\查询的最终结果。\\[3pt]具体的查询过程\\对用户主机是透明的。};
+\node[draw=CNBlue,fill=white,rounded corners=9pt,align=center](leftDNScloud) at(5.42,3.14){DNS 服务器\\\textcolor{CNBlue}{$\blacksquare\quad\cdots\quad\blacksquare$}};
+\node[sv](m) at(.72,.71){};\node[above=1pt] at(m.north){用户主机};\node[anchor=north]at(.16,-.10){m.xyz.com};
+\node[sv](s) at(4.05,.71){};\node[align=left,anchor=west] at(4.43,.67){本地域名服务器\\dns.xyz.com};
+\draw[l]([yshift=1.2mm]m.east)--node[above]{\CNARQstep{1} 递归查询}([yshift=1.2mm]s.west);
+\draw[l]([yshift=-1.2mm]s.west)--node[pos=.41,below,align=center,font=\fontsize{6bp}{7bp}\selectfont]{查询结果\CNARQstep{2}\\y.abc.com 的 IP 地址}([yshift=-1.2mm]m.east);
+\draw[l](s.north)--node[left]{查询}(leftDNScloud.south west);
+\draw[l](leftDNScloud.south east)--node[right]{查询结果}(s.north east);
+\node at(3.65,-1.70){(a) 客户向本地域名服务器进行递归查询};
+\end{scope}
+\begin{scope}[xshift=61mm]
+\filldraw[fill=CNLight!35,draw=CNBlue,dashed](2.71,.23) rectangle (7.15,4.40);
+\node[sv](m) at(.44,.72){};\node[above] at(m.north){用户主机};\node[anchor=north]at(-.30,-.06){m.xyz.com};
+\node[sv](s) at(3.05,.72){};\node[align=center] at(3.35,-.60){本地域名服务器\\dns.xyz.com};
+\node[sv](r) at(3.05,3.02){};\node[above=2pt] at(r.north){根域名服务器};
+\node[sv](c) at(6.72,3.02){};\node[align=center,above=2pt] at(c.north){顶级域名服务器\\dns.com};
+\node[sv](a) at(6.72,.72){};\node[align=center] at(6.86,-.60){权威域名服务器\\dns.abc.com};
+\node at(5.05,3.02){迭代查询};
+\draw[l]([yshift=1.1mm]m.east)--node[above]{\CNARQstep{1}递归查询}([yshift=1.1mm]s.west);
+\draw[l]([yshift=-1.1mm]s.west)--node[pos=.55,below,align=center,font=\fontsize{6bp}{7bp}\selectfont]{\CNARQstep{8} y.abc.com\\的 IP 地址}([yshift=-1.1mm]m.east);
+\draw[l]([xshift=-1mm]s.north)--node[left]{\CNARQstep{2}}([xshift=-1mm]r.south);
+\draw[l]([xshift=1mm]r.south)--node[right]{\CNARQstep{3}}([xshift=1mm]s.north);
+\draw[l](s.north east)--node[above]{\CNARQstep{4}}(c.west);
+\draw[l](c.south)--node[pos=.27,below]{\CNARQstep{5}}(s.east);
+\draw[l]([yshift=1.1mm]s.east)--node[above]{\CNARQstep{6}}([yshift=1.1mm]a.west);
+\draw[l]([yshift=-1.1mm]a.west)--node[below]{\CNARQstep{7}}([yshift=-1.1mm]s.east);
+\node at(3.62,-1.70){(b) 本地域名服务器采用迭代查询};
+\end{scope}
+\end{tikzpicture}\CNFigCaption{6-4}{递归查询(a)与迭代查询(b)}\end{center}

@@ -1,0 +1,22 @@
+\begin{center}\begin{tikzpicture}[x=8mm,y=6mm,font=\fontsize{7bp}{7.6bp}\selectfont,>=stealth]
+\foreach \k/\v in {0/35,1/0}{\begin{scope}[yshift=\v mm]
+\filldraw[fill=CNLight!65,draw=CNBlue,rounded corners=7pt](-2.0,-1.1) rectangle(2.75,1.86);
+\node at(1.8,1.44){校园网};\node[anchor=east] at(-.70,1.1){浏览器};
+\foreach \y/\x in {-0.63/-.70,-.04/-1.34,.65/-.67,1.42/-.60}{\node[draw=CNBlue,fill=white,minimum width=3.5mm,minimum height=2.6mm,inner sep=0pt](h)at(\x,\y){};\draw[CNBlue](h.east)--(1.30,.34);\ifnum\k=1 \draw[->,CNBlue](h.south east)--(1.47,-.76);\fi}
+\node[draw=CNBlue,fill=white,inner sep=1.3pt] at(1.35,.34){交换};\draw[CNBlue](1.77,.34)--(2.70,.34);
+\node[ellipse,draw=CNBlue,fill=CNLight,inner sep=1pt](a)at(2.74,.34){$\mathrm R_1$};\node[ellipse,draw=CNBlue,fill=CNLight,inner sep=1pt](b)at(6.85,.34){$\mathrm R_2$};
+\draw[CNBlue](a)--node[above]{2 Mbit/s}(b);
+\node[draw=CNBlue,rounded corners=3pt,align=center](note)at(4.91,1.84){这条链路通信量\\\ifnum\k=0 过大，时延增加\else 减少，时延不大\fi};\draw[CNBlue,->](note.south west)--(3.35,.41);
+\node[draw=CNBlue,rounded corners=5pt,fill=white](net)at(8.4,.34){互联网};\draw(b)--(net);
+\foreach \x/\y in {9.45/1.52,10.05/.64,10.05/-.16,9.53/-.99}{\node[draw=CNBlue,fill=CNLight,inner sep=0pt,minimum width=3mm,minimum height=4mm](f)at(\x,\y){};\draw(net.east)--(f.west);}
+\node[anchor=east] at(9.06,1.73){源点服务器};
+\ifnum\k=0
+\draw[->,CNBlue!70,very thick](2.8,.21) ..controls(6,-.28)and(8.65,.16)..(9.4,1.35);
+\node at(4.25,-1.59){(a) 不使用代理服务器};
+\else
+\node[draw=CNBlue,fill=CNLight,inner sep=1.1pt] (p)at(1.48,-.82){代理};\draw[CNBlue,->](p)--(a);
+\node[align=left] at(3.45,-.95){校园网的\\代理服务器};\draw[CNBlue](2.70,-.92)--(p.east);
+\node at(.35,-.46){\CNARQstep{1}};\node at(2.22,-.19){\CNARQstep{2}};\node at(5.25,.03){\CNARQstep{2}};
+\node at(4.25,-1.90){(b) 使用代理服务器};\fi
+\end{scope}}
+\end{tikzpicture}\CNFigCaption{6-9}{代理服务器的作用}\end{center}

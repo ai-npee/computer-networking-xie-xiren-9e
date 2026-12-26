@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=.88cm,y=.67cm,draw=CNBlue,font=\fontsize{8bp}{9bp}\selectfont,>=stealth]
+\newcommand\cninputport[2]{\begin{scope}[shift={(#1,#2)}]\fill[CNLight](-.05,-.26)rectangle(2.2,.26);\foreach\x/\w in{0/.39,.70/.49,1.50/.66}{\draw[fill=white,thick](\x,-.16)rectangle(\x+\w,.16);}\foreach \x in {1.78,1.89,2.0}{\fill[CNNode](\x,-.1)rectangle+(.055,.2);}
+\foreach \a/\b in {-.23/0,.39/.70,1.19/1.5,2.16/2.4}{\draw[->](\a,0)--(\b,0);}\end{scope}}
+\newcommand\cnoutputport[2]{\begin{scope}[shift={(#1,#2)}]\fill[CNLight](-.08,-.26)rectangle(2.16,.26);\foreach\x/\w in{0/.66,.97/.49,1.77/.39}{\draw[fill=white,thick](\x,-.16)rectangle(\x+\w,.16);}\foreach \x in {.18,.29,.40}{\fill[CNNode](\x,-.1)rectangle+(.055,.2);}\foreach \a/\b in {-.23/0,.66/.97,1.46/1.77,2.16/2.4}{\draw[->](\a,0)--(\b,0);}\end{scope}}
+\foreach \off/\mod in {0/1,7.0/2}{
+\begin{scope}[shift={(\off,0)}]
+\foreach \yy/\a/\b in {1.20/A/X,0/B/Y,-1.20/C/Z}{\cninputport{0}{\yy}\cnoutputport{3.64}{\yy}\node[above]at(2.20,\yy+.16){\a};\node[above]at(3.65,\yy+.16){\b};}
+\ifnum\mod=1
+\draw[thick,fill=white](2.48,-1.73)rectangle(3.39,1.73);\node[align=center]at(2.90,-.64){存\\储\\器};\draw[CNBlue,thick,->](2.39,1.2)--(2.57,1.2)--(3.38,0)--(3.63,0);
+\node at(3.02,-2.09){(a) 通过存储器};
+\else
+\draw[<->,very thick](2.93,-1.78)--(2.93,1.78)node[above right]{总线};\foreach\yy in{-1.2,0,1.2}{\draw(2.39,\yy)--(2.93,\yy)--(3.64,\yy);}\draw[very thick,->](2.40,1.2)--(2.93,1.2)--(2.93,0)--(3.63,0);
+\node at(3.02,-2.09){(b) 通过总线};
+\fi\end{scope}}
+\begin{scope}[shift={(3.6,-4.05)}]
+\foreach \yy/\a in {1.20/A,0/B,-1.20/C}{\cninputport{0}{\yy}\node[above]at(2.25,\yy+.17){\a};\draw[thick](2.52,\yy)--(6.45,\yy);}
+\foreach \xx/\a in {3.21/X,4.57/Y,5.93/Z}{\draw[thick](\xx,1.2)--(\xx,-1.90);\foreach \y in{-1.2,0,1.2}{\fill[CNNode](\xx,\y)circle(.080);}
+\node[left]at(\xx,-1.86){\a};\begin{scope}[shift={(\xx,-1.95)},rotate=-90]\cnoutputport{0}{0}\end{scope}}
+\draw[CNBlue,very thick,->](2.55,1.45)--(4.80,1.45)--(4.80,-4.24);
+\node at(7.75,1.21){互连网络};\draw(7.03,1.14)--(5.97,.35);
+\node at(4.05,-5.65){(c) 通过互连网络};
+\end{scope}\end{tikzpicture}

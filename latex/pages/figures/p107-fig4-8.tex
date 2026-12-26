@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=.69cm,y=.62cm,>=Stealth,font=\fontsize{8bp}{9.5bp}\selectfont]
+\foreach \y/\lab/\pref/\k/\nbits/\hbits in {0/A/0/1.9/8/24,-1.4/B/10/3.8/16/16,-2.8/C/110/5.7/24/8}{
+ \draw[CNBlue,fill=CNLight](0,\y)rectangle(\k,\y+.6);\draw[CNBlue](\k,\y)rectangle(7.6,\y+.6);
+ \node[left]at(0,\y+.3){\lab 类地址};
+ \node[font=\fontsize{7.1bp}{8.2bp}\selectfont] at(.31,\y+.3){\pref};\draw[CNBlue,dashed](.7,\y)--(.7,\y+.6);
+ \node at({(\k+.7)/2},\y+.3){网络号};\node at({(\k+7.6)/2},\y+.3){主机号};
+ \draw[CNBlue,<->](0,\y-.4)--(\k,\y-.4)node[midway,fill=white,inner sep=.5pt]{\nbits 位};
+ \draw[CNBlue,<->](\k,\y-.4)--(7.6,\y-.4)node[midway,fill=white,inner sep=.5pt]{\hbits 位};}
+\draw[CNBlue,<->](0,.9)--(7.6,.9)node[midway,fill=white,inner sep=.5pt]{32位};
+\foreach \y/\lab/\pref/\desc in {-4/D/1110/多播地址,-5.12/E/1111/保留为今后使用}{
+ \draw[CNBlue](0,\y)rectangle(7.6,\y+.6);
+ \node[left]at(0,\y+.3){\lab 类地址};\node at(.45,\y+.3){\pref};\draw[CNBlue,dashed](.85,\y)--(.85,\y+.6);
+ \node at(4.2,\y+.3){\desc};}
+\node at(3.8,-5.48){(a)};
+\begin{scope}[shift={(10.52,-2.4)},x=1cm,y=1cm]
+\draw[CNBlue] (0,0)circle(1.37);
+\foreach \a in {-90,90,112.5,135,180}{\draw[CNBlue](0,0)--(\a:1.37);}
+\node at(.7,.0){A类};\node at(-.56,-.54){B类};\node at(-.77,.35){C类};
+\node (d)at(-1.21,1.57){D类};\node (e)at(-.24,1.78){E类};\draw[->,CNBlue](d)--(123.75:.93);\draw[->,CNBlue](e)--(101.25:.93);
+\node at(0,-1.93){(b)};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,32 @@
+\CNPage{182}
+\noindent\hspace{4em}字节。链路层的最大传输单元MTU=1440字节。假定这个IPv6数据报无法在链路层传输而必须分片。试给出在分片后，各分片首部中的主要数据。
+\begin{CNQuestions}
+\CNQ{T4-35}网络如图4-79所示。\par
+{\centering\resizebox{.78\linewidth}{!}{\input{pages/figures/p193-fig4-79}}\par}
+\CNFigCaption{4-79}{习题T4-35的网络}
+(1) 假定路由器$\mathrm R_1$把所有发往网络前缀123.1.2.16/29的分组都从接口4转发出去。\\
+(2) 假定路由器$\mathrm R_1$要把$\mathrm H_1$发往123.1.2.16/29的分组从接口4转发出去，而把$\mathrm H_2$发往123.1.2.16/29的分组从接口3转发出去。\\
+试问，在上述两种情况下，你都能够给出路由器$\mathrm R_1$的转发表吗？转发表只需要给出发往123.1.2.16/29的分组应当从哪一个接口转发出去。
+\CNQ{T4-36}已知一台具有4个接口的路由器$\mathrm R_1$的转发表如表4-8所示，转发表的每一行给出了目的地址的范围以及对应的转发接口。
+\CNTabCaption{4-8}{习题T4-36中路由器$\mathrm R_1$的转发表}
+{\centering\fontsize{8.5bp}{10.5bp}\selectfont\renewcommand\arraystretch{1.12}\begin{tabular}{|l|c|}\hline
+\rowcolor{CNLight}\multicolumn{1}{|c|}{目的地址范围}&转发接口\\\hline
+最小地址 11010000 00000001 00000000 00000000&\multirow{2}{*}{0}\\
+最大地址 11010000 00000001 11111111 11111111&\\\hline
+最小地址 11010000 00000000 00000000 00000000&\multirow{2}{*}{1}\\
+最大地址 11010000 00000000 11111111 11111111&\\\hline
+最小地址 11010000 00000010 00000000 00000000&\multirow{2}{*}{2}\\
+最大地址 11010001 11111111 11111111 11111111&\\\hline
+其他&3\\\hline
+\end{tabular}\par}
+(1) 试把以上转发表改换为另一形式，其中的目的地址范围改为前缀匹配，而转发表由4行增加为5行。\\
+(2) 若路由器收到一个分组，其目的地址是：\\
+\hspace{1.5em}(a) 11010000 10000001 01010001 01010101\\
+\hspace{1.5em}(b) 11010000 00000000 11010111 01111100\\
+\hspace{1.5em}(c) 11010001 10010000 00010001 01110111\\
+试给出每一种情况下分组应当通过的转发接口。
+\CNQ{T4-37}假定网络中的路由器B的路由表有如下的项目（这三列分别表示“目的网络”“距离”和“下一跳路由器”）：\par
+{\centering\begin{tabular}{ccc}$\mathrm N_1$&7&A\\$\mathrm N_2$&2&C\\$\mathrm N_6$&8&F\\$\mathrm N_8$&4&E\\$\mathrm N_9$&4&F\end{tabular}\par}
+现在B收到从C发来的路由信息（这两列分别表示“目的网络”和“距离”）：\par
+{\centering\begin{tabular}{cc}$\mathrm N_2$&4\\$\mathrm N_3$&8\end{tabular}\par}
+\end{CNQuestions}

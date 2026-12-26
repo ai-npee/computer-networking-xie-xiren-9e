@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=1.04cm,y=.80cm,draw=CNBlue,font=\fontsize{7bp}{7.8bp}\selectfont,b/.style={draw=CNBlue,fill=CNLight!60,align=center,inner sep=2pt}]
+\draw(0,3.71)rectangle(5.15,5.42);\node at(2.57,5.05){虚拟化网络功能VNF};
+\foreach \i in {0,1,2,3,4}{\node[b,minimum width=.69cm]at(.59+\i,4.36){VNF};}
+\draw(0,0)rectangle(5.15,3.57);\node at(2.57,3.24){NFV基础设施NFVI};\foreach \x/\v in {.94/虚拟计算,2.61/虚拟存储,4.21/虚拟网络}{\node[b]at(\x,2.59){\v};}
+\node[b,minimum width=4.95cm]at(2.58,1.86){虚拟化层};\draw(.25,.15)rectangle(4.9,1.42);
+\foreach \x/\v in {1/计算,2.59/存储,4.14/网络}{\node[b,minimum width=.92cm]at(\x,1.02){\v};}\node at(2.58,.37){硬件资源};
+\draw(5.4,0)rectangle(7.34,5.42);\node[align=center]at(6.37,4.85){NFV管理与\\编排MANO};\foreach \y/\v in {3.66/{NFV\\编排器},2.12/{VNF\\管理器},.62/{虚拟化基础\\设施管理器}}{\node[b,minimum width=1.35cm]at(6.37,\y){\v};}\end{tikzpicture}

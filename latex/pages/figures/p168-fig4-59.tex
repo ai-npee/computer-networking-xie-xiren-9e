@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=.245cm,y=.80cm,draw=CNBlue,font=\fontsize{7.3bp}{8.5bp}\selectfont,>=stealth]
+\draw[fill=CNLight] (25,1.60)rectangle(48,2.23);\draw[thick](16,1.6)rectangle(48,2.23); 
+\foreach\x/\b in{16/1,17/1,18/1,19/0}{\node[inner sep=.1pt]at(\x+.5,1.91){\b};}
+\foreach\x in{16,...,47}{\draw(\x,1.60)--(\x,1.70) (\x,2.13)--(\x,2.23);}
+\draw(20,1.60)--(20,2.23)(25,1.60)--(25,2.23);\draw[thick] (20.4,1.65)--(24.6,2.18) (20.4,2.18)--(24.6,1.65);
+\node[anchor=east,align=right]at(15.6,1.90){32位D类\\IPv4多播地址};
+\foreach \x/\b in {16/0,20/4,25/8,32/16,40/24,47/31}{\node[above,inner sep=.8pt]at(\x+.3,2.23){\b};}
+\draw[<->](20,2.80)--(25,2.80);\draw[<->](25,2.8)--(48,2.8)node[midway,fill=white]{23位};\node[above]at(17.5,3.00){这5位不使用};\draw[->](19,3.05)--(22.5,2.81);
+\node at(36.5,1.91){IPv4多播地址的后23位};
+\draw[fill=CNLight] (25,0)rectangle(48,.63);\draw[fill=CNLight] (7,0)rectangle(8,.63);\draw[thick](0,0)rectangle(48,.63);
+\foreach\x in{0,...,47}{\draw(\x,0)--(\x,.10) (\x,.53)--(\x,.63);}
+\foreach \x in{4,8,12,16,20,24,25}{\draw(\x,0)--(\x,.63);}
+\foreach \x/\b in{0/0,1/0,2/0,3/0,4/0,5/0,6/0,7/1,8/0,9/0,10/0,11/0,12/0,13/0,14/0,15/0,16/0,17/1,18/0,19/1,20/1,21/1,22/1,23/0,24/0}{\node[inner sep=.1pt]at(\x+.5,.32){\b};}
+\foreach \x/\b in{2/0,6/1,10/0,14/0,18/5,22/E}{\node[above,inner sep=.9pt]at(\x,.63){\b};}
+\node[anchor=east,align=right]at(-.8,.32){高位字节的\\最低有效位为1};
+\node at(36.5,.32){IPv4多播地址的后23位};
+\draw[->,very thick](36.5,1.60)--(36.5,.65);
+\draw[dashed](25,2.92)--(25,-.92)(48,2.95)--(48,-.92);
+\draw[<->](0,-.34)--(25,-.34)node[midway,fill=white]{前25位固定不变};
+\draw[<->](0,-.86)--(48,-.86)node[midway,fill=white]{48位以太网多播MAC地址};
+\end{tikzpicture}

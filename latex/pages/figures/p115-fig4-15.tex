@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=.85cm,y=.59cm,font=\fontsize{8bp}{9.5bp}\selectfont,>=Stealth,align=center]
+\draw[CNBlue,fill=CNLight](5.2,1.0)rectangle(12.4,3.6);
+\foreach \x/\lab in {5.32/ICMP,6.47/IGMP}{\draw[CNBlue,fill=white](\x,2.95)rectangle++(1.03,.48);\node at(\x+.515,3.19){\lab};}
+\draw[CNBlue,fill=white](7.32,1.78)rectangle(10.35,2.72);\node at(8.84,2.25){IP};
+\draw[CNNode,->,line width=1.6bp](10.35,2.25)--(11.3,2.25)--(11.3,1.52);\node[above]at(11.18,2.27){IP地址};
+\draw[CNBlue,fill=white](10.79,1.0)rectangle(11.82,1.48);\node at(11.305,1.24){ARP};
+\draw[CNNode,->,line width=1.6bp](11.305,1)--(11.305,.45);\node[below]at(11.305,.45){MAC地址};
+\draw[CNBlue,<->](13,1)--(13,3.6)node[midway,fill=white]{网络层};
+\fill[CNLight](1.02,1.34)--(4.86,1.34)--(4.14,.47)--(2.62,.47)--cycle;
+\draw[CNBlue,fill=white](1.02,1.24)rectangle(4.86,1.74);\node at(2.94,1.49){ARP请求或回答分组};
+\draw[CNBlue,fill=CNLight](1.1,0)rectangle(5.1,.49);
+\draw[CNBlue](2.4,0)--(2.4,.49) (4.04,0)--(4.04,.49);
+\node at(1.75,.245){帧首部};\node at(3.22,.245){数据};\node at(4.57,.245){FCS};
+\draw[CNBlue,->,line width=.9bp](1.1,.25)--(.3,.25);\node[above]at(.3,.45){发送};
+\node[below]at(3.1,-.02){以太网帧在数据链路层传送};
+\end{tikzpicture}

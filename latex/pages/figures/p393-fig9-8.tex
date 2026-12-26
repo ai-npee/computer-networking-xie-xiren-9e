@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=1.56cm,y=.72cm,font=\fontsize{7.1bp}{8.4bp}\selectfont,>=Stealth]
+\foreach \yy/\ver/\fields in {3/V1.0/{首部字段,计数器,动作},2/{V1.1\&V1.2}/{匹配字段,计数器,指令},1/{V1.3\&V1.4}/{匹配字段,优先级,计数器,指令,超时时间,cookie},0/V1.5/{匹配字段,优先级,计数器,指令,超时时间,cookie,标志位}}{
+\node[left] at(0,\yy){\ver};\foreach \v[count=\i from 0] in \fields{\filldraw[draw=CNBlue,fill=CNLight!65](\i,\yy-.37)rectangle(\i+1,\yy+.37);\node at(\i+.5,\yy){\v};}}
+\foreach \xx/\yy/\v in {0/-4.52/用于匹配分组的规则,1/-3.94/流表项的优先级,2/-3.36/匹配该流表项的分组和字节数,3/-2.78/{对匹配该流表项的分组需要进行的处理，如转发、丢弃等},4/-2.2/流表项的生存时间,5/-1.62/控制器设置的流表项标识,6/-1.04/流表项的行为特性}{
+\draw[->,CNBlue,dashed](\xx+.5,-.39)--(\xx+.5,\yy+.25);
+\filldraw[draw=CNBlue,fill=CNLight!45]({min(\xx,5.56)},\yy-.22)rectangle(7,\yy+.22);
+\node[font=\fontsize{6.6bp}{7.3bp}\selectfont]at({(min(\xx,5.56)+7)/2},\yy){\v};}\end{tikzpicture}

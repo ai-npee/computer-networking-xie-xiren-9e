@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=.78cm,y=.66cm,font=\fontsize{7bp}{8bp}\selectfont]
+\input{pages/figures/ch3-exercise-icons}
+\draw[cnq/link](2.2,2.8)--(5.4,2.8)--(8.05,2.8)--(9.2,2.8)--(9.08,2.98)--(10,2.98);
+\draw[cnq/link](2.2,1.72)--(5.4,2.8);
+\foreach \x/\name/\dept in {3.3/A/一系,5.9/B/二系,8.5/C/三系}{
+\draw[cnq/link](5.4,2.8)--(\x,1);
+\foreach \dx/\sx in {-.62/-.19,0/-.06,.74/.18}{\draw[cnq/link]({\x+\sx},.9)--({\x+\dx},.29);\pic at({\x+\dx},.19){cnqpc};}
+\node at({\x+.37},.18){$\cdots$};
+\pic at (\x,1){cnqswitch}; \node[left] at ({\x-.27},1.12){\dept};\node[right] at ({\x+.24},1){\name};}
+\pic at(2.2,2.8){cnqserver};\pic at(2.2,1.72){cnqserver};\pic at(5.4,2.8){cnqcore};\pic at(8.05,2.8){cnqrouter};
+\node[left,align=right]at(2,2.8){万维网\\服务器};\node[left,align=right]at(2,1.72){电子邮件\\服务器};\node[above]at(8.05,2.98){路由器};\node[above]at(9.65,2.98){至互联网};
+\end{tikzpicture}

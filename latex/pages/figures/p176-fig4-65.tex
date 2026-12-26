@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=.91cm,y=.70cm,draw=CNBlue,font=\fontsize{8bp}{9bp}\selectfont,>=stealth,r/.style={draw=CNBlue,fill=CNNode,text=white,ellipse,minimum width=.71cm,minimum height=.36cm,inner sep=.5pt}]
+\node[r](r1)at(2.5,1.25){$\leftrightarrow$};\node[r](r2)at(8.4,1.25){$\leftrightarrow$};\node[above]at(r1.north){R$_1$};\node[above]at(r2.north){R$_2$};\draw[CNNode,line width=4.0pt](r1)--(r2);\node[above]at(5.45,1.43){1.5 Mbit/s链路};
+\newcommand\hostpc[2]{\begin{scope}[shift={(#1,#2)}]\draw[fill=CNLight](-.22,-.06)rectangle(.22,.35);\draw[fill=CNNode](-.29,-.16)rectangle(.29,-.06);\end{scope}}
+\newcommand\hostserver[2]{\begin{scope}[shift={(#1,#2)}]\draw[fill=CNLight](-.24,-.31)rectangle(.24,.43);\draw[fill=CNNode](.24,-.31)--(.38,-.17)--(.38,.58)--(.24,.43)--cycle;\foreach\y in{-.20,-.02,.16}{\draw(-.17,\y)rectangle(.17,\y+.12);}\end{scope}}
+\hostpc{-.1}{2.52}\node[left]at(-.4,2.52){H$_1$};\hostserver{-.1}{.12}\node[left]at(-.42,.12){H$_2$};
+\hostpc{11.0}{2.52}\node[right]at(11.3,2.52){H$_3$};\hostserver{11.0}{.12}\node[right]at(11.42,.12){H$_4$};
+\draw (.85,-.38)--(.85,2.84)(10.05,-.38)--(10.05,2.84);
+\draw[thick](.18,2.47)--(.85,2.47)to[out=0,in=175](r1.west);
+\draw[thick](.20,.12)--(.85,.12)to[out=0,in=180](r1.west);
+\draw[thick,->](r2.east)to[out=5,in=180](10.05,2.47)--(10.70,2.47);
+\draw[thick,->](r2.east)to[out=-5,in=180](10.05,.12)--(10.65,.12);
+\draw[dashed](2.57,1.10)--(2.50,-.20)(2.83,1.12)--(4.12,-.20);
+\draw(2.5,-.20)--(4.12,-.20)--(4.12,-.75)--(2.5,-.75);\foreach\x in{3.15,3.30,3.45,3.60,3.75,3.90,4.05}{\draw(\x,-.20)--(\x,-.75);}
+\node[left]at(1.76,-.18){H$_1$};\node[left]at(1.76,-.83){H$_2$};\draw[thick,->](1.83,-.18)--(2.63,-.42);\draw[thick,->](1.83,-.83)--(2.63,-.52);
+\draw[thick,->](4.12,-.46)--(5.20,-.46)node[right,above]{1.5 Mbit/s链路};\node[below]at(3.35,-.75){输出队列};
+\end{tikzpicture}

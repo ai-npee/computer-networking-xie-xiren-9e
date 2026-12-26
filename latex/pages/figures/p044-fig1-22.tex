@@ -1,0 +1,18 @@
+\resizebox{.69\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{8.2bp}{9.7bp}\selectfont,>=Stealth]
+\foreach \x/\h/\u in{0/A/客户,7.0/B/服务器}{
+\node[above]at(\x+.90,3.36){主机 \h};
+\draw[CNBlue,fill=white](\x,2.16)rectangle(\x+1.80,3.36);
+\node at(\x+.90,3.10){应用层};
+\node[draw=CNBlue,ellipse,fill=white,minimum width=1.24cm,minimum height=.48cm](user\h)at(\x+.90,2.61){\u};
+\foreach\y/\name in{.20/物理层,.69/数据链路层,1.18/网络层,1.67/传输层}{
+\draw[CNBlue,fill=white](\x,\y)rectangle(\x+1.80,\y+.49);\node at(\x+.90,\y+.245){\name};}
+}
+\draw[CNBlue,dashed,->]([yshift=.06cm]userA.east)--([yshift=.06cm]userB.west);
+\draw[CNBlue,dashed,->]([yshift=-.06cm]userB.west)--([yshift=-.06cm]userA.east);
+\node[fill=CNBlue,circle,text=white,inner sep=1.3pt]at(2.13,2.87){1};
+\node[anchor=west]at(2.33,2.87){发起连接建立请求};
+\node[fill=CNBlue,circle,text=white,inner sep=1.3pt]at(4.05,2.18){2};
+\node[anchor=west]at(4.25,2.18){接受连接建立请求};
+\node[cloud,cloud puffs=12,cloud puff arc=115,draw=CNBlue,fill=white,minimum width=2.75cm,minimum height=1.20cm] (net) at(4.4,.45){互联网};
+\draw[CNBlue](1.8,.45)--(net.west);\draw[CNBlue](net.east)--(7.0,.45);
+\end{tikzpicture}}

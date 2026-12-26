@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,line width=.5pt,font=\fontsize{7bp}{8bp}\selectfont]
+\foreach \k/\y/\txt in {1/51/{(a) $\mathrm R_1$把链路状态更新分组\\用洪泛机制发送出去},2/34/{(b) 路由器要丢弃重复的\\链路状态更新分组},3/17/{(c) 链路状态更新完成},4/0/{(d) 发送链路状态确认分组}}{
+\begin{scope}[shift={(0,\y)}]
+\ifodd\k\fill[CNLight!45](45,-1.8) rectangle(121,14.3);\fi
+\node[anchor=west,align=left] at(0,6.1){\txt};
+\draw[CNBlue](53,11)--(72,11)--(95,11)--(115,11)--(95,1)--(72,1)--cycle (72,11)--(72,1) (95,11)--(95,1);
+\foreach \i/\x/\v/\pos in {2/53/11/left,3/72/11/above right,5/95/11/above right,6/115/11/right,1/72/1/left,4/95/1/right}{
+\node[ellipse,draw=CNBlue,fill=CNNode,text=white,inner sep=.6mm] at(\x,\v){$\leftrightarrows$};
+\pgfmathsetmacro{\labelx}{\x+(\i<3?-3.4:3.4)}\node[\pos,inner sep=0pt] at(\labelx,\v){$\mathrm R_{\i}$};
+\ifnum\k<4\ifnum\k=3\draw[draw=CNBlue,fill=CNLight] (\x+.5,\v-1.8) rectangle++(2.9,1.4);\else\ifnum\i=1\draw[draw=CNBlue,fill=CNLight] (\x+.5,\v-1.8) rectangle++(2.9,1.4);\else\ifnum\k=2\ifnum\i<5\draw[draw=CNBlue,fill=CNLight] (\x+.5,\v-1.8) rectangle++(2.9,1.4);\fi\fi\fi\fi\fi}
+\ifcase\k\or
+\draw[->,CNBlue,thick](68.7,4.7)--(63,8);\draw[->,CNBlue,thick](73.8,3)--(73.8,9.4);\draw[->,CNBlue,thick](75.7,2.4)--(82,2.4);
+\node[align=left,anchor=west] at(75,6.5){链路状态\\更新分组};
+\or
+\draw[->,CNBlue,thick](59,12.5)--(65,12.5);\draw[->,CNBlue,thick](66,9.6)--(60,9.6);\draw[->,CNBlue,thick](81,9.5)--(87,9.5);\draw[->,CNBlue,thick](96.5,3.2)--(96.5,8.8);\draw[->,CNBlue,thick](104,3.8)--(109,7.1);
+\or
+\draw[->,CNBlue,thick](88,12.7)--(82,12.7);\draw[->,CNBlue,thick](102,12.7)--(108,12.7);\draw[->,CNBlue,thick](109,9.3)--(103,9.3);
+\or
+\draw[->,CNNode,line width=1mm](58,7.2)--(64,3.9);\draw[->,CNNode,line width=1mm](74,8.4)--(74,3.4);\draw[->,CNNode,line width=1mm](97,8.4)--(97,3.4);\draw[->,CNNode,line width=1mm](110,7.4)--(104,3.8);\draw[->,CNNode,line width=1mm](87,2.1)--(80,2.1);
+\node[align=left,anchor=west] at(76,7.4){链路状态\\确认分组};
+\fi\end{scope}}
+\end{tikzpicture}

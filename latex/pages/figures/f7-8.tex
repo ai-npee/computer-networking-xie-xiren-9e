@@ -1,0 +1,16 @@
+\par{\centering\begin{tikzpicture}[x=.89cm,y=.69cm,font=\fontsize{7}{8}\selectfont,b/.style={draw=CNBlue,fill=white,align=center,inner sep=2pt},e/.style={draw=CNBlue,->,>=latex}]
+\node[b](x)at(.7,2.36){报文 $X$};\node[above] at(x.north){A};\node[b,fill=CNLight](h)at(.7,.58){$H(X)$};
+\draw[e](x)--node[left,align=center]{哈希函数\\运算}(h);
+\node[b](d)at(2.29,.58){$D$ 运算};\node[above=3mm] (sk) at(d.north){A 的私钥};\draw[e](sk)--(d);\draw[e](h)--(d);
+\node[b,fill=CNLight](s)at(3.55,.58){$S$};\node[below] at(s.south){签名};\draw[e](d)--(s);
+\node[b,ellipse](merge)at(3.55,2.36){发送};\draw[e](x)--(merge);\draw[e](s)--(merge);
+\node[b,fill=CNLight](combo)at(5.22,2.36){报文 $X$\\签名 $S$};
+\node[b,rounded corners=4pt](net)at(7.06,2.36){互联网\\发送};
+\node[b,fill=CNLight](recv)at(9.0,2.36){报文 $X$\\签名 $S$};\node[above]at(recv.north){B};
+\draw[e](merge)--(combo);\draw[e](combo)--(net);\draw[e](net)--(recv);
+\node[b](ver)at(9.0,1.33){$E$ 运算};\node[left]at(ver.west){验证};\node[right=2mm,yshift=2mm,align=center](pk)at(ver.east){A 的\\公钥};\draw[e](recv)--(ver);\draw[e](pk)--(ver);
+\node[b,fill=CNLight](h1)at(9,.4){$H(X)$};\draw[e](ver)--(h1);
+\node[b](msg)at(11.75,2.36){报文 $X$};\draw[e](recv)--(msg);
+\node[b,fill=CNLight](h2)at(11.75,.4){$H'(X)$};\draw[e](msg)--node[right,align=center]{哈希函数\\运算}(h2);
+\node[b,diamond,inner sep=1pt](cmp)at(10.4,.40){$=$};\node[above=0pt]at(cmp.north){比较};\draw[e](h1)--(cmp);\draw[e](h2)--(cmp);
+\end{tikzpicture}\par}

@@ -1,0 +1,21 @@
+\CNPage{140}
+\providecommand{\CNnetfourbadge}[1]{\tikz[baseline=(m.base)]\node[circle,fill=CNBlue,text=white,inner sep=.12ex,font=\bfseries\scriptsize](m){#1};}
+现在RIP的版本是为IPv6使用的RIPng [RFC 2080，建议标准]和RIPv2 [RFC 2453, STD56]。RIPv2可以支持无分类域间路由CIDR，并提供简单的鉴别过程支持多播。
+
+\CNFigRef{4-40}表明RIP报文作为传输层用户数据报UDP的数据部分进行传送（使用UDP的端口520。端口的意义见第5章\CNSectionRef{5.2.2}）。从协议栈来看，RIP的位置在最高的应用层。但协议RIP并非为端用户使用的应用层协议，它在本质上是网络层的控制协议。协议RIP的唯一目的就是为互联网中的路由器动态生成路由表，并由此导出转发表，从而保证网络层能够把分组从源主机发出，通过许多路由器的转发，最终到达目的主机。
+
+{\centering\input{pages/figures/p151-fig4-40.tex}\par}
+\CNFigCaption{4-40}{RIP报文用用户数据报UDP传送}
+
+RIP报文由首部和路由部分组成。在路由部分要填入\CNBlueText{自治系统号ASN (Autonomous System Number)}\CNNote{注：自治系统号ASN原来规定为一个16位的号码（最大的号码是65535），由IANA分配，具体的号码指派范围相当复杂，可从网上查到[W-ASN]。现在已经把ASN扩展到32位[RFC 6793]。自2007年1月起，32位自治系统号ASN在全球互联网开始分配和使用。为了便于书写，在32位ASN中使用两段点分十进制记法，把65535在第1段中记为1，例如，ASN 131074可以记为ASN 2.4。}，这是考虑使RIP有可能收到本自治系统以外的路由信息。还要指出\CNBlueText{目的网络地址}（包括网络的\CNBlueText{子网掩码}）、\CNBlueText{下一跳路由器}以及\CNBlueText{到此网络的距离}。一个RIP报文最多可包括25个路由。如超过，必须再用一个RIP报文来传送。
+
+\CNMinor{3}{坏消息传播得慢}
+
+RIP存在的一个问题是：\CNBlueText{当网络出现故障时，要经过比较长的时间才能将此故障信息传送到所有的路由器}。在\CNFigRef{4-41}中有三个网络通过两台路由器互连起来，并且都已建立了各自的路由表。在正常情况下，路由器$\mathrm R_1$发送“$\mathrm{Net}_1$, 1, 直接”表示“我到$\mathrm{Net}_1$的距离是1，直接交付”。路由器$\mathrm R_2$发送“$\mathrm{Net}_1$, 2, $\mathrm R_1$”表示“我到$\mathrm{Net}_1$的距离是2，下一跳经过$\mathrm R_1$”。
+
+{\centering\input{pages/figures/p151-fig4-41.tex}\par}
+\CNFigCaption{4-41}{协议RIP的缺点：坏消息传播得慢}
+
+现在假定网$\mathrm{Net}_1$出了故障，$\mathrm R_1$无法到达$\mathrm{Net}_1$。于是$\mathrm R_1$发送路由信息\CNnetfourbadge{1}给$\mathrm R_2$，表示“我到$\mathrm{Net}_1$的距离是16（不可达）”。不过$\mathrm R_2$在收到路由信息\CNnetfourbadge{1}之前，就已经把原来旧的路由信息\CNnetfourbadge{2}“$\mathrm{Net}_1$, 2, $\mathrm R_1$”发送给$\mathrm R_1$了。
+
+$\mathrm R_1$收到$\mathrm R_2$发送的路由信息\CNnetfourbadge{2}后，就按照协议RIP给$\mathrm R_2$发送路由信息\CNnetfourbadge{3}“$\mathrm{Net}_1$, 3, $\mathrm R_2$”，$\mathrm R_2$收到路由信息\CNnetfourbadge{3}后，又发送路由信息\CNnetfourbadge{4}“$\mathrm{Net}_1$, 4, $\mathrm R_1$”给$\mathrm R_1$。这样的更新一直继续下去，直到$\mathrm R_1$和$\mathrm R_2$到网$\mathrm{Net}_1$的距离都增大到16时，$\mathrm R_1$和$\mathrm R_2$才知道原来$\mathrm{Net}_1$是不可达的。这就是协议RIP的缺点：\CNBlueText{好消息传播得快，而坏消息传播得慢}（例如数分钟）。

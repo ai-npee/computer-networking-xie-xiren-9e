@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=.90cm,y=.70cm,font=\fontsize{7.4bp}{8.9bp}\selectfont,draw=CNBlue,>=stealth,r/.style={draw=CNBlue,fill=CNNode,text=white,ellipse,minimum width=.55cm,minimum height=.26cm,inner sep=.7pt},sw/.style={draw=CNBlue,fill=CNNode,minimum width=.53cm,minimum height=.13cm,inner sep=0pt},hostlabel/.style={align=center,fill=CNLight,inner sep=1.3pt}]
+\node[cloud,cloud puffs=8,cloud puff arc=105,draw=CNBlue,fill=CNLight,aspect=2.2,minimum width=2.75cm,minimum height=1.25cm,inner sep=.2pt](grp) at(0,0){\phantom{x}};
+\node[draw=CNBlue,fill=CNLight!50!white,align=center,inner sep=1.5pt]at(0,0){多播组\\226.15.37.123};
+\foreach \x/\y/\w/\z/\i/\a in {0/1.47/0/2.14/1/west,-2.55/0/-3.49/0/2/north,2.55/0/3.49/0/3/north,0/-1.48/0/-2.15/4/west}{\node[r](r\i)at(\x,\y){$\leftrightarrow$};\ifnum\i=1\node[left,inner sep=1pt]at(\x-.35,\y){R$_\i$};\else\ifnum\i=4\node[left,inner sep=1pt]at(\x-.35,\y){R$_\i$};\else\node[above,inner sep=1pt]at(\x,\y+.13){R$_\i$};\fi\fi
+\draw (grp)--(r\i);\node[sw](s\i)at(\w,\z){};\draw[thick](r\i)--(s\i);}
+\newcommand\pccn[4]{\begin{scope}[shift={(#1,#2)}]\draw[fill=CNLight](-.20,-.11)rectangle(.20,.24);\draw[fill=white](-.16,-.07)rectangle(.16,.20);\draw[fill=CNNode](-.26,-.20)rectangle(.26,-.11);\ifnum#3=1\fill[CNSectionBlue](0,.07)circle(.087);\fi\draw[thick](#4)--(0,-.11);\end{scope}}
+\pccn{-1.11}{2.98}{0}{s1}\pccn{1.11}{2.98}{1}{s1}
+\node[above]at(1.11,3.25){128.56.24.34};\node[anchor=east,draw,align=center]at(-1.45,2.98){未参加\\多播组};
+\node[anchor=west,hostlabel]at(1.44,2.98){参加了多播组\\226.15.37.123};\draw[->,thick](.33,2.12)--(.91,2.72)node[midway,right]{IGMP};
+\pccn{-4.65}{.84}{1}{s2}\pccn{-4.65}{-.95}{0}{s2}
+\node[above]at(-4.65,1.12){135.27.74.52};\node[anchor=east,hostlabel]at(-5.03,.84){参加了多播组\\226.15.37.123};\node[anchor=east,draw,align=center]at(-5.03,-.95){未参加\\多播组};\draw[->,thick](-3.54,.19)--(-4.40,.68)node[midway,above]{IGMP};
+\pccn{4.65}{.84}{1}{s3}\pccn{4.65}{-.95}{1}{s3}
+\node[above]at(4.65,1.12){130.12.14.56};\node[anchor=west,hostlabel]at(5.03,.84){参加了多播组\\226.15.37.123};
+\node[above]at(4.65,-.67){130.12.14.43};\node[anchor=west,hostlabel]at(5.03,-.95){参加了多播组\\226.15.37.123};
+\draw[->,thick](3.53,.16)--(4.4,.69)node[midway,above]{IGMP};\draw[->,thick](3.50,-.15)--(4.40,-.85)node[midway,below]{IGMP};
+\pccn{-1.03}{-2.99}{0}{s4}\pccn{1.03}{-2.99}{0}{s4}
+\node[anchor=east,draw,align=center]at(-1.39,-2.99){未参加\\多播组};\node[anchor=west,draw,align=center]at(1.39,-2.99){未参加\\多播组};
+\end{tikzpicture}

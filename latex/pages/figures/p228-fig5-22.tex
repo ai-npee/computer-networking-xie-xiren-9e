@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=4mm,y=1.95mm,>=Stealth,font=\small]
+\draw[CNBlue,->](0,0)--(19.3,0)node[right]{往返时延RTT};\draw[CNBlue,->](0,0)--(0,26.5)node[above]{拥塞窗口 \quad cwnd（单位为MSS）};
+\foreach \v in {0,4,...,24}{\draw[CNBlue](0,\v)--(.32,\v)node[left=2pt]{\v};}\foreach \i in {0,...,18}{\draw[CNBlue](\i,0)--(\i,.47);}\foreach \i in {0,2,...,18}{\node[below,font=\scriptsize]at(\i,0){\i};}
+\foreach \v in{12,15,16,24}{\draw[CNBlue,dashed,thin](0,\v)--(12.8,\v);}\foreach \x/\h in {4/16,12/24}{\draw[CNBlue,dashed,thin](\x,0)--(\x,\h);}
+\draw[CNBlue,thick]plot coordinates{(0,1)(1,2)(2,4)(3,8)(4,16)(5,17)(6,18)(7,19)(8,20)(9,21)(10,22)(11,23)(12,24)};
+\draw[CNBlue,thick]plot coordinates{(12,24)(13,1)(14,2)(15,4)(16,8)(16.9,11)};
+\draw[CNBlue,thick](12,24)--(12.8,15);
+\foreach \x/\y in {0/1,1/2,2/4,3/8,4/16,5/17,6/18,7/19,8/20,9/21,10/22,11/23,12/24,12.8/15,13/1,14/2,15/4,16/8}{\fill[CNBlue](\x,\y)circle[radius=.65mm];}
+\node[above]at(4,16.5){\CNARQstep{1}};\node[above]at(12,24.4){\CNARQstep{2}};\node[below]at(13,0){\CNARQstep{3}};\node[below right]at(12.8,15){\CNARQstep{4}};
+\node[rotate=23,font=\scriptsize]at(7.30,20.4){拥塞避免};\node[left]at(-1.7,16){ssthresh的初始值$\to$};\node[draw=CNBlue,fill=white]at(-3.3,3.35){慢启动};\draw[->,CNBlue](-1.55,3.02)--(-.12,1.12);
+\node[draw=CNBlue,fill=white]at(9.20,4.65){慢启动};\draw[->,CNBlue](10.82,4.16)--(12.91,1.42);
+\node[left,font=\scriptsize]at(10.9,9.5){超时重传};\draw[->,CNBlue](10.74,9.5)--(12.55,8.6);
+\node[above right,align=left,font=\scriptsize]at(12.5,24.3){若超时重传，则触发慢启动\\若收到连续3个重复确认，则触发快重传和快恢复};
+\node[right,font=\scriptsize]at(14.0,21.3){3 ACK};\draw[->,CNBlue](14,21.3)--(12.45,20.32);
+\node[right,draw=CNBlue,font=\scriptsize,inner sep=1pt]at(14.1,18.3){快恢复以后的cwnd变化情况见有关文字说明};\draw[->,CNBlue](14.1,17.7)--(13.07,15.27);
+\node[right,align=left,font=\scriptsize]at(15.5,12.8){快恢复：调整$\mathrm{cwnd}=12+3=15$\\调整$\mathrm{ssthresh}=24/2=12$};\draw[->,CNBlue](15.5,14.4)--(13.1,15);
+\end{tikzpicture}

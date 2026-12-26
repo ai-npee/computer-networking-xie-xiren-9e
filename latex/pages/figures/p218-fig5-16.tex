@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=7.7mm,y=4.5mm,font=\small,>=Stealth]
+\foreach \row/\y/\L/\S/\W/\E/\F in{a/9.2/2.2/6.5/9.25/10.03/14.2,b/4.8/2.2/9.25/9.25/11.5/14.2,c/.4/4.15/9.25/11.15/14.48/16.0}{\begin{scope}[yshift=\y*4.5mm]
+\fill[CNNode!70](\L,0) rectangle(\S,.87);\fill[CNLight](\S,0) rectangle(\E,.87);
+\foreach \k in{\L,\S,\W,\E,\F}{\draw[CNBlue](\k,0)--(\k,.87);}
+\draw[CNBlue,thick](.17,0)--(16.71,0) (0,.87)--(16.71,.87);\foreach \a in {0,16.7}{\draw[CNBlue](\a,0)--++(.12,.15)--++(-.12,.15)--++(.12,.15)--++(-.12,.15)--++(.12,.14)--++(-.12,.13);}
+\node[left]at(-.25,.44){(\row)};\node at({\L/2},.44){已被确认};\node at({(\L+\S)/2},.44){已发送};
+\ifdim\W pt>\S pt \node at({(\S+\W)/2},.44){待发送};\fi
+\ifdim\E pt>\W pt \if a\row \draw[CNBlue,<-]({(\E+\W)/2},.48)--++(.12,.87)node[above right,font=\scriptsize]{不能发送};\else\node[font=\scriptsize]at({(\W+\E)/2},.44){不能发送};\fi\fi
+\foreach \x/\t in{\L/后,\F/前}{\draw[CNBlue](\x,.9)--(\x,2.03);\node[above,font=\scriptsize]at(\x,2.05){\t};}
+\draw[CNBlue,<->](\L,1.9)--(\F,1.9)node[midway,fill=white,inner sep=1pt]{发送缓冲区};
+\draw[CNBlue,<->](\L,1.27)--(\W,1.27)node[midway,fill=white,inner sep=1pt]{发送窗口};\draw[CNBlue](\W,.9)--(\W,1.41);
+\foreach \x/\txt in {\L/{最后被确认},\S/{最后发送},\E/{最后写入}}{\draw[CNBlue,<-](\x,-.04)--(\x,-.41);\node[below,align=center,font=\scriptsize,inner sep=.6pt]at(\x,-.41){\txt\\的字节};}
+\draw[CNBlue,->](15.25,-.22)--(16.75,-.22)node[below,pos=.68,font=\scriptsize]{序号增大};
+\end{scope}}
+\end{tikzpicture}

@@ -1,0 +1,57 @@
+\begin{center}\begin{tikzpicture}[font=\scriptsize,x=.32cm,y=.35cm,>=Stealth]
+\foreach \j/\v in {0/1,1/0,2/1,3/0,4/0,5/1,6/0,7/0,8/0}{\node at (\j,0){\v};}
+\draw(-.5,-.35)--(-.5,.52)--(8.5,.52);
+\foreach \i/\v in {3/1,4/1,5/0,6/1,7/0,8/1}{\node at (\i,.86){\v};}
+\node[left] at (-.65,0){1101};\node[left] at (-2.95,0){$P$（除数）$\to$};
+\fill[CNLight,opacity=.45](5.5,-.37) rectangle (8.5,.38);
+\node at (0,-0.680){1};
+\node at (1,-0.680){1};
+\node at (2,-0.680){0};
+\node at (3,-0.680){1};
+\node at (1,-1.360){1};
+\node at (2,-1.360){1};
+\node at (3,-1.360){1};
+\node at (4,-1.360){0};
+\node at (1,-2.040){1};
+\node at (2,-2.040){1};
+\node at (3,-2.040){0};
+\node at (4,-2.040){1};
+\node at (2,-2.720){0};
+\node at (3,-2.720){1};
+\node at (4,-2.720){1};
+\node at (5,-2.720){1};
+\node at (2,-3.400){0};
+\node at (3,-3.400){0};
+\node at (4,-3.400){0};
+\node at (5,-3.400){0};
+\node at (3,-4.080){1};
+\node at (4,-4.080){1};
+\node at (5,-4.080){1};
+\node at (6,-4.080){0};
+\node at (3,-4.760){1};
+\node at (4,-4.760){1};
+\node at (5,-4.760){0};
+\node at (6,-4.760){1};
+\node at (4,-5.440){0};
+\node at (5,-5.440){1};
+\node at (6,-5.440){1};
+\node at (7,-5.440){0};
+\node at (4,-6.120){0};
+\node at (5,-6.120){0};
+\node at (6,-6.120){0};
+\node at (7,-6.120){0};
+\node at (5,-6.800){1};
+\node at (6,-6.800){1};
+\node at (7,-6.800){0};
+\node at (8,-6.800){0};
+\node at (5,-7.480){1};
+\node at (6,-7.480){1};
+\node at (7,-7.480){0};
+\node at (8,-7.480){1};
+\foreach \i/\r in {0/1,1/3,2/5,3/7,4/9,5/11}{\draw (\i-.5,-\r*.68-.26)--(\i+3.5,-\r*.68-.26);}
+\foreach \x in {4,5,6,7,8}{\draw[dashed,->] (\x,-.32)--(\x,{-(\x-2)*1.36+.3});}
+\node[fill=CNLight,inner sep=1pt] at (7,-8.35){001};
+\node[right] at (9,.86){$\leftarrow Q$（商）};
+\node[right] at (9,0){$\leftarrow 2^nM$（被除数）};
+\node[right] at (9,-8.35){$\leftarrow R$（余数），作为FCS};
+\end{tikzpicture}\end{center}

@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=.87cm,y=.7cm,draw=CNBlue,font=\fontsize{7.5bp}{9bp}\selectfont,>=stealth,cube/.pic={\draw[fill=CNLight] (0,0) rectangle (.25,.23);\draw[fill=CNSectionBlue!45] (0,.23)--(.08,.29)--(.33,.29)--(.25,.23)--cycle;\draw[fill=CNSectionBlue!30] (.25,0)--(.33,.06)--(.33,.29)--(.25,.23)--cycle;},house/.pic={\draw[fill=CNLight](-.19,.11)--(0,.31)--(.19,.11)--cycle;\draw(-.14,.12)rectangle(.14,-.02);\draw(-.045,-.02)rectangle(.045,.09);\draw(0,-.02)..controls(-.13,-.19)and(.12,-.19)..(0,-.33);}]
+\node[draw,fill=white] (h) at(.15,0){头端};\draw (.00,.28)--(.11,.46)--(.26,.52)--(.11,.39)--(.02,.49); \draw(.1,.28)--(.09,.4);
+\foreach \x/\y in {1.38/.98,1.38/-1.08,1.95/0}{\draw[double=white,double distance=.45pt] (h.east)--(\x,\y); \pic at(\x,\y-.12){cube};}
+\foreach \y/\last in {1/2,0/4,-1/1}{\draw[double=white,double distance=.4pt] (2.26,0)--(4.00,\y);\pic at(4.00,\y-.12){cube};\draw[thick](4.31,\y)--(8.95,\y);
+\foreach \i in {0,...,\last}{\pic at(5+\i*.76,\y+.33){house};}}
+\node at(.43,1.54){高带宽光纤};\draw[->](.63,1.34)--(.91,.57);
+\node at(2.64,1.27){光纤};\draw[->](2.72,1.13)--(3.10,.43);
+\node at(3.65,1.57){光纤节点};\draw[->](3.76,1.38)--(4.10,1.15);
+\node at(8.64,1.58){同轴电缆};\draw[->](8.72,1.40)--(8.37,1.02);
+\draw[<->](.43,-1.74)--(4.12,-1.74)node[midway,above]{光纤};\draw[<->](4.12,-1.74)--(9.08,-1.74)node[midway,above]{同轴电缆};
+\end{tikzpicture}

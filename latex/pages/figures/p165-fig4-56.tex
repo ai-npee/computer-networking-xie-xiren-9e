@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=.91cm,y=.75cm,draw=CNBlue,font=\fontsize{8bp}{10bp}\selectfont,>=stealth]
+\draw[fill=CNLight] (0,0)rectangle(10.8,2.43);\node[above]at(5.32,2.43){输出端口的处理};
+\draw[thick](-.70,-.20)--(-.70,2.63);\node[align=center]at(-1.02,1.17){交\\换\\结\\构};\node[align=center]at(11.38,1.17){向\\线\\路\\发\\送\\分\\组};
+\draw[fill=white] (.70,.32)rectangle(3.75,2.17);\node at(2.23,1.96){网络层处理};\node at(2.23,1.61){分组排队};\node at(2.23,.53){缓存管理};
+\draw(1.04,.78)--(3.3,.78)--(3.3,1.40)--(1.04,1.40);\foreach \x in{1.72,1.98,2.24,2.50,2.76,3.02}{\draw(\x,.78)--(\x,1.40);}
+\node[draw,fill=white,align=center,minimum width=1.9cm,minimum height=1.08cm](l)at(5.92,1.09){数据链路层\\处理};
+\node[draw,fill=white,minimum width=1.9cm,minimum height=.7cm](ph)at(9.07,1.09){物理层处理};
+\draw[->,thick](-.70,1.09)--(1.54,1.09);\draw[->,thick](3.3,1.09)--(l.west);\draw[->,thick](l.east)--(ph.west);\draw[->,thick](ph.east)--(11.06,1.09);
+\end{tikzpicture}

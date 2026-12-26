@@ -1,0 +1,15 @@
+\CNPage{309}
+\input{pages/figures/f7-5.tex}
+\CNFigCaption{7-5}{可保证机密性的数字签名}
+如\CNLink{cn.fig.7-5}{图 7-5} 所示的可保证机密性的数字签名方法，虽然在理论上是正确的，但很难用于现实生活中。因此这一节的小标题后边有“原理”二字。这是因为要对报文（可能很长的报文）先后进行两次 $D$ 运算和两次 $E$ 运算，这种运算量太大，要花费非常多的计算机 CPU 时间，在很多情况下是无法令人接受的。因此目前对网络上传送的大量报文，普遍都使用开销小得多的对称密钥加密。要实现数字签名当然必须使用公钥密码，但一定要设法减小公钥密码算法的开销。这就要使用后面几个小节所讨论的密码哈希函数和报文鉴别码。
+\CNMinor{2}{密码哈希函数}
+\CNBlueText{哈希函数(hash function)}，又称为散列函数，在计算机领域中使用得很广泛。密码学对哈希函数有非常高的要求，因此符合密码学要求的哈希函数又常称为\CNBlueText{密码哈希函数(cryptographic hash function)}。以后在不致产生错误概念时，我们也常把密码哈希函数简称为哈希函数。具体说来，密码哈希函数 $H(X)$ 应具有以下几个特点。
+
+(1) 从任意长度的输入报文 $X$ 算出的输出哈希值 \CNBlueText{$H(X)$} 是与输入长度无关的\CNBlueText{固定长度}，通常是相对\CNBlueText{较短的}。\CNBlueText{$H(X)$} 又称为\CNBlueText{哈希值或哈希}，有时也称为\CNBlueText{散列值}。哈希函数采用确定算法，因此相同输入必定得出相同输出。虽然密码哈希函数的数据结构很复杂，但利用计算机，哈希函数的计算还是简单、高效的。
+
+(2) 若给出哈希值 \CNBlueText{$H(X)$}，在当前计算能力下，从数学和算法角度几乎无法反推出 $X$。也就是说，哈希函数是一种\CNBlueText{单向函数(one-way function)}，无法进行逆向变换，这称为\CNBlueText{不可逆性}（如\CNLink{cn.fig.7-6}{图 7-6} 所示）。这个特点又称为\CNBlueText{抗原像性(pre-image resistance)}。这就是：从已知的 $H(X)$ \CNBlueText{几乎}无法反推出 $X$。
+\input{pages/figures/f7-6.tex}
+\CNFigCaption{7-6}{哈希函数是单向的、不可逆的}
+(3) 另一个相似的特点是：\CNBlueText{难以找到}产生相同哈希值的不同原始报文。这就是：若已知报文 $X$ 和哈希值 \CNBlueText{$H(X)$}，则\CNBlueText{难以找到另一个报文} $Y$ ($Y\ne X$)，使得 \CNBlueText{$H(Y)=H(X)$}。这个特点又称为\CNBlueText{抗第二原像性(second pre-image resistance)}。
+
+(4) 哈希函数的输入和输出是\CNBlueText{多对一}的映射关系。因此理论上一定存在不同输入产生相同输出的情况（称为\CNBlueText{碰撞}）。但良好的哈希函数应具有很强的抗碰撞性，即在计算上很难找到任意

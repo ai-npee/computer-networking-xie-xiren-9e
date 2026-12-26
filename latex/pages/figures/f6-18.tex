@@ -1,0 +1,23 @@
+\begin{center}
+\begin{tikzpicture}[x=0.90cm,y=0.95cm,draw=CNBlue,font=\fontsize{8.15bp}{9bp}\selectfont,
+every node/.style={inner sep=0.6pt}]
+\fill[CNBlue!12] (-.7,-4.75) rectangle (13.65,-2.49);
+\node (root) at (6,1.53) {根};
+\foreach \x/\name/\id in {4.46/{itu-t (0)}/u,6/{iso (1)}/i,7.85/{iso/itu-t (2)}/j}{\node (\id) at (\x,1.04){\name};\draw (root.south)--(\id.north);}
+\node (org) at (6,.48) {org (3)};\node (dod) at (6,-.10){dod (6)};
+\node (net) at (6,-.69){internet (1)};\node (mgmt) at (6,-1.32){mgmt (2)};
+\node (mib) at (6,-2.00){mib-2 (1)};
+\foreach \a/\b in {i/org,org/dod,dod/net,net/mgmt,mgmt/mib}{\draw (\a.south)--(\b.north);}
+\foreach \a in {i,org,net}{\draw (\a.south)--++(-.6,-.19) (\a.south)--++(.6,-.19);}
+\node[right] at (6.82,-.69){$\Longleftarrow$ 1.3.6.1 (iso.org.dod.internet)};
+\node[right] at (6.82,-2){$\Longleftarrow$ 1.3.6.1.2.1 (iso.org.dod.internet.mgmt.mib-2)};
+\draw (mib.south)--(6,-2.67);
+\foreach \x/\n/\l in {0/1/system,1.95/2/interfaces,3.65/3/at,5.05/4/ip,6.52/5/icmp,8.02/6/tcp,9.5/7/udp,11.04/8/egp}{
+\node (v\n) at (\x,-3.92){\l\ (\n)};\draw (6,-2.67)--(v\n.north);
+\foreach \d in {-.39,0,.39}{\draw (v\n.south)--(\x+\d,-4.51);}
+\node at (\x,-4.59){$\cdots$};}
+\node at (12.48,-3.92){$\cdots$};
+\node (pkt) at (4.55,-5.18){ipInReceives (3)};\draw (v4.south)--(pkt.north);
+\node[right] at (5.83,-5.18){$\Longleftarrow$ 1.3.6.1.2.1.4.3};
+\end{tikzpicture}
+\end{center}

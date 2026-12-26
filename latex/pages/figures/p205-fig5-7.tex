@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=7mm,y=5.7mm,font=\small,>=Stealth,txt/.style={draw=CNBlue,rounded corners=2mm,fill=white,align=center,font=\scriptsize,inner sep=3pt}]
+\node[draw=CNBlue,fill=CNLight,align=center](s)at(.6,7.1){发送方\\应用进程};\node[draw=CNBlue,fill=CNLight,align=center](r)at(15.1,7.1){接收方\\应用进程};
+\node[align=left,anchor=west,font=\scriptsize]at(1.6,7.1){应用进程把数据块\\转换成为字节流};\node[align=right,anchor=east,font=\scriptsize]at(14.1,7.1){应用进程把字节流\\还原成数据块};
+\foreach \i/\o in{21/0,20/1,19/2}{\draw[CNBlue](.08,5.35-.48*\o)rectangle(.62,5.83-.48*\o);\node[font=\scriptsize]at(.35,5.59-.48*\o){\i};}
+\foreach \i/\o in{1/0,2/1,3/2}{\draw[CNBlue](15.3,5.35-.48*\o)rectangle(15.84,5.83-.48*\o);\node[font=\scriptsize]at(15.57,5.59-.48*\o){\i};}
+\draw[CNBlue,->,thick](.6,5.0)--(.6,3.1);\draw[CNBlue,->,thick](15.1,3.1)--(15.1,5.0);
+\node[font=\scriptsize,anchor=east]at(.05,5.0){字节流};\node[font=\scriptsize,anchor=west]at(15.86,5.0){字节流};
+\draw[CNBlue,thick](-.9,2)rectangle(2.15,3.36);\draw[CNBlue,thick](13.55,2)rectangle(16.6,3.36);
+\foreach \i/\o in{18/0,17/1,16/2,15/3}{\draw[CNBlue](-.3+.48*\o,2.46)rectangle++(.48,.56);\node[font=\scriptsize]at(-.06+.48*\o,2.74){\i};}
+\foreach \i/\o in{5/0,4/1}{\draw[CNBlue](14.6+.48*\o,2.46)rectangle++(.48,.56);\node[font=\scriptsize]at(14.84+.48*\o,2.74){\i};}
+\node[anchor=west,align=left]at(2.2,2.54){TCP发送\\缓冲区};\node[anchor=east,align=right]at(13.5,2.54){TCP接收\\缓冲区};
+\node[txt](s1)at(3.3,4.75){把字节流\\按顺序写入\\发送缓冲区};\draw[CNBlue,->](s1.south)--(1.4,2.9);
+\node[txt](r1)at(12.8,4.7){从接收缓冲区\\读取字节流};\draw[CNBlue,->](r1.south)--(15.2,3.36);
+\node[txt](mid)at(7.7,3.15){TCP把字节流进行分割\\添加上首部\\构成TCP报文段};
+\draw[CNBlue,->](mid.south)--(5.0,1.16);
+\node[draw=CNBlue,align=center,font=\scriptsize]at(7.85,7.1){\colorbox{CNLight}{H} 表示TCP报文段的首部\\数字1～21表示字节流的序号};
+\filldraw[rounded corners=2mm,fill=CNLight,draw=CNBlue](3.0,0)rectangle(12.9,.75);\node at(7.95,.38){TCP连接};
+\draw[CNBlue,thick,->](.62,2)--(.62,.4)--node[above,font=\scriptsize]{添加首部}(3,.4);
+\draw[CNBlue,thick,->](12.9,.4)--node[above,font=\scriptsize]{剥去首部}(15.1,.4)--(15.1,2);
+\foreach \x/\seq/\k in{3.3/{14,13,12,11,H}/5,7.1/{10,9,8,H}/4,10.6/{7,6,H}/3}{
+\foreach \t[count=\j] in \seq{
+\def\hdr{H}\ifx\t\hdr\fill[CNLight]({\x+.43*(\j-1)},.9)rectangle++(.43,.5);\fi
+\draw[CNBlue]({\x+.43*(\j-1)},.9)rectangle++(.43,.5);\node[font=\scriptsize]at({\x+.43*(\j-.5)},1.15){\t};}
+\pgfmathsetmacro{\endx}{\x+.43*(\k)}\draw[CNBlue,->]({\endx},1.15)--++(.35,0);}
+\node[above,font=\scriptsize]at(10.1,1.54){发送TCP报文段};
+\node[below,font=\scriptsize]at(7.95,-.02){TCP连接像一条管道，把字节流可靠地按序传送到目的进程};
+\end{tikzpicture}

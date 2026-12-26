@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,font=\fontsize{7.1bp}{8.4bp}\selectfont,line width=.4pt]
+\draw[CNBlue,thick] (24,49)--(24,31); \draw[->,CNBlue] (26,45)--(26,36);
+\draw[fill=CNLight,draw=CNBlue] (25,43) rectangle(27,47);
+\node[draw=CNBlue,anchor=west] (dest) at(31,47){目的地址$=128.1.24.1$};
+\draw[->,CNBlue] (dest.west)--(27,44);
+\node[ellipse,draw=CNDark,fill=CNNode,inner sep=.8mm] (r) at(24,31){$\leftrightarrows$};\node[above left] at(21,32){R};
+\draw[CNBlue,thick] (r.west)--(11,32.5); \node at(8,33){$\cdots$};
+\fill[CNLight!30] (62,23) ellipse(15.5 and 19.5);
+\draw[CNBlue,dashed] (62,23) ellipse(15.5 and 19.5);
+\node at(64,44){公司A}; \draw[CNBlue,fill=white] (62,32) ellipse(11 and 6.5);
+\node[align=center] at(62,32){部门A$_1$\\128.1.24.0/24};
+\draw[CNBlue,fill=CNLight!55] (62,16) ellipse(11 and 9);
+\node[align=center] at(62,16){部门A$_2$\\128.1.25.0/24\\128.1.26.0/24\\128.1.27.0/24};
+\draw[CNBlue,thick] (r.east)--(51,32); \draw[CNBlue,thick] (r.south east)--(52,20);
+\node at(29.5,33.5){1};\node at(29.8,29){0};
+\fill[CNLight] (24,29)--(2,23)--(41,23)--cycle;
+\node[anchor=north,inner sep=0] at(22,23){\arrayrulecolor{CNBlue}\setlength{\tabcolsep}{1mm}\begin{tabular}{|c|c|}\hline 前缀匹配&下一跳\\\hline 128.1.24.0/22&直接，接口0\\128.1.24.0/24&直接，接口1\\$\cdots$&$\cdots$\\\hline\end{tabular}};
+\node at(22,3){路由器R的部分转发表};
+\node[align=left] (prefix) at(103,43){公司A的网络前缀\\128.1.24.0/22（含4个/24前缀）};
+\draw[->,CNBlue] (prefix.west)--(74,35);\draw[-Stealth,very thick,CNNode] (91,39)--(91,29);
+\node[anchor=north,inner sep=0pt] (set) at(91,28.5){\arrayrulecolor{CNBlue}\begin{tabular}{|c|}\hline 128.1.24.0/24\\\hline\rowcolor{CNLight}128.1.25.0/24\\\rowcolor{CNLight}128.1.26.0/24\\\rowcolor{CNLight}128.1.27.0/24\\\hline\end{tabular}};
+\node[draw=CNBlue] (a1) at(123,32){128.1.24.0/24}; \node[above=0pt of a1]{部门A$_1$}; \node[below=0pt of a1]{含地址128.1.24.1};
+\node[draw=CNBlue,fill=CNLight] (a2) at(123,12){128.1.24.0/22}; \node[above=0pt of a2]{部门A$_2$}; \node[below=0pt of a2]{不含地址128.1.24.1};
+\draw[->,CNBlue,thick] (100,26)--(a1.west);
+\draw[->,CNBlue,thick] (101,20)--(a2.west) node[pos=.45,above]{聚合};
+\end{tikzpicture}

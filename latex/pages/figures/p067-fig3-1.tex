@@ -1,0 +1,26 @@
+\begin{center}\begin{tikzpicture}[font=\scriptsize,x=.93cm,y=.65cm,>=Stealth,node distance=.4cm]
+\tikzset{cloudnet/.style={draw=CNBlue,fill=CNLight,cloud,cloud puffs=8,cloud puff arc=105,aspect=1.7,inner sep=1pt,minimum width=1.5cm,align=center},router/.style={draw=CNBlue,fill=CNNode,cylinder,shape border rotate=90,aspect=.3,minimum width=.63cm,minimum height=.38cm,inner sep=1pt}}
+\node[draw=CNBlue,fill=CNLight,minimum width=.7cm,minimum height=.45cm](h1) at (0,0){H$_1$};
+\node[above] at (h1.north){主机H$_1$};
+\node[cloudnet,dashed,fill=white](c1) at (1.35,0){光纤\\接入网};
+\node[router](r1) at (2.65,0){}; \node[above] at (r1.north){路由器R$_1$};
+\node[cloudnet](c2) at (4,0){局域网};
+\node[router](r2) at (5.4,0){};\node[above] at (r2.north){路由器R$_2$};
+\node[cloudnet,fill=white](c3) at (6.75,0){广域网};
+\node[router](r3) at (8.1,0){};\node[above] at (r3.north){路由器R$_3$};
+\node[cloudnet](c4) at (9.45,0){局域网};
+\node[draw=CNBlue,fill=CNLight,minimum width=.7cm,minimum height=.45cm](h2) at (10.8,0){H$_2$};
+\node[above] at (h2.north){主机H$_2$};
+\foreach \a/\b in {h1/c1,c1/r1,r1/c2,c2/r2,r2/c3,c3/r3,r3/c4,c4/h2}{\draw[CNBlue,thick,->](\a)--(\b);}
+\node at (5.4,-.95){（a）主机H$_1$向H$_2$发送数据};
+\begin{scope}[shift={(0,-4.25)}]
+\foreach \x/\s/\N in {0/H$_1$/5,2.7/R$_1$/3,5.4/R$_2$/3,8.1/R$_3$/3,10.8/H$_2$/5}{
+\foreach \r/\lab in {0/物理层,1/链路层,2/网络层,3/运输层,4/应用层}{\ifnum\r<\N
+\draw[CNBlue,fill=white] (\x-.82,\r*.54) rectangle (\x+.82,\r*.54+.54);
+\node at (\x,\r*.54+.27){\lab};\fi}
+\node[above] at (\x,\N*.54){\s};}
+\draw[CNNode,line width=1.7pt,->] (.69,2.55)--(.69,.1)--(2.7-.69,.1)--(2.7-.69,1.56)--(2.7+.69,1.56)--(2.7+.69,.1)--(5.4-.69,.1)--(5.4-.69,1.56)--(5.4+.69,1.56)--(5.4+.69,.1)--(8.1-.69,.1)--(8.1-.69,1.56)--(8.1+.69,1.56)--(8.1+.69,.1)--(10.11,.1)--(10.11,2.55);
+\foreach \x in {2.7,5.4,8.1}{\draw[CNNode,line width=1.2pt,->] (\x-.69,.55)--(\x-.69,1.31);\draw[CNNode,line width=1.2pt,->](\x-.51,1.56)--(\x+.47,1.56);\draw[CNNode,line width=1.2pt,->](\x+.69,1.31)--(\x+.69,.55);}
+\node at (5.4,-.4){（b）从层次上看数据的流动};
+\end{scope}
+\end{tikzpicture}\end{center}

@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=8mm,y=7mm,font=\small]
+\filldraw[fill=CNLight,draw=CNDark,dashed,rounded corners=9mm] (1.5,-3.25) rectangle (12,3.25);
+\node[above]at(6.75,3.25){网络145.13.0.0/16};
+\foreach \i/\x/\y/\a in {1/4.15/1.85/0,2/9.35/1.65/64,3/9.35/-1.7/128,4/4.15/-1.65/192}{
+\filldraw[fill=white,draw=CNDark,dashed,rounded corners=8mm](\x-2.1,\y-1.12)rectangle(\x+2.1,\y+1.12);
+\draw[CNBlue,thick](\x-1.6,\y)--(\x+1.6,\y);
+\ifnum\i<3 \draw[CNBlue](\x-.95,\y)--(\x-.95,\y+.44);\node[draw=CNBlue,fill=CNLight,above,minimum width=4mm,minimum height=3mm,inner sep=1pt]at(\x-.95,\y+.44){};\node[anchor=west]at(\x-.6,\y+.72){145.13.\a.1};\node at(\x+.75,\y+.25){$\cdots$};\ifnum\i=2 \node[below,fill=white,inner xsep=1pt,font=\footnotesize]at(\x-.12,\y){$\mathrm N_\i$ 145.13.\a.0/18};\else \node[below]at(\x,\y){$\mathrm N_\i$ 145.13.\a.0/18};\fi
+\else
+\draw[CNBlue](\x-.95,\y)--(\x-.95,\y-.44);\node[draw=CNBlue,fill=CNLight,below,minimum width=4mm,minimum height=3mm,inner sep=1pt]at(\x-.95,\y-.44){};\node[anchor=west]at(\x-.6,\y-.73){145.13.\a.1};\node at(\x+.65,\y-.23){$\cdots$};\node[above]at(\x,\y){$\mathrm N_\i$ 145.13.\a.0/18};\fi}
+\node[ellipse,fill=CNNode,draw=CNDark,text=white,minimum width=8mm,minimum height=5mm,label=above:R](r)at(1.36,0){$\times$};
+\node[draw=CNDark,cloud,cloud puffs=10,aspect=1.5](wan)at(-1.85,0){互联网};
+\draw[CNBlue,thick](wan)--node[above]{m4}(r);
+\draw[CNBlue,thick](r.50)--(1.55,.85)--node[above]{m0}(2.55,.85)--(2.55,1.85);
+\draw[CNBlue,thick](r.15)--node[above,pos=.08]{m1}(10.94,.15)--(10.94,1.65);
+\draw[CNBlue,thick](r.-15)--node[below,pos=.08]{m2}(7.75,-.2)--(7.75,-1.7);
+\draw[CNBlue,thick](r.-50)--(1.55,-.85)--(2.55,-.85)--(2.55,-1.65);
+\node[anchor=east]at(1.33,-1.18){m3};\end{tikzpicture}

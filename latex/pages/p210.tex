@@ -1,0 +1,28 @@
+\CNPage{210}
+\begingroup\fontsize{10.3bp}{13.65bp}\selectfont
+\setlength{\abovedisplayskip}{3bp}\setlength{\belowdisplayskip}{3bp}
+\setlength{\abovedisplayshortskip}{2bp}\setlength{\belowdisplayshortskip}{2bp}
+\CNSubsection{5.7.2}{超时重传时间的选择}
+前面已经讲到，TCP的发送方在规定的时间内没有收到确认就要重传已发送的报文段。这种重传的概念是很简单的，但重传时间的选择却是TCP最复杂的问题之一[RFC 6298，建议标准]。
+
+由于TCP的下层是互联网环境，发送的报文段可能只经过一个高速率的局域网，也可能经过多个低速率的网络，并且每个IP数据报所选择的路由还可能不同。如果把超时重传时间设置得太短，就会引起很多报文段的不必要的重传，使网络负荷增大。但若把超时重传时间设置得过长，则又会使网络的空闲时间增多，降低了传输效率。
+
+那么，传输层的超时计时器的超时重传时间究竟应设置为多大呢？
+
+TCP采用了一种自适应算法，它记录一个报文段发出的时间，以及收到相应的确认的时间。这两个时间之差就是\CNBlueText{报文段的往返时间RTT}。TCP使用\CNBlueText{加权平均往返时间$\mathrm{RTT}_{\mathrm S}$}（又称为\CNBlueText{平滑的往返时间}，S表示Smoothed。加权平均使得出的结果更加平滑）。每当第一次测量到RTT样本时，$\mathrm{RTT}_{\mathrm S}$值就取为所测量到的RTT样本值。但以后每测量到一个新的RTT样本，就按下式重新计算一次$\mathrm{RTT}_{\mathrm S}$：
+\begin{equation}\text{新的 }\mathrm{RTT}_{\mathrm S}=(1-\alpha)\times(\text{旧的 }\mathrm{RTT}_{\mathrm S})+\alpha\times(\text{新的 RTT 样本})\tag{5-4}\end{equation}
+在式(5-4)中，$0\leq\alpha<1$。若$\alpha$很接近于零，表示新的$\mathrm{RTT}_{\mathrm S}$值和旧的$\mathrm{RTT}_{\mathrm S}$值相比变化不大，而对新的RTT样本影响很小（RTT值更新较慢）。若$\alpha$接近于1，则表示新的$\mathrm{RTT}_{\mathrm S}$值受新的RTT样本的影响较大（RTT值更新较快）。建议标准RFC 6298推荐的$\alpha$值为$\dfrac18$，即0.125。这样得出的加权平均往返时间$\mathrm{RTT}_{\mathrm S}$比测量出的RTT值更加平滑。
+
+显然，超时计时器设置的\CNBlueText{超时重传时间 RTO (Retransmission Time-Out)}应略大于上面得出的加权平均往返时间$\mathrm{RTT}_{\mathrm S}$。RFC 6298建议在一开始还没有测量RTT时，将超时重传时间RTO的初始值设定为1 s。以后就使用下式计算RTO：
+\begin{equation}\mathrm{RTO}=\mathrm{RTT}_{\mathrm S}+4\times\mathrm{RTT}_{\mathrm D}\tag{5-5}\end{equation}
+这里$\mathrm{RTT}_{\mathrm D}$是RTT的\CNBlueText{偏差}的加权平均值，它与$\mathrm{RTT}_{\mathrm S}$和新的RTT样本之差有关。
+
+RFC 6298建议在第一次测量RTT时，$\mathrm{RTT}_{\mathrm D}$值取为测量到的RTT样本值的一半。这时的$\mathrm{RTT}_{\mathrm S}$就是测量到的RTT。因此这时的$\mathrm{RTO}=1.5\,\mathrm{RTT}$。
+
+在往后的测量中，就使用下式计算$\mathrm{RTT}_{\mathrm D}$：
+\begin{equation}\text{新的 }\mathrm{RTT}_{\mathrm D}=(1-\beta)\times(\text{旧的 }\mathrm{RTT}_{\mathrm D})+\beta\times\left|\text{旧的 }\mathrm{RTT}_{\mathrm S}-\text{新的 RTT 样本}\right|\tag{5-6}\end{equation}
+这里$\beta$是个小于1的系数，其推荐值是$\dfrac14$，即0.25。请注意：当我们获得一个新的RTT样本时，按式(5-4)和式(5-6)计算出新的$\mathrm{RTT}_{\mathrm S}$和新的$\mathrm{RTT}_{\mathrm D}$，再代入式(5-5)，即可算出新的RTO。但是，在计算式(5-6)时，$\mathrm{RTT}_{\mathrm S}$值要用更新前的，即旧的值。
+
+由于TCP采用了重传机制，这就使得RTT的测量值不容易反映网络的真实情况。为此，RFC 6298规定在计算RTO时必须执行Karn算法，即：在计算$\mathrm{RTT}_{\mathrm S}$时，只要报文段重传了，就不采用这次往返时间的测量样本。同时，TCP报文段每重传一次，就把超时重传时间RTO加倍。当不再发生报文段重传时，才根据上面给出的式(5-5)计算超时重传时间。实践证明，这种策略较为合理。
+\CNSubsection{5.7.3}{选择性确认SACK}
+前面曾提到，若收到未按序到达的报文段，那么能否设法只传送缺失的数据而不重传已经正确到达的数据？答案是可以的。\CNBlueText{选择性确认 SACK (Selective ACK)}[RFC 2018, 2883，建议标\par\endgroup

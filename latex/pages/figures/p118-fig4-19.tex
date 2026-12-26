@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,font=\fontsize{6.7bp}{8.2bp}\selectfont,semithick]
+\tikzset{cell/.style={draw=CNBlue,fill=CNLight!50,line width=.35pt}}
+\draw[cell] (45,37) rectangle(110,42);
+\foreach \x in {55,76,97} \draw[CNBlue] (\x,37)--(\x,42);
+\node at (50,39.5){首部}; \node at (65.5,39.5){1480字节}; \node at (86.5,39.5){1480字节}; \node at (103.5,39.5){840字节};
+\node[anchor=east] at(45,39.5){需要分片的数据报};
+\draw[|<->|,CNBlue] (45,44)--(55,44) node[midway,above,text=black]{20字节};
+\draw[|<->|,CNBlue] (55,44)--(110,44) node[midway,above,text=black]{数据部分共3800字节};
+\foreach \x/\t in {55/{字节\underline{0}},76/{\underline{1480}},97/{\underline{2960}},110/{3799}} {
+ \draw[->,CNBlue] (\x,35)--(\x,37); \node[below] at(\x,35){\t};}
+\foreach \x/\n/\d/\tot/\mf/\off in {18/1/1480/1500/1/{0/8=0},61/2/1480/1500/1/{1480/8=185},104/3/840/860/0/{2960/8=370}}{
+ \draw[cell] (\x,24) rectangle ++(33,5); \draw[CNBlue] (\x+11,24)--++(0,5);
+ \node at(\x+5.5,26.5){首部\n};\node at(\x+22,26.5){\d\ 字节};
+ \fill[CNLight] (\x+5.5,24)--(\x-1,21.5)--(\x+27,21.5)--cycle;
+ \node[draw=CNBlue,inner xsep=1.3mm,inner ysep=0.6mm,anchor=north,align=left] at(\x+13,21.5){总长度$=\tot$字节\\标识$=12345$\\MF$=\mf$, DF$=0$\\片偏移$=\off$};}
+\node[align=right,anchor=east] at(18,26.5){拆成3个\\数据报片};
+\foreach \a/\b in {55/29,76/51,76/72,97/94,97/115,110/137}
+ \draw[dashed,-{Stealth[length=1.2mm]},CNBlue] (\a,37)--(\b,29);
+% Arrows denote which chunk moves into which fragment, distinct from edge guides.
+\foreach \sx/\tx in {65.5/59.8,86.5/83.5,103.5/107.0}
+ \draw[-{Stealth[length=2.3mm,width=2.0mm]},CNBlue,line width=1.08mm,line cap=round]
+   (\sx,36.45)--(\tx,33.75);
+\end{tikzpicture}

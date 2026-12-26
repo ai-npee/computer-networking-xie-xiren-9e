@@ -1,0 +1,19 @@
+\CNPage{271}
+\par\textcolor{CNBlue}{\textbullet}\enspace \CNBlueText{1xx}\quad 临时性响应，表示呼叫建立过程中的临时状态。
+\par\textcolor{CNBlue}{\textbullet}\enspace \CNBlueText{2xx}\quad 成功响应，表示呼叫或其他操作成功。
+\par\textcolor{CNBlue}{\textbullet}\enspace \CNBlueText{3xx}\quad 重定向响应，表示呼叫需要重定向到其他地址。
+\par\textcolor{CNBlue}{\textbullet}\enspace \CNBlueText{4xx}\quad 客户端错误，表示客户端请求错误或无法处理。
+\par\textcolor{CNBlue}{\textbullet}\enspace \CNBlueText{5xx}\quad 服务器错误，表示服务器内部错误或无法处理请求。
+\par\textcolor{CNBlue}{\textbullet}\enspace \CNBlueText{6xx}\quad 全局错误，表示全局范围内的错误。
+\par 一次SIP会话分为三个阶段：建立会话、通信和终止会话。\CNFigRef{6-16}给出了简单的SIP会话例子。在建立会话和终止会话阶段，通信双方使用各自的用户代理UA来收发各种SIP信令报文；而在中间的通信阶段，需要使用RTP/RTCP对实时话音分组进行传送和控制。
+\par\noindent{\centering\resizebox{.82\linewidth}{!}{\input{pages/figures/p282-fig6-16}}\par}
+\CNFigCaption{6-16}{一个简单的 SIP 会话例子}
+在\CNFigRef{6-16}中，各种报文的交互关系都很清楚，不需要详细解释，这里只重点讲解几点。
+
+主叫方和被叫方都有与其相关联的代理服务器，负责帮助用户发送或接收各种报文。在SIP网络中的代理服务器或用户代理只要正确收到了INVITE请求报文，并验证了INVITE报文是合法的，就要发回响应“100 Trying”，表示确认收到INVITE报文并正在处理此请求。
+
+被叫方的用户代理UA在收到INVITE报文后，在向其代理服务器发送确认“100 Trying”的同时，把收到的报文中的SDP描述的媒体格式与自己拥有的相比较。如果有可用的共同媒体格式，就向被叫方振铃，同时向其代理服务器发送响应“180 Ringing”，表示正在振铃。当主叫方的用户代理收到响应“180 Ringing”后，就知道被叫方的电话正在振铃。
+
+若被叫方摘机，则表示接受呼叫，其用户代理UA就向代理服务器发送响应“200 OK”。假设主叫方希望进行视频会话，但被叫方的硬件设备只能支持音频会话。在这种情况下，被叫方的用户代理在发送“200 OK”报文的主体时，就在其SDP的媒体描述中给出只能进行音频通话。当主叫方收到“200 OK”时，知道现在被叫方已摘机，同意进行音频会话。
+
+至此，代理服务器的任务均已完成，这时主叫方必须发送ACK报文作为确认（这和建立TCP连接的三报文握手过程相似），但这时ACK报文已不需要再经过代理服务器。现在会话建立已完成，双方可以直接通话了。\CNFigRef{6-16}中建立会话过程的6个细线箭头都是状态码为1xx

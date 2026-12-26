@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=.76cm,y=.67cm,font=\small,>=Stealth]
+\draw[CNBlue,<->](0,3.1)--node[fill=white]{802.1Q 帧}(15.5,3.1);
+\draw[CNBlue,thick](0,1.9)rectangle(15.5,2.7);
+\filldraw[CNBlue,fill=CNLight](4.6,1.9)rectangle(6.85,2.7);
+\foreach \x in {2.3,4.6,6.85,9.1,13.9}\draw[CNBlue](\x,1.9)--(\x,2.7);
+\foreach \x/\s in {1.15/目的地址,3.45/源地址,5.725/VLAN 标签,7.975/类型,11.5/数据,14.7/FCS}\node at(\x,2.3){\s};
+\node[align=center,left]at(-.1,2.3){以太网\\MAC 帧};
+\fill[CNLight](4.6,1.9)--(6.85,1.9)--(15.5,.8)--(0,.8)--cycle;
+\draw[CNBlue,thick](0,-.7)rectangle(15.5,.8);
+\draw[CNBlue](0,.05)--(15.5,.05)(7.75,-.7)--(7.75,.8);
+\node at(3.875,.42){标签协议标识符 TPID};\node at(11.7,.42){标签控制信息};
+\foreach \i/\b in {0/1,1/0,2/0,3/0,4/0,5/0,6/0,7/1,8/0,9/0,10/0,11/0,12/0,13/0,14/0,15/0}
+\node[inner sep=0pt]at({(\i+.5)*7.75/16},-.32){\b};
+\foreach \x in {9.2,9.7}\draw[CNBlue](\x,-.7)--(\x,.05);
+\node at(8.47,-.32){PCP};\node at(12.6,-.32){VLAN 标识符 VID};
+\node[font=\scriptsize,fill=white] at(9.45,.42){DEI};\draw[CNBlue,->](9.45,.16)--(9.45,-.58);
+\foreach \x/\t in {.2/0,7.5/15,7.96/16,8.94/18,9.46/19,9.98/20,15.3/31}\node[below,font=\scriptsize,inner sep=1pt]at(\x,-.7){\t};
+\node[left]at(0,-.95){位};
+\end{tikzpicture}

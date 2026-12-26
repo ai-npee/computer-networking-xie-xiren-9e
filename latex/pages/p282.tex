@@ -1,0 +1,23 @@
+\CNPage{282}
+SNMP 使用无连接的 UDP，因此在网络上传送 SNMP 报文的开销较小。但 UDP 是不保证可靠交付的。这里还要指出，SNMP 使用 UDP 的方法有些特殊。在运行代理程序的服务器端用周知端口 161 来接收 Get 或 Set 报文，发送响应报文（与周知端口通信的客户端使用临时端口），但运行管理程序的客户端则使用周知端口 162 来接收来自各代理的 Trap 报文。
+
+SNMP 现在共定义了如\CNLink{cn.tab.6-9}{表 6-9} 所示的 8 种类型的协议数据单元[RFC 3416, STD62]，PDU 编号为 4 的已经废弃了。在 PDU 编号后面是对应的 T 字段值（以十六进制形式表示）。
+\CNTabCaption{6-9}{SNMP 定义的协议数据单元类型}
+{\centering\fontsize{8bp}{9.8bp}\selectfont\setlength{\tabcolsep}{3bp}\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{|p{.185\linewidth}|p{.16\linewidth}|p{.59\linewidth}|}\hline
+\rowcolor{CNLight}\multicolumn{1}{|c|}{PDU 编号（T 字段）}&\multicolumn{1}{c|}{PDU 名称}&\multicolumn{1}{c|}{用途}\\\hline
+0 (A0)&GetRequest&管理者从代理读取一个或一组变量的值\\\hline
+1 (A1)&GetNextRequest&管理者从代理读取 MIB 树上的下一个变量的值（即使不知道此变量名也行）。此操作可反复进行，特别是按顺序一一读取列表中的值很方便\\\hline
+2 (A2)&Response&代理向管理者或管理者向管理者发送对 5 种 Request 报文的响应，并提供差错码、差错状态等信息\\\hline
+3 (A3)&SetRequest&管理者对代理的一个或多个 MIB 变量的值进行设置\\\hline
+5 (A5)&GetBulkRequest&管理者从代理读取大数据块的值（如大的列表中的值）\\\hline
+6 (A6)&InformRequest&管理者从另一远程管理者读取该管理者控制的代理中的变量值\\\hline
+7 (A7)&SNMPv2Trap&代理向管理者报告代理中发生的异常事件\\\hline
+8 (A8)&Report&在管理者之间报告某些类型的差错，目前尚未定义，极少使用\\\hline
+\end{tabular}\par}\smallskip
+和大多数 TCP/IP 协议不一样，SNMP 报文没有固定的字段。相反，它们使用标准 ASN.1 编码。因此，SNMP 报文用人工进行编码和理解时都比较困难。为此，\CNLink{cn.fig.6-21}{图 6-21} 给出了 SNMPv1 的报文格式。可以看出，一个 SNMP 报文共由 4 个部分组成，即\CNBlueText{版本、首部、安全参数}和 SNMP 报文的\CNBlueText{数据部分}。目前最新版本是版本 3。首部包括报文标识(message identification)、最大报文长度、报文标志(message flag)。报文标志占 1 字节，其中的每一位定义安全类型或其他信息。安全参数用来产生报文摘要（见 \CNLink{cn.s.7.3.1}{7.3.1 节}）。
+\input{pages/figures/f6-21.tex}
+\CNFigCaption{6-21}{SNMP 的报文格式}
+从\CNLink{cn.fig.6-21}{图 6-21} 可看出，在 SNMP PDU 前面还有两个有关加密信息的字段。这是当数据部分需要加密时才使用的两个字段。与网络管理直接相关的是后面的 SNMP PDU 部分。\CNLink{cn.tab.6-9}{表 6-9} 给出的前四种 PDU 的格式都是相同的，即由 \CNBlueText{PDU 类型、请求 ID、差错状态、差错索引}以及\CNBlueText{变量绑定}这几个字段组成。PDU 的各种类型以及类型的编号和 T 字段的编码已在\CNLink{cn.tab.6-9}{表 6-9} 中给出。下面简单介绍一下其他字段的作用。
+
+(1) \CNBlueText{请求 ID (request ID)}\quad 由管理进程设置的 4 字节整数值。代理进程在发送响应报文时也要返回此请求 ID。由于管理进程可同时向许多代理发出请求读取变量值的报文，因此设置了

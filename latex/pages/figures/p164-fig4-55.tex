@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=.91cm,y=.75cm,draw=CNBlue,font=\fontsize{8bp}{10bp}\selectfont,>=stealth]
+\draw[fill=CNLight] (0,0)rectangle(10.65,2.43);\node[above]at(5.32,2.43){输入端口的处理};
+\node[align=center]at(-.65,1.2){从\\线\\路\\接\\收\\分\\组};
+\node[draw,fill=white,minimum width=1.9cm,minimum height=.7cm] (p) at(1.80,1.12){物理层处理};
+\node[draw,fill=white,align=center,minimum width=1.9cm,minimum height=1.08cm] (l)at(4.8,1.12){数据链路层\\处理};
+\draw[fill=white] (6.95,.32)rectangle(10.02,2.17);
+\node at(8.48,1.96){网络层处理};\node at(8.48,1.61){分组排队};\node at(8.48,.53){查表和转发};
+\draw (7.45,.78)--(9.65,.78)--(9.65,1.40)--(7.45,1.40);
+\foreach \x in{8.15,8.40,8.65,8.90,9.15,9.40}{\draw(\x,.78)--(\x,1.40);}
+\draw[->,thick](-.32,1.09)--(p.west);\draw[->,thick](p.east)--(l.west);\draw[->,thick](l.east)--(7.95,1.09);\draw[->,thick](9.65,1.09)--(11.36,1.09);
+\draw[CNBlue,very thick](11.36,-.18)--(11.36,2.58);\node[align=center]at(11.72,1.09){交\\换\\结\\构};
+\end{tikzpicture}

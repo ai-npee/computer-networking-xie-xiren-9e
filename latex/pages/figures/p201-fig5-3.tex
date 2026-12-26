@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=8mm,y=5mm,font=\small,>=Stealth]
+\fill[CNNode] (2.4,2.9)rectangle(9,3.4);\fill[CNNode](.8,1.35)rectangle(9,1.93);
+\draw[CNBlue,thick](2.4,3.4)rectangle(9,4.25);\node at(5.7,3.82){应用层报文};\node[right]at(9,3.82){应用层};
+\draw[CNBlue,thick](.8,1.93)rectangle(9,2.9);\draw[CNBlue,thick](2.4,1.93)--(2.4,2.9);\node at(1.6,2.4){UDP首部};\node at(5.7,2.4){UDP用户数据报的数据部分};\node[right]at(9,2.4){传输层};
+\draw[CNBlue,thick](-.8,.35)rectangle(9,1.35);\draw[CNBlue,thick](.8,.35)--(.8,1.35);\node at(0,.85){IP首部};\node at(4.9,.85){IP数据报的数据部分};\node[right]at(9,.85){IP层};
+\foreach \x/\a/\b in{5.7/3.39/2.91,3.8/1.92/1.36}\draw[white,line width=.65mm,-{Stealth[length=1.35mm,width=1.4mm]}](\x,\a)--(\x,\b);
+\draw[CNBlue,thick,->](-.8,.85)--(-1.7,.85);
+\end{tikzpicture}

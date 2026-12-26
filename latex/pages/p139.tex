@@ -1,0 +1,40 @@
+\CNPage{139}
+\providecommand{\CNnetfourbadge}[1]{\tikz[baseline=(m.base)]\node[circle,fill=CNBlue,text=white,inner sep=.12ex,font=\bfseries\scriptsize](m){#1};}
+若路由表中的下一跳路由器仍是$\mathrm R_x$，则把收到的距离$d$加1后，更新原路由表中的距离（这表明应以网络的最新状态为准，距离可能增大、减小或不变）。
+
+否则（即这个项目是：目的网络是Net，但下一跳路由器不是$\mathrm R_x$）：
+
+\hspace*{2em}若距离$d$加1后，小于路由表中的距离，则进行更新（说明有更短的路径），
+
+\hspace*{2em}否则什么也不做。
+
+(3) 若3分钟还没有收到相邻路由器的更新路由表，则把此相邻路由器记为不可达的路由器，即把距离置为16（距离为16表示不可达）。
+
+(4) 返回。
+
+上面给出的RIP路由算法的基础是Bellman-Ford算法（或Ford-Fulkerson算法）。这种算法的要点是：
+
+设X是节点A到B的最短路径上的一个节点。若把路径$\mathrm A\to\mathrm B$拆成两段路径$\mathrm A\to\mathrm X$和$\mathrm X\to\mathrm B$，则每一段路径$\mathrm A\to\mathrm X$和$\mathrm X\to\mathrm B$也都分别是A到X和X到B的最短路径。
+
+这里我们要说明一下\CNBlueText{路径(path)与路由(route)}的区别。
+
+路径是互联网中的一串节点和链路，是分组所通过的路线。路由器在“计算”路由表时需要寻找最佳路径。路径的例子：$\mathrm A\to\mathrm B\to\mathrm C\to\mathrm D$。
+
+路由是路由器在转发分组时需要查找的一个条目，是“如何把分组转发到下一个节点”的具体指令。路由的例子：要到达D，下一跳是B。
+
+通常“最佳路径”和“最佳路由”指向同一个选择结果，常可互换使用，但侧重不同。路径强调路线本身，而路由强调路由器中的转发表项。
+
+下面通过一个简单例子说明路由表的更新过程。假定路由器$\mathrm R_6$有\CNFigRef{4-39}(a)所示的路由表。现在收到相邻路由器$\mathrm R_4$发来的共3条路由更新信息，如\CNFigRef{4-39}(b)所示。
+
+{\centering\input{pages/figures/p150-fig4-39.tex}\par}
+\CNFigCaption{4-39}{路由器$\mathrm R_6$的路由表的更新过程}
+
+$\mathrm R_6$先检查第1条路由更新信息\CNnetfourbadge{1}。$\mathrm R_6$的路由表中原来没有到$\mathrm{Net}_1$的路由，因此要添加上路由信息\CNnetfourbadge{1}，但距离要加1，变成4，同时以$\mathrm R_6$为起点的下一跳路由器应为$\mathrm R_4$。
+
+$\mathrm R_6$接着检查第2条路由更新信息\CNnetfourbadge{2}。$\mathrm R_6$的路由表中已经有到$\mathrm{Net}_2$的路由，下一跳也是$\mathrm R_4$，所以应更新到最新的路由。但距离要加1，变成5，同时下一跳仍为$\mathrm R_4$。
+
+$\mathrm R_6$最后检查第3条路由更新信息\CNnetfourbadge{3}。此路由经过$\mathrm R_4$到$\mathrm{Net}_3$距离是2（$\mathrm R_4$到$\mathrm{Net}_3$的距离是1，所以$\mathrm R_6$到$\mathrm{Net}_3$的距离是2）。原路由经过$\mathrm R_5$到$\mathrm{Net}_3$的距离是4。要采用更短的路由。
+
+这样，得出$\mathrm R_6$更新后的路由表（\CNFigRef{4-39}(c)）。
+
+协议RIP让一个自治系统中的所有路由器都和自己的相邻路由器定期交换路由信息，并不断更新其路由表，使得从\CNBlueText{每一台路由器到每一个目的网络的路由都是最短的}（即跳数最少）。这里还应注意：虽然所有的路由器最终都拥有了整个自治系统的全局路由信息，但由于每一台路由器的位置不同，因此它们的路由表也应当是不同的。

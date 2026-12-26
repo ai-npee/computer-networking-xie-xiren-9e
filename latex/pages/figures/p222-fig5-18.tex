@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=8mm,y=5.6mm,>=Stealth,font=\small]
+\foreach \a/\b/\n/\s/\z in {0/4.1/1/1/1000,5.77/9.55/2/1501/3000,11.20/16.6/3/3501/4500}{\draw[fill=CNLight,draw=CNBlue](\a,0) rectangle(\b,.90);\node[above]at({(\a+\b)/2},.9){第\n 个字节块};\node[right]at(\a,.45){\s};\node at({(\a+\b)/2},.45){$\cdots$};\node[left]at(\b,.45){\z};}
+\node[left,align=center,font=\scriptsize]at(-.10,.45){已收到的\\3个字节块};
+\foreach \a/\b in {4.15/5.70,9.62/11.12}{\draw[dashed,thick,CNBlue](\a,0)rectangle(\b,.90);\node at({(\a+\b)/2},.45){$\bullet\,\bullet\,\bullet$};\draw[CNBlue,<-]({(\a+\b)/2},.67)--({(\a+\b)/2},1.92);\node[draw=CNBlue,rounded corners=4pt,above,font=\scriptsize]at({(\a+\b)/2},1.92){未收到的字节块};}
+\foreach \x/\t in{4.12/{确认号$=1001$},5.77/{$L_1=1501$},9.56/{$R_1=3001$},11.20/{$L_2=3501$},16.62/{$R_2=4501$}}{\draw[CNBlue,<-](\x,-.03)--(\x,-.69);}
+\node[below left,font=\scriptsize]at(4.65,-.66){确认号$=1001$};\node[below,font=\scriptsize]at(5.94,-.66){$L_1=1501$};\node[below left,font=\scriptsize]at(9.82,-.66){$R_1=3001$};\node[below right,font=\scriptsize]at(10.90,-.66){$L_2=3501$};\node[below left,font=\scriptsize]at(16.83,-.66){$R_2=4501$};
+\foreach \a/\b/\k in{5.78/9.56/1,11.2/16.61/2}{\draw[CNBlue,rounded corners=1pt](\a,-1.35)--(\a+.1,-1.50)--({(\a+\b)/2-.22},-1.50)--({(\a+\b)/2},-1.73)--({(\a+\b)/2+.22},-1.50)--(\b-.1,-1.50)--(\b,-1.35);\node[below,font=\scriptsize]at({(\a+\b)/2},-1.76){选择性确认$\mathrm{SACK}_{\k}$};}
+\end{tikzpicture}

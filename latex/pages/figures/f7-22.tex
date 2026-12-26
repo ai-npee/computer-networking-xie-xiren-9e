@@ -1,0 +1,16 @@
+\par{\centering\begin{tikzpicture}[x=8.4mm,y=5.2mm,font=\fontsize{7.2bp}{8bp}\selectfont,draw=CNBlue,r/.style={ellipse,fill=CNBlue!90,draw=CNBlue,text=white,inner sep=2.3pt},net/.style={draw=CNBlue,ellipse,minimum width=20mm,minimum height=11mm,inner sep=1pt}]
+\fill[CNLight!30](3.25,.23) rectangle(9.48,3.61);
+\draw (3.25,.23)rectangle(9.48,3.61) (3.25,3.61)--(3.61,4.01)--(9.83,4.01)--(9.48,3.61) (9.83,4.01)--(9.83,.62)--(9.48,.23);
+\draw[CNBlue,dashed,rounded corners=8pt,line width=1.15pt] (5.56,-.1) rectangle (13.48,4.73);
+\draw[CNBlue,dashed,line width=.8pt] (11.88,1.76) ellipse (1.48 and 1.57);
+\node[net] (I) at(1.2,1.85){互联网};\node at(1.2,3.26){不可信的网络};
+\node[net,fill=CNLight] (J) at(11.88,1.76){内部网络};\node at(11.88,2.84){可信的网络};
+\node[r](L)at(4.25,1.70){$\leftrightarrow$};\node[r](R)at(8.28,1.70){$\leftrightarrow$};
+\node[draw=CNBlue,fill=white,minimum size=6mm](G)at(6.37,1.85){G};
+\draw[line width=.7pt] (I.east)--(L.west) (R.east)--(J.west)
+(L.south)--(4.25,.86) (3.9,.86)--(6.15,.86)--(6.15,1.24)
+(R.south)--(8.28,.86) (8.56,.86)--(6.6,.86)--(6.6,1.24);
+\node[align=center] at(4.36,2.87){分组过滤\\路由器};\node[align=center] at(8.26,2.87){分组过滤\\路由器};
+\node at(6.45,2.94){应用网关};\node at(6.58,3.81){防火墙};\node at(4.59,.54){外局域网};\node at(7.62,.54){内局域网};
+\draw[->,>=latex] (5.29,4.32)--(3.44,4.32)node[left]{防火墙外面};\draw[->,>=latex](5.79,4.32)--(7.60,4.32)node[right]{防火墙里面};
+\end{tikzpicture}\par}\CNFigCaption{7-22}{防火墙在互连网络中的位置}

@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=.85cm,y=.64cm,font=\fontsize{7bp}{8bp}\selectfont,draw=CNBlue,>=stealth,box/.style={draw=CNBlue,fill=white,minimum width=7.5mm,minimum height=4mm},sym/.style={above,text=CNSectionBlue,inner sep=.1pt}]
+\foreach\row/\dir/\caps in {0/下行/发往特定ONU的数据,1/上行/特定ONU发来的数据}{
+\begin{scope}[yshift={-\row*27mm}]
+\node[box](olt)at(2.4,0){OLT};\node[box](split) at (5,0){$1\!:\!N$};
+\node[above] at(2.4,.22){头端};\ifnum\row=0\node[above] at(5,.22){光分路器};\fi
+\draw[thick] (.2,0)--(olt.west) (olt.east)--(split.west);
+\node[above] at (1.14,0){光纤干线};
+\node[rounded corners=2pt,draw,fill=white] (cap) at(2.22,1.61){\caps};\draw (cap.south)--(3.94,.39)--([xshift=-3pt]cap.south east);
+\ifnum\row=0
+\node[sym] at(3.75,0){$\bigstar\ \bullet\ \blacklozenge\ \to$};\draw[->](-.68,.24)--(.22,.24)node[midway,above]{\dir};\draw[->](4.52,.9)--(5.46,.9)node[midway,above]{\dir};
+\else
+\node[sym] at(3.75,0){$\leftarrow\ \bigstar\ \blacklozenge\ \bullet$};\draw[<-](-.68,.24)--(.22,.24)node[midway,above]{\dir};\draw[<-](4.52,.6)--(5.46,.6)node[midway,above]{\dir};
+\fi
+\foreach \i/\y/\s in {1/1.24/\bigstar,2/0/\blacklozenge,3/-1.38/\bullet}{
+\node[box](onu) at(8.6,\y){ONU};\draw(split.east)--(onu.west);\draw(onu.east)--(10.55,\y);
+\ifnum\row=0\node[sym] at(9.9,\y){$\s\ \longrightarrow$};
+\node[sym,rotate={\y*10}] at(6.78,\y*.5){$\bigstar\;\bullet\;\blacklozenge\;\to$};
+\else\node[sym] at(9.89,\y){$\longleftarrow\ \s$};\node[sym,rotate={\y*10}] at(6.76,\y*.5){$\longleftarrow\ \s$};\fi}
+\node at(8.6,-.69){$\vdots$};\end{scope}}
+\node at(8.6,1.72){光网络单元};
+\draw[<->](.0,2.11)--(8.16,2.11)node[midway,above]{光信号};\draw[->](9,2.11)--(10.55,2.11)node[midway,above]{电信号};
+\draw[rounded corners](1.95,-6.04)--(2.05,-6.17)--(7.95,-6.17)--(8.05,-6.04);
+\draw[rounded corners](8.16,-6.04)--(8.26,-6.17)--(10.32,-6.17)--(10.42,-6.04);
+\node[below] at(5,-6.17){光配线网 ODN};\node[below] at(9.28,-6.17){用户端};
+\end{tikzpicture}

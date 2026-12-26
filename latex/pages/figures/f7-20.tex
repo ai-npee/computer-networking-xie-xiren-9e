@@ -1,0 +1,13 @@
+\par{\centering\begin{tikzpicture}[x=7.3mm,y=5.65mm,font=\footnotesize,draw=CNBlue]
+\fill[CNLight] (0,2) rectangle (8,4);
+\draw (0,0) rectangle (8,5);\foreach \y in {1,2,3,4}{\draw(0,\y)--(8,\y);}
+\foreach \x in {2,4,6}{\draw(\x,4)--(\x,5);}
+\foreach \x/\t in {1/HTTP,3/SMTP,5/DNS,7/$\cdots$}{\node at(\x,4.5){\t};}
+\foreach \x in {2.5,5.5}{\draw(\x,3)--(\x,4);}
+\node[align=center,font=\scriptsize] at(1.25,3.5){TLS 更改密码\\[-2pt]规约协议};
+\node at(4,3.5){TLS 握手协议};\node at(6.75,3.5){TLS 告警协议};
+\node at(4,2.5){TLS 记录协议};\node at(4,1.5){TCP};\node at(4,.5){IP};
+\node[left] at(0,3.5){TLS 握手层};\node[left] at(0,2.5){TLS 记录层};
+\draw(8.08,2)--(8.17,2)--(8.17,5)--(8.08,5);
+\node[right] at(8.2,3.5){应用层};\node[right] at(8.2,1.5){传输层};\node[right] at(8.2,.5){网络层};
+\end{tikzpicture}\par}\CNFigCaption{7-20}{TLS 协议位于传输层和应用层之间}

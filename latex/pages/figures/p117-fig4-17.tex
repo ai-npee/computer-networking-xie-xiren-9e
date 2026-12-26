@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=.96cm,y=.68cm,font=\fontsize{8bp}{9.5bp}\selectfont,align=center]
+\tikzset{netw/.style={cloud,cloud puffs=10,cloud puff arc=119,draw=CNLight,fill=CNLight,minimum width=1.65cm,minimum height=.82cm,aspect=1.8,inner sep=2pt},rt/.style={ellipse,draw=CNBlue,fill=CNNode,minimum width=.76cm,minimum height=.35cm,inner sep=1pt},pc/.style={draw=CNBlue,fill=white,minimum width=.42cm,minimum height=.38cm,rounded corners=1pt}}
+\foreach \x/\i in {1/1,5.1/2,9.25/3}{\node[netw](n\i)at(\x,0){N$_{\i}$};}
+\foreach \x/\i in {3.05/1,7.18/2}{\node[rt,label=above:R$_{\i}$](r\i)at(\x,0){};\draw[white]($(r\i)+(-.32,-.10)$)--++(.64,.2)($(r\i)+(-.32,.10)$)--++(.64,-.2);}
+\foreach \a/\b in {n1/r1,r1/n2,n2/r2,r2/n3}{\draw[CNBlue,line width=.8bp](\a)--(\b)node[midway,circle,draw=CNBlue,fill=white,inner sep=0,minimum size=1.8mm]{};}
+\foreach \x/\y/\i in {.1/.85/1,.55/-.85/2,10.08/.85/3}{
+ \node[pc,label=left:H$_{\i}$](p)at(\x,\y){};\draw[CNBlue,fill=CNNode]($(p.south)+(-.27,0)$)rectangle++(.54,.14);}
+\end{tikzpicture}

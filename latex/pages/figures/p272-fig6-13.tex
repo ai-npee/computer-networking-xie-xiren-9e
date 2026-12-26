@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1cm,y=.82cm,>=Stealth,font=\fontsize{9bp}{11bp}\selectfont,unit/.style={draw=CNBlue,minimum width=1.4cm,minimum height=.52cm,inner sep=2pt},link/.style={CNBlue,<->}]
+\foreach \x/\id in {0/a,6.2/b}{
+\node[unit](u\id) at(\x,3){用户};
+\node[unit,fill=CNLight](m\id) at(\x,1.5){MIME};
+\node[unit](s\id) at(\x,0){SMTP};
+}
+\draw[link](ua)--node[right,text=black]{非 ASCII 码}(ma);
+\draw[link](ma)--node[right,text=black]{7 位 ASCII 码}(sa);
+\draw[link](ub)--node[left,text=black]{非 ASCII 码}(mb);
+\draw[link](mb)--node[left,text=black]{7 位 ASCII 码}(sb);
+\draw[link](sa)--node[above,text=black]{7 位 ASCII 码}(sb);
+\end{tikzpicture}

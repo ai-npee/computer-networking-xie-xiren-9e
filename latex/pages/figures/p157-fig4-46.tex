@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,line width=.4pt,font=\fontsize{7.2bp}{8.3bp}\selectfont]
+\foreach \k/\x in {0/0,1/55}{\begin{scope}[shift={(\x,0)}]
+\node[cloud,cloud puffs=10,cloud ignores aspect,aspect=2.6,draw=CNBlue,fill=CNLight!50,minimum width=35mm,minimum height=12mm] at(20,8){};
+\node at(18,16){AS};
+\ifnum\k=0\draw[CNBlue](4.5,8)--(25,13.6)--(35.5,8) (4.5,8)--(20.5,2.5);
+\else\draw[dashed,CNBlue](4.5,8)--(25,13.6)--(35.5,8)--(20.5,2.5)--cycle (4.5,8)--(35.5,8) (25,13.6)--(20.5,2.5);
+\node (i) at(7,16.2){iBGP};\node (j) at(35,16.2){iBGP};\foreach \xx/\yy in {11/7,14/10.2,16/5.7}{\draw[CNBlue,thin](i.south)--(\xx,\yy);}\foreach \xx/\yy in {22/8.8,26/8.6,30.5/6.5}{\draw[CNBlue,thin](j.south)--(\xx,\yy);}\fi
+\foreach \xx/\yy in {4.5/8,25/13.6,35.5/8,20.5/2.5}\node[ellipse,draw=CNBlue,fill=CNNode,text=white,inner sep=.4mm] at(\xx,\yy){$\leftrightarrows$};
+\ifnum\k=0\node at(20,-2.7){实线是路由器之间的物理连接};\else\node at(21,-2.7){虚线是路由器之间的iBGP连接};\fi
+\end{scope}}\end{tikzpicture}

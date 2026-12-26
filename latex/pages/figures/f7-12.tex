@@ -1,0 +1,10 @@
+\par{\centering\begin{tikzpicture}[x=1.02cm,y=.66cm,font=\fontsize{7}{8}\selectfont,frame/.style={draw=CNBlue,fill=white,inner sep=3pt},a/.style={draw=CNBlue,->,>=latex}]
+\node at (0,3.23){A};\node[align=center] at (4.6,3.24){密钥分发中心\\KDC};\node at (9.06,3.23){B};
+\draw[a](0,2.92)--(0,-.34)node[below]{$t$};\draw[a](4.6,2.92)--(4.6,.83);\draw[a](9.06,2.92)--(9.06,-.34)node[below]{$t$};
+\node[frame,fill=CNLight,anchor=south west,inner sep=1.6pt] at (5.72,1.89){\begin{tabular}{c|c}\multicolumn{2}{c}{用户专用主密钥}\\用户&主密钥\\A&$K_{\mathrm A}$\\B&$K_{\mathrm B}$\\$\vdots$&$\vdots$\end{tabular}};
+\draw[CNBlue!60] (4.77,3.13)--(5.72,3.62) (4.77,3.13)--(5.72,1.9);
+\draw[a](0,2.59)--node[frame]{A, B}(4.6,2.59);
+\draw[a](4.6,1.52)--node[frame,fill=CNLight]{$K_{\rm A}$：$K_{\rm AB}$，\tikz[baseline=(k.base)]\node[draw=CNBlue,fill=white,inner sep=2pt](k){$K_{\rm B}$：A, B, $K_{\rm AB}$};}(0,1.52);
+\draw[a](0,.07)--node[frame]{$K_{\rm B}$：A, B, $K_{\rm AB}$}(9.06,.07);
+\foreach \x/\y/\s in {.16/2.84/1,4.36/1.76/2,.16/.33/3}{\node[fill=CNBlue,text=white,circle,inner sep=.6pt]at(\x,\y){\s};}
+\end{tikzpicture}\par}

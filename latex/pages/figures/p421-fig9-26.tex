@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=.89cm,y=.68cm,draw=CNBlue,font=\fontsize{7.5bp}{8.1bp}\selectfont,sw/.style={ellipse,draw=CNBlue,fill=CNLight,minimum width=6mm,minimum height=2.8mm,inner sep=0pt},pc/.style={draw=CNBlue,fill=CNLight!65,inner sep=1.5pt}]
+\node[sw,label=above:$\mathrm S_1$](s1)at(3.1,1.22){};\node[sw,label=above:$\mathrm S_2$](s2)at(1.7,2.5){};\node[sw,label=above:$\mathrm S_3$](s3)at(4.3,2.54){};
+\foreach \n/\x/\y/\ip/\side in {1/4.54/.42/10.0.1.1/right,2/1.82/.42/10.0.1.2/left,3/0/1.8/10.0.2.3/left,4/0/3.06/10.0.2.4/left,5/5.83/3.10/10.0.3.5/right,6/5.83/1.72/10.0.3.6/right}{\node[pc,label={\side:\ip}](h\n)at(\x,\y){H$_\n$};}
+\draw(s1)--node[pos=.22,below]{1}(h1);\draw(s1)--node[pos=.22,below]{2}(h2);
+\draw(s2)--node[pos=.23,above]{1}(h3);\draw(s2)--node[pos=.23,above]{2}(h4);
+\draw(s3)--node[pos=.22,above]{1}(h5);\draw(s3)--node[pos=.22,below]{2}(h6);
+\draw(s2)--node[pos=.15,above]{3}node[pos=.86,above]{4}(s3);
+\draw(s2)--node[pos=.14,below left]{4}node[pos=.84,left]{3}(s1);
+\draw(s3)--node[pos=.16,left]{3}node[pos=.85,right]{4}(s1);
+\end{tikzpicture}

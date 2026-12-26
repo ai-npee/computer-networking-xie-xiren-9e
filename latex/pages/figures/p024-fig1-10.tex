@@ -1,0 +1,23 @@
+\resizebox{.94\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{6.8bp}{8.2bp}\selectfont]
+\tikzset{rt/.style={ellipse,draw=CNBlue,fill=CNNode,minimum width=.52cm,minimum height=.29cm,inner sep=.3pt},nt/.style={cloud,cloud puffs=7,cloud puff arc=100,draw=CNBlue,fill=CNLight,minimum width=.75cm,minimum height=.50cm,inner sep=.3pt}}
+\newcommand\cnhost[5]{\draw[CNBlue](#4)--(#1,#2);\begin{scope}[shift={(#1,#2)}]\filldraw[fill=CNLight,draw=CNBlue](-.16,-.08)rectangle(.16,.17);\fill[white](-.125,-.045)rectangle(.125,.135);\filldraw[fill=CNNode,draw=CNBlue](-.21,-.17)--(.21,-.17)--(.14,-.08)--(-.14,-.08)--cycle;\node[#5=6pt]at(0,0){H$_{#3}$};\end{scope}}
+\foreach\s/\part in {0/a,6.0/b}{
+\begin{scope}[xshift=\s cm]
+\node[cloud,cloud puffs=11,cloud puff arc=100,draw=CNBlue,fill=white,minimum width=4.5cm,minimum height=3cm,inner sep=.3pt](cloud)at(0,0){\phantom{x}};
+\foreach\x/\y/\k in {-1.5/-.3/A,-.90/1.02/B,-.14/-1.18/C,.32/1.43/D,1.30/.08/E}{\node[rt](\k)at(\x,\y){\tiny\color{white}$\leftrightarrow$};}
+\if a\part
+\foreach\x/\y/\k in {-1.50/.42/N1,-.25/1.29/N2,-.05/.68/N3,.94/.87/N4,-.74/-.32/N5,-1.04/-.84/N6,.66/-.78/N7}{\node[nt](\k)at(\x,\y){\phantom{x}};}
+\foreach\a/\b in {A/N1,B/N1,B/N2,D/N2,B/N3,E/N3,D/N4,E/N4,B/N5,C/N5,A/N6,C/N6,C/N7,E/N7}{\draw[CNBlue,thick](\a)--(\b);}
+\else
+\foreach \a/\b in {A/B,B/D,D/E,B/C,A/C,C/E,B/E}{\draw[CNBlue,line width=.9pt](\a)--(\b);}
+\foreach\k in {A,B,C,D,E}{\node[above left=-.5pt]at(\k.north){\k};}
+\foreach\x/\y in {-2.16/-.58,-1.92/-.58,-1.14/-.64,-.72/-.91,.14/-1.05,.44/-.85,.72/-.60,1.02/-.29,1.52/-.34,1.80/-.64}{\draw[CNBlue,fill=CNNode] (\x,\y)rectangle++(.13,.13);}
+\foreach\x/\y in {-2.18/-.14,-1.94/-.14,-1.44/.14,-1.21/.58,-.49/.86,-.12/.67,.28/.50,.68/.30,1.80/-.07,2.11/-.46}{\draw[CNBlue](\x,\y)rectangle++(.15,.15);}
+\node[align=center]at(-2.15,-.95){发送的\\分组};
+\fi
+\cnhost{-2.60}{-.43}{1}{A}{left}\cnhost{-1.08}{2.02}{2}{B}{left}\cnhost{-.60}{-1.90}{3}{C}{left}\cnhost{1.15}{2.12}{4}{D}{right}\cnhost{2.37}{-.98}{5}{E}{right}\cnhost{2.57}{.82}{6}{E}{right}
+\node at(0,2.40){互联网的核心部分};\node[anchor=east]at(-1.9,1.68){路由器};\draw[CNBlue](-1.88,1.60)--(B);
+\if a\part\node[anchor=east]at(-1.93,.80){网络};\draw[CNBlue](-1.86,.75)--(N1);\fi
+\node at(0,-2.38){\if a\part (a) 核心部分中的路由器把许多网络互连起来\else(b) 核心部分中的网络可用一条链路表示\fi};
+\end{scope}}
+\end{tikzpicture}}

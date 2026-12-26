@@ -1,0 +1,5 @@
+\begin{tikzpicture}[x=1cm,y=.85cm,>=Stealth,font=\fontsize{7.6bp}{9bp}\selectfont,sw/.style={ellipse,draw=CNBlue,fill=CNLight,minimum width=6mm,minimum height=3mm,inner sep=0pt},ctrl/.style={draw=CNBlue,fill=CNLight,minimum width=4mm,minimum height=8mm}]
+\node[ctrl,label=left:控制器1](a)at(1.2,3.4){};\node[ctrl,label=right:控制器2](b)at(3.7,3.6){};
+\node[sw,label=below:$\mathrm S_1$](x)at(0,.7){};\node[sw,label=below:$\mathrm S_2$](y)at(3.4,.7){};\node[sw,label=below:$\mathrm S_3$](z)at(1.7,0){};
+\draw[CNBlue](x)--(y)--(z)--cycle;\foreach \c/\s in {a/x,a/y,a/z,b/y,b/z}{\draw[<->,CNBlue,dashed,thick](\c.south)--(\s.north);}
+\node[fill=white,inner sep=.7pt]at(1.92,2.08){OpenFlow通道（TCP $+$ TLS）};\end{tikzpicture}

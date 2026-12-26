@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,font=\fontsize{6.9bp}{8.15bp}\selectfont,line width=.4pt]
+\tikzset{ann/.style={draw=CNBlue,fill=white,align=left,inner sep=.65mm}}
+\foreach \x/\w/\lab in {27/51/IPv6网络,112/36/IPv4网络}{\node[cloud,cloud puffs=15,cloud ignores aspect,aspect=2,minimum height=19mm,minimum width=\w mm,draw=CNBlue,fill=CNLight!30] at(\x,19){};\node at(\x,10.4){\lab};}
+\draw[CNBlue] (11,18.2)--(126,18.2);
+\foreach \x/\add in {11/2001:db8::1,126/192.0.2.1}{\draw[CNBlue,fill=CNLight] (\x-2.3,18.3) rectangle++(4.6,3.6);\draw[CNBlue,line width=.65mm] (\x-2.9,17.5)--++(5.8,0);\node[above] at(\x,22.2){\add};}
+\node[ellipse,fill=CNNode,draw=CNBlue,text=white] at(77,18.2){$\leftrightarrows$};
+\node[align=center] at(77,12.7){协议转换器\\（NAT64路由器）};
+\node[ann,align=center] at(75,41.3){NAT转换表\\203.0.113.1 $\leftrightarrow$ 2001:db8::1\\192.0.2.1 $\leftrightarrow$ 64:ff9b::c000:201};
+\node[align=left] at(75,32.7){\CNnetfourbadge{2}创建地址转换记录\\\CNnetfourbadge{5}查询地址转换记录};
+\draw[->,CNBlue] (74.5,21.4) arc[start angle=-143,end angle=-400,radius=3.5mm];
+\foreach \x/\y/\ver/\id/\dir in {29/20.5/6/1/1,45/15.7/6/6/-1,101/20.5/4/3/1,106/15.7/4/4/-1}{
+\node[ann,inner sep=.22mm] at(\x,\y){IPv\ver 数据报};
+\draw[->,CNBlue] (\x+6.8*\dir,\y)--(\x+8.8*\dir,\y); \node at(\x-8.1*\dir,\y){\CNnetfourbadge{\id}};}
+\foreach \x/\y/\s/\d/\t/\v in {30/32.4/2001:db8::1/{64:ff9b::c000:201}/29/22.5,37/2.7/{64:ff9b::c000:201}/2001:db8::1/45/14,115/32/{203.0.113.1}/{192.0.2.1}/101/22.5,107/2.7/192.0.2.1/203.0.113.1/106/14}{
+\draw[CNBlue] (\x,\y)--(\t,\v);\node[ann] at(\x,\y){源地址：\s\\目的地址：\d};}
+\end{tikzpicture}

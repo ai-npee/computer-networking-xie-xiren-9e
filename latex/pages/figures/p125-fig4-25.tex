@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,font=\fontsize{8bp}{9.5bp}\selectfont,line width=.45pt]
+\draw[CNBlue,fill=CNLight!55] (0,28) rectangle(61,41);
+\draw[CNBlue] (0,36)--(61,36);\draw[CNBlue] (15.25,36)--(15.25,41); \draw[CNBlue] (30.5,36)--(30.5,41);
+\foreach \x/\v in {0/{位0},15.25/8,30.5/16,60/31}\node[above] at(\x,41){\v};
+\node at(7.6,38.5){类型};\node at(22.9,38.5){代码};\node at(45.75,38.5){校验和};
+\node at(30.5,32){ICMP的其他部分（长度取决于类型）};
+\node[align=center,anchor=east] at(-5,38.5){前32位是\\统一的格式};\draw[->,CNBlue] (-5,38.5)--(0,38.5);
+\shade[top color=CNNode,bottom color=CNLight] (0,28)--(61,28)--(46,23)--(13,23)--cycle;
+\draw[CNBlue,fill=CNLight!55] (13,18.5) rectangle(46,23); \node at(29.5,20.75){ICMP报文};
+\shade[top color=CNNode,bottom color=white] (13,14.5) rectangle(46,18.5);
+\draw[CNBlue,fill=white] (28.8,18.5)--(30.3,18.5)--(30.3,16)--(31.1,16)--(29.55,13.7)--(28,16)--(28.8,16)--cycle;
+\draw[CNBlue] (0,10) rectangle(46,14); \draw[CNBlue,fill=CNLight!50] (13,10) rectangle(46,14);
+\node at(6.5,12){首部};\node at(29.5,12){数据部分};
+\draw[-Stealth,thick,CNBlue] (0,12)--(-5.5,12);
+\draw[<->,CNBlue] (0,7.7)--(46,7.7) node[midway,fill=white,text=black]{IP数据报};
+\end{tikzpicture}

@@ -1,0 +1,36 @@
+\CNPage{262}
+下面是MIME增加的5个新的邮件首部字段的名称及其意义（有的可以是选项）。
+
+(1) \CNBlueText{MIME-Version}\quad 标志MIME的版本。现在的版本号仍是1.0。若无此行，则为英文纯文本消息，并按纯文本方式处理。
+
+(2) \CNBlueText{Content-Description}\quad 这是可读字符串，说明此邮件主体是否是图像、音频或视频。
+
+(3) \CNBlueText{Content-Id}\quad 邮件的唯一标识符。
+
+(4) \CNBlueText{Content-Transfer-Encoding}\quad 说明在传送时邮件的主体是如何编码的。
+
+(5) \CNBlueText{Content-Type}\quad 说明邮件主体的数据类型和格式。
+
+上述前三项的意思很清楚，因此下面只对后两项进行介绍。
+
+\CNMinor{2}{内容传送编码}
+下面介绍三种常用的\CNBlueText{内容传送编码(Content-Transfer-Encoding)}。
+
+最简单的编码就是7位ASCII码，每行不能超过1000个字符。MIME对这种由ASCII码构成的邮件主体不进行任何转换。
+
+另一种编码称为quoted-printable，这种编码方法适用于所传送的数据中只有少量非ASCII码（例如汉字）的情况。这种编码方法的要点就是：对于所有可打印的ASCII码，除特殊字符等号“=”外，\CNBlueText{都不改变}。等号“=”和不可打印的ASCII码以及非ASCII码的数据的编码方法是：先将每字节的二进制编码用两个十六进制数字表示，然后在前面再加上一个等号“=”。例如，汉字“系统”的二进制编码是：11001111 10110101 11001101 10110011（共有32位，但这4字节都不是ASCII码），其十六进制数字表示为：CFB5CDB3。用quoted-printable编码表示为：=CF=B5=CD=B3，这12个字符都是可打印的ASCII字符，它们的二进制编码\CNNote{注：ASCII码原来定义为7位码。但最初为了增加检错能力，增加了一个奇偶校验位，因而使用1字节（8位）表示一个ASCII码。于是ASCII码就变成了8位码，但其最高位一定是0，而后面的7位就是最初定义的ASCII码。}需要96位，和原来的32位相比，开销达200\%。而等号“=”的二进制编码为00111101，即十六进制的3D，因此等号“=”的quoted-printable编码为“=3D”。
+
+对于任意的二进制文件，均可用base64编码。这种编码方法先把二进制编码划分为一个个24位长的单元（即3字节长），然后把每一个24位单元划分为4个6位组。每一个6位组按以下方法转换成ASCII码。6位的二进制编码共有64种不同的值，从0到63。用A表示0，用B表示1，等等。26个大写字母排列完毕后，接下去再排26个小写字母，再后面是10个数字，最后用“+”表示62，而用“/”表示63。再用两个连在一起的等号“==”和一个等号“=”分别表示最后一组的编码只有8位（1字节）或16位（2字节）。回车和换行都忽略，它们可在任何地方插入。
+
+下面是一个base64编码的例子：
+\par\noindent{\centering\setlength{\fboxsep}{.2bp}\setlength{\tabcolsep}{3bp}
+\begin{tabular}{lcccc}
+24位二进制编码&\multicolumn{4}{c}{010010\colorbox{CNLight}{01 0011}0001 01\colorbox{CNLight}{111001}}\\
+划分为4个6位组&010010&\colorbox{CNLight}{010011}&000101&\colorbox{CNLight}{111001}\\
+对应的base64编码&S&T&F&5\\
+用ASCII编码发送&01010011&\colorbox{CNLight}{01010100}&01000110&\colorbox{CNLight}{00110101}
+\end{tabular}\par}
+不难看出，24位的二进制编码采用base64编码后变成了32位，开销为8位，占32位的25\%。
+
+\CNMinor{3}{内容类型}
+MIME标准规定Content-Type说明必须含有两个标识符，即内容\CNBlueText{类型(type)}和\CNBlueText{子类型}

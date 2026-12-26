@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,font=\fontsize{6.7bp}{8bp}\selectfont]
+\tikzset{wire/.style={draw=CNBlue,line width=.7pt},router/.style={ellipse,draw=CNDark,fill=CNNode!50,minimum width=7mm,minimum height=3mm,inner sep=0pt},switch/.style={draw=CNDark,fill=CNLight,minimum width=7mm,minimum height=3mm,inner sep=0pt}}
+\draw[CNBlue,dashed,rotate around={19:(41,49)}] (41,49) ellipse (24 and 7);
+\draw[CNBlue,dashed] (21,15) ellipse(11 and 15);
+\draw[CNBlue,dashed] (72,27) ellipse(26 and 8);
+\foreach \x/\y/\n in {38/47/a,55/28/b,23/15/c} \node[switch] (\n) at (\x,\y){$\leftrightarrows$};
+\node[router] (r1) at(55,37){$\times$};\node[router] (r2) at(38,15){$\times$};
+\foreach \x/\y/\n in {24/43/h0,55/56/h1,77/31/h4,77/22/h2,27/22/h5,20/6/h3}{
+ \coordinate (\n) at(\x,\y); \draw[fill=CNLight,draw=CNBlue] (\x-1.9,\y) rectangle ++(3.8,2.6);
+ \draw[fill=CNNode,draw=CNBlue] (\x-1.9,\y)--++(-.5,-.6)--++(4.8,0)--++(-.5,.6)--cycle;}
+\foreach \u/\v in {a/h0,a/h1,a/r1,r1/b,b/h4,b/h2,b/r2,r2/c,c/h3,c/h5} \draw[wire] (\u)--(\v);
+\draw[densely dotted,-Stealth,CNNode,thick] (h1)--(h2);
+\node[anchor=east] at(32,53){子网前缀\quad N$_1$};\node[anchor=east] at(31,50){\underline{128.1.2.192/26}};
+\node[anchor=east] at(52,53){128.1.2.194};\node[anchor=west] at(57,57){源主机H$_1$};
+\node[anchor=east] at(51,40){128.1.2.193};\node[anchor=east] at(52,36){R$_1$};\node at(54,41){0};\node at(57,33){1};\node[anchor=east] at(54,32.6){128.1.2.129};
+\node[anchor=west] at(94,30){N$_2$\quad 子网前缀};\node[anchor=west] at(97,27){\underline{128.1.2.128/26}};
+\node[anchor=west] at(80,23){目的主机H$_2$};\node at(77,18.3){128.1.2.132};
+\node[anchor=east] at(20,13){128.1.3.66};\node at(25,4.5){H$_3$};
+\node at(19,33){N$_3$};\node at(18,30.5){子网前缀};\node at(18,27.5){\underline{128.1.3.64/26}};
+\node at(38,19){R$_2$};\node at(33,17.5){1};\node at(42,19.5){0};
+\node at(33,11.5){128.1.3.65};\node[anchor=west] at(41.5,15){128.1.2.130};
+\fill[CNLight] (58,38)--(76,55)--(76,42)--cycle;
+\node[anchor=south] at (103,56){R$_1$的部分转发表};
+\node[anchor=north west,inner sep=0] at(76,56){\setlength{\tabcolsep}{1.4mm}\arrayrulecolor{CNBlue}\begin{tabular}{|l|l|l|}
+\hline 前缀匹配&下一跳&下一跳地址\\\hline 128.1.2.192/26&直接，接口0&----\\128.1.2.128/26&直接，接口1&----\\128.1.3.64/26&R$_2$&128.1.2.130\\\hline\end{tabular}};
+\end{tikzpicture}

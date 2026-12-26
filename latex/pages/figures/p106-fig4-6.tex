@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=.90cm,y=.54cm,>=Stealth,font=\fontsize{7.8bp}{9bp}\selectfont]
+\foreach \y/\lab in {0/机器中存放的IP地址是二进制代码,-1/每隔8位插入一个空格划分成4段,-2/把每段二进制代码转换为十进制数字,-3.25/4段十进制数字的点分十进制记法}{\node[anchor=east]at(0,\y){\lab};\draw[->,CNBlue](.12,\y)--(.8,\y);}
+\node[font=\ttfamily] at(4.5,0){10000000000010110000001100011111};
+\foreach \i/\b/\v in {0/10000000/128,1/00001011/11,2/00000011/3,3/00011111/31}{
+ \node[font=\ttfamily] (b\i) at(1.7+\i*1.85,-1){\b};\node (v\i) at(1.7+\i*1.85,-2){\v};\draw[CNBlue,->](1.7+\i*1.85,-.25)--(b\i);
+ \draw[CNBlue]($(b\i.south west)+(0,.04)$)--++(.03,-.12)--($(b\i.south)+(0,-.15)$)--++(.04,-.08)--($(b\i.south)+(0,-.15)$)--($(b\i.south east)+(-.03,-.08)$)--($(b\i.south east)+(0,.04)$);}
+\node[font=\bfseries\large] (res)at(4.5,-3.25){128.11.3.31};
+\foreach \i in {0,...,3}{\draw[CNBlue,->](v\i.south)--([xshift={(\i-1.5)*.32cm}]res.north);}
+\end{tikzpicture}

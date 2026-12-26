@@ -1,0 +1,15 @@
+\resizebox{.77\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{7.4bp}{9bp}\selectfont,>=Stealth]
+\node[cloud,fill=CNLight,draw=none,cloud puffs=10,cloud puff arc=100,minimum width=6.3cm,minimum height=1.96cm,inner sep=0pt]at(4.4,.5){\phantom{x}};
+\node at(4.4,1.48){电信网};
+\newcommand\cntel[2]{\begin{scope}[shift={(#1,#2)}]\filldraw[fill=CNNode,draw=CNBlue](-.15,-.10)--(.15,-.10)--(.12,.065)--(-.12,.065)--cycle;\filldraw[fill=CNBlue,draw=CNBlue](-.20,.13)..controls(-.12,.26)and(.12,.26)..(.20,.13)--(.17,.07)--(.093,.105)--(-.093,.105)--(-.17,.07)--cycle;\fill[white](0,.01)circle(.035);\end{scope}}
+\cntel{0}{.53}\cntel{8.8}{.53}
+\node[above]at(0,.80){A};\node[above]at(8.8,.80){B};
+\foreach\x/\k in {2.1/s1,3.6/s2,5.15/s3,6.65/s4}{
+ \node[draw=CNBlue,fill=CNNode!75!white,minimum size=.48cm](\k)at(\x,.5){};\node[above]at(\k.north){交换机};}
+\draw[CNBlue](0,.40)--(s1.west) (s4.east)--(8.8,.4);
+\foreach\a/\b in {s1/s2,s2/s3,s3/s4}{\draw[CNBlue,line width=1.6pt](\a)--(\b);\draw[white,line width=.45pt](\a)--(\b);}
+\draw[CNBlue,thin] plot[domain=.47:1.39,samples=55](\x,{.70+.07*sin(3600*\x)});\draw[CNBlue,thin] plot[domain=7.43:8.36,samples=55](\x,{.70+.07*sin(3600*(\x-7.43))});\draw[->,CNBlue](1.47,.72)--(1.84,.72);\draw[->,CNBlue](8.58,.72)--(8.40,.72);\foreach\a in{2.38,3.91,5.44}{\foreach\i in{0,...,4}{\draw[white,line width=.5bp] (\a+.19*\i,.52)--++(.09,0)--++(0,.09)--++(.10,0)--++(0,-.09);}}
+\node[below]at(1.12,-.05){用户线};\draw[CNBlue](1.12,.1)--(1.12,.4);
+\node[below]at(7.86,-.05){用户线};\draw[CNBlue](7.86,.1)--(7.86,.4);
+\node[below]at(4.4,-.40){中继线};\foreach\x in{2.78,4.34,5.9}{\draw[CNBlue](4.4,-.36)--(\x,.48);}
+\end{tikzpicture}}

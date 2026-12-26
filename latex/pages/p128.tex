@@ -1,0 +1,33 @@
+\CNPage{128}
+\begin{itemize}[leftmargin=3em,label={\color{CNBlue}\small$\bullet$},nosep]
+\item[] 发送ICMP终点不可达报文，说明数据报太长需要分片但$\mathrm{DF}=1$，同时还告诉源主机该链路能通过的MTU值，使源主机调整其数据报大小到适合传输的数值后，重新发送。IPv6也有相似的功能，但区别是：IPv6的路由器没有分片功能，IPv6数据报也没有DF标志。IPv4可以选择执行PMTUD功能，但IPv6强制执行PMTUD功能[RFC 8201, STD87]。当发现数据报太长不能转发时，IPv6路由器发送ICMPv6分组太长报文（这个报文是IPv6特有的），而IPv4路由器发送ICMP终点不可达报文，在此报文中指出数据报太长，不能转发。
+\item ICMPv6的\CNBlueText{时间超过报文}与IPv4的基本上相同。IPv4首部中使用的是\CNBlueText{生存时间TTL}，而IPv6基本首部中使用的是\CNBlueText{跳数限制(hop limit)}，但功能是一样的。
+\item ICMPv6的\CNBlueText{参数问题报文}与IPv4的基本上相同，但提供了更多的错误类型和代码。
+\item ICMPv6的\CNBlueText{信息报文}与IPv4的差不多，但增加了一些特有的消息类型，用于支持IPv6的功能，例如\CNBlueText{邻居发现协议NDP (Neighbor Discovery Protocol)}。我们把NDP列入\CNSectionRef{4.5.5}专门讨论。
+\end{itemize}
+
+\CNSubsection{4.5.5}{IPv6地址的配置}
+
+IPv6的地址配置分为人工配置、自动配置和动态配置三种，我们只介绍后面两种。由于IPv6地址配置既要用到属于ICMPv6的NDP，也要用到独立的重要协议DHCPv6，因此我们把IPv6地址配置单列为一节在这里讨论。
+
+\CNMinor{1}{邻居发现协议NDP}
+
+\CNBlueText{邻居发现协议NDP (Neighbor Discovery Protocol)}在IPv6地址的自动配置中起着非常重要的作用。NDP的主要功能如下[COME14]：
+\begin{itemize}[leftmargin=3em,label={\color{CNBlue}\small$\bullet$},nosep]
+\item 主机识别给定链路上的所有路由器。
+\item 主机找到去某个终点的下一跳路由器。
+\item 一个节点识别给定链路上的其他节点（即邻居）。
+\item 一个节点连续监视其邻居，能够知道此邻居在何时变为不可达。
+\item 主机找出其网络前缀。
+\item 主机生成在本链路上使用的IPv6地址。
+\item 一个节点确定所生成的地址是否与其他地址重复。
+\item 一个节点使用多播解析出IPv6地址所对应的MAC地址（ARP使用广播）。
+\item 一个节点找出在本链路上可用的DNS服务器（第6章介绍DNS）。
+\item 路由器通知一个节点有更好的下一跳路由器。
+\end{itemize}
+
+NDP共有5种类型的ICMPv6报文[RFC 4861]，即：
+
+(1) \CNBlueText{路由器寻找RS (Router Solicitation)}\CNNote{注：现在不少教材和文献都把solicitation译为请求。在RFC 8415关于DHCPv6的文档中，同时定义了Solicit Message和Request Message这两种报文。Request的标准译名是请求。因此不应当把Solicit也译为请求。按照Webster字典中的解释，solicit的意思是：to ask or seek earnestly or pleadingly，意思是请求或寻找。根据文档的上下文，编者认为，在这些地方，把solicitation译为寻找或许较为合适。}\CNBlueText{报文}\quad 由主机发送，用来询问网络上是否有可用的路由器来获取IPv6配置信息。
+
+(2) \CNBlueText{路由器通告RA (Router Advertisement)报文}\quad 由路由器周期性发送，或在接收到路由器

@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,font=\fontsize{8bp}{9.5bp}\selectfont,line width=.42pt]
+\draw[CNBlue] (0,1)--(0,28); \draw[CNBlue] (51,1)--(51,28);
+\draw[CNBlue,rounded corners=.4mm,fill=CNLight] (-2.5,31) rectangle(2.5,34.5);
+\shade[draw=CNBlue,top color=CNNode,bottom color=CNLight] (-2.5,31)--(-3.4,29.7)--(3.4,29.7)--(2.5,31)--cycle;
+\node at(-4.8,33.5){A};\node[align=left,anchor=west] at(2.6,32.8){DHCP\\客户};
+\shade[draw=CNBlue,top color=CNNode,bottom color=CNLight] (49,29) rectangle(53,36.5);
+\foreach \y in {31,33,35}\draw[CNBlue] (49.7,\y)--(52.3,\y); \node[align=right,anchor=east] at(48,33.5){DHCP\\服务器};
+\foreach \y/\a/\b/\num/\labeltext/\cmd in {25/0/51/1/广播发送发现报文/DHCPDISCOVER,17.8/51/0/2/提供报文/DHCPOFFER,10.6/0/51/3/广播发送请求报文/DHCPREQUEST,3.4/51/0/4/确认报文/DHCPACK}{
+\draw[->,CNBlue] (\a,\y)--(\b,\y);
+\node[draw=CNBlue,fill=CNLight!30,minimum width=30mm,inner ysep=.2mm] at(25.5,\y){\cmd};
+\node at(25.5,\y+3.4){\labeltext};
+\ifnum\a=0 \def\xx{7}\else\def\xx{43}\fi
+\node[circle,fill=CNBlue,text=white,inner sep=.15mm,font=\bfseries\fontsize{6.5bp}{7.3bp}\selectfont] at(\xx,\y+1.8){\num};}
+\end{tikzpicture}

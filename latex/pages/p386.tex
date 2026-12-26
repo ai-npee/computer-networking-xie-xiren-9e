@@ -1,0 +1,19 @@
+\CNPage{386}
+\noindent 下发控制消息（如下发流表项等）、接收交换机上报的事件消息以及查询交换机状态信息等。该通信过程所采用的协议即\CNBlueText{OpenFlow协议}，而承载该通信的逻辑通道则称为\CNBlueText{OpenFlow通道}。
+
+{\centering\input{pages/figures/p397-fig9-12.tex}\CNFigCaption{9-12}{OpenFlow通道与OpenFlow协议}\par}
+
+作为控制器与交换机之间通信的核心逻辑通道，OpenFlow通道本质是通过传输层连接（如TCP或TLS）建立的会话，用于承载OpenFlow协议消息的交互。在OpenFlow 1.5.1中，OpenFlow通道支持多控制器机制，每台交换机可同时维护多个OpenFlow通道，分别连接至不同的控制器，从而实现主备切换或负载均衡。在\CNFigRef{9-12}中，交换机$\mathrm{S}_2$、$\mathrm{S}_3$均同时维护与控制器1和控制器2的通道，因此能够分别与这两个控制器建立受控关系，但需要控制器之间协商管理策略，以避免控制策略出现不一致性。通常情况下，OpenFlow通道由交换机主动建立到控制器的连接来创建。在具体实现上，OpenFlow通道既可依托独立网络以带外管理的方式实现，也可利用OpenFlow交换机的网络以带内管理的方式实现。
+
+OpenFlow协议定义了控制器与交换机之间的通信规则，包括消息类型、报文格式和交互逻辑等。OpenFlow协议报文通过控制器与交换机之间建立的OpenFlow通道进行传输，根据OpenFlow交换机规范1.5.1版本中的定义，OpenFlow协议中的消息主要有以下三种类型，其中每种类型又包含多种子类型，这些消息类型覆盖了配置下发、事件上报和会话维护等核心功能，支持控制器与交换机之间的双向交互。
+
+(1) \CNBlueText{控制器到交换机(Controller-to-Switch)消息}　由控制器主动发起，用于\CNBlueText{配置交换机行为或查询交换机状态}的指令型消息。主要应用场景包括：
+
+\noindent\quad\CNBlueText{$\bullet$ 状态修改}　控制器修改流表、流表项、交换机端口等的状态，如控制器可以通过OFPT\_\allowbreak{}TABLE\_MOD, OFPT\_\allowbreak{}FLOW\_MOD, OFPT\_\allowbreak{}PORT\_MOD等消息分别修改流表、流表项以及交换机端口的状态。\par
+\noindent\quad\CNBlueText{$\bullet$ 消息握手}　控制器识别交换机并获取其功能信息，包括支持的协议版本、流表数量等。\par
+\noindent\quad\CNBlueText{$\bullet$ Packet-Out}　控制器通过OFPT\_\allowbreak{}PACKET\_OUT消息可以直接向交换机的数据通路发送分组，要求交换机将分组从指定端口转发。\par
+\noindent\quad\CNBlueText{$\bullet$ 统计信息查询}　控制器获取交换机端口状态、流表统计信息等，如OFPMP\_\allowbreak{}PORT\_STATS, OFPMP\_\allowbreak{}TABLE\_STATS以及OFPMP\_\allowbreak{}FLOW\_STATS等消息可以分别获取交换机端口、流表和流表项的统计数据。
+
+(2) \CNBlueText{异步(Asynchronous)消息}　由交换机主动发送至控制器，用于\CNBlueText{实时上报网络事件或反馈异常状态}的异步通知。主要应用场景包括：
+
+\noindent\quad\CNBlueText{$\bullet$ Packet-In}　当交换机需要将收到的分组发送至控制器时，使用OFPT\_\allowbreak{}PACKET\_IN消息来发送分组。

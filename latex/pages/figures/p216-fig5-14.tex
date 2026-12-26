@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=9mm,y=6.8mm,>=Stealth,font=\small]
+\foreach \x/\n/\l in{0/客户/A,10/服务器/B}{\node at(\x,9.76){\n};\draw[CNBlue,fill=CNLight,rounded corners=.7pt](\x-.29,8.93) rectangle(\x+.29,9.4);\fill[CNBlue](\x-.40,8.86) rectangle(\x+.40,8.96);\node[right]at(\x+.35,9.13){\l};}
+\foreach \x/\a/\b/\t in {0/7/8.6/{ESTAB-\\LISHED},0/4.15/6.94/{FIN-\\WAIT-1},0/2.39/4.09/{FIN-\\WAIT-2},0/.19/2.33/{TIME-\\WAIT},10/5.53/8.6/{ESTAB-\\LISHED},10/3.80/5.47/{CLOSE-\\WAIT},10/.99/3.74/{LAST-\\ACK}}{\draw[CNBlue,fill=CNLight](\x-.86,\a) rectangle(\x+.86,\b);\node[align=center,font=\scriptsize]at(\x,{(\a+\b)/2}){\t};}
+\foreach \x/\y in{0/.12,10/.93}{\draw[CNBlue,fill=CNBlue](\x-.86,\y)rectangle(\x+.86,\y-.9);\node[white,font=\scriptsize]at(\x,\y-.45){CLOSED};}
+\draw[CNBlue,dashed](-1.1,8.68)--(11.2,8.68) (-1.1,8.78)--(11.2,8.78);
+\draw[CNBlue,thick,->](.86,7)--node[sloped,above,font=\scriptsize]{\CNARQstep{1} $\mathrm{FIN}=1,\,\mathrm{seq}=u$}(9.14,5.58);
+\draw[CNBlue,thick,->](9.14,5.45)--node[sloped,above,font=\scriptsize]{\CNARQstep{2} $\mathrm{ACK}=1,\,\mathrm{seq}=v,\,\mathrm{ack}=u+1$}(.86,4.14);
+\draw[CNBlue,thick,->](9.14,3.72)--node[sloped,above,font=\scriptsize]{\CNARQstep{3} $\mathrm{FIN}=1,\,\mathrm{ACK}=1,\,\mathrm{seq}=w,\,\mathrm{ack}=u+1$}(.86,2.42);
+\draw[CNBlue,thick,->](.86,2.29)--node[sloped,above,font=\scriptsize]{\CNARQstep{4} $\mathrm{ACK}=1,\,\mathrm{seq}=u+1,\,\mathrm{ack}=w+1$}(9.14,.98);
+\node[draw=CNBlue,double]at(5,7.88){数据传送};\draw[CNBlue,<-](2.6,7.88)--(4.2,7.88);\draw[CNBlue,->](5.8,7.88)--(7.4,7.88);
+\node[draw=CNBlue,double,rotate=8,font=\scriptsize]at(5.8,4.36){$\leftarrow$ 数据传送};
+\draw[CNBlue,->](-.35,9.13)--(-2.93,9.13)--(-2.93,7.02)--(-.88,7.02)node[midway,above,font=\scriptsize]{主动关闭};\draw[CNBlue,->](10.37,9.13)--(13.3,9.13)--(13.3,3.8)--(10.93,3.8)node[midway,above,font=\scriptsize]{被动关闭};
+\draw[CNBlue,->](10.92,5.53) .. controls (11.87,5.8) and (11.81,8.7) .. (10.5,8.91);\node[right,align=center,font=\scriptsize]at(11.45,7.0){通知\\应用\\进程};
+\draw[CNBlue,->](-.86,2.30)--(-3.04,2.30)--(-3.04,.14)--(-.87,.14);\node[align=center,font=\scriptsize]at(-1.97,1.7){等待2MSL};\draw[CNBlue](-1.97,1.05)circle(.18);\draw[CNBlue](-1.97,1.20)--(-1.97,1.05)--(-1.85,1.05);
+\end{tikzpicture}

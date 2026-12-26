@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=.88cm,y=.73cm,draw=CNBlue,font=\fontsize{7.4bp}{9bp}\selectfont,>=stealth,r/.style={draw=CNBlue,fill=CNNode,text=white,ellipse,inner sep=.5pt,minimum width=.55cm,minimum height=.26cm}]
+\newcommand\pcnet[2]{\begin{scope}[shift={(#1,#2)}]\draw[fill=CNLight](-.16,-.08)rectangle(.16,.18);\draw[fill=CNNode](-.21,-.13)rectangle(.21,-.08);\end{scope}}
+\foreach\off/\mode in {0/0,7.0/1}{\begin{scope}[shift={(\off,0)}]
+\draw[fill=CNLight] (2.45,3.2)rectangle(2.98,4.27);\draw[fill=CNNode](2.98,3.2)--(3.09,3.37)--(3.09,4.43)--(2.98,4.27)--cycle;
+\foreach\y in{3.35,3.65,3.95}{\draw (2.51,\y)rectangle(2.92,\y+.18);}
+\node[left]at(2.40,4.05){视频服务器M};\node[r](rr)at(2.73,2.16){\tiny$\leftrightarrow$};\node[left]at(rr.west){R$_1$};
+\draw[thick](2.73,3.2)--(rr.north);
+\ifnum\mode=0\node[right]at(3.20,3.87){发送90次单播};\node[left]at(2.7,2.9){90个};\foreach\x in{2.88,3.05,3.22}{\draw[CNBlue,->] (\x,3.0)--(\x,2.43);}
+\else\node[right]at(3.20,3.87){发送1次多播};\node[right]at(2.86,2.90){1个};\draw[->,thick](2.81,3.02)--(2.81,2.4);\node[right]at(3.00,2.27){复制};\fi
+\ifnum\mode=1\draw[fill=CNLight,dashed,rounded corners=3pt](-.35,-1.15)rectangle(5.90,-.38);\fi
+\foreach \x/\n in {.76/2,2.73/3,4.70/4}{
+\node[r](r\n)at(\x,1.07){\tiny$\leftrightarrow$};\node[left,inner sep=.8pt]at(r\n.west){R$_{\n}$};
+\draw[->,thick](rr)--(r\n);\draw(r\n)--(\x,.15);
+\ifnum\mode=0\pgfmathsetmacro{\tx}{(\x+2.73)/2 + ifthenelse(\x<2,-.30,ifthenelse(\x>4,.36,-.33))}\pgfmathsetmacro{\ty}{ifthenelse(\x>2 && \x<4,1.59,1.83)}\node[inner sep=.7pt,fill=white]at(\tx,\ty){30个};\node[left]at(\x,.52){30个};\foreach\dx in{.10,.26,.42}{\draw[->] (\x+\dx,.87)--(\x+\dx,.25);}
+\else\pgfmathsetmacro{\tx}{(\x+2.73)/2 + ifthenelse(\x<2,-.30,ifthenelse(\x>4,.36,.38))}\pgfmathsetmacro{\ty}{ifthenelse(\x>2 && \x<4,1.59,1.83)}\node[inner sep=.7pt,fill=white]at(\tx,\ty){1个};\node[right]at(\x+.1,.52){1个};\node[left,inner sep=.5pt]at(\x-.30,.23){多播};\draw[->,thick](\x+.1,.87)--(\x+.1,.25);\fi
+\draw[fill=CNNode](\x-.27,-.04)rectangle(\x+.27,.15);
+\draw(\x,-.04)--(\x-.53,-.60) (\x,-.04)--(\x+.53,-.60);\pcnet{\x-.53}{-.74}\pcnet{\x+.53}{-.74}\node at(\x,-.74){$\cdots$};}
+\ifnum\mode=0\node at(2.73,-1.42){共有90台主机接收视频节目};\node at(2.73,-1.90){(a) 单播};
+\else\node at(2.73,-1.42){多播组成员共有90个};\node at(2.73,-1.90){(b) 多播};\fi
+\end{scope}}
+\end{tikzpicture}
